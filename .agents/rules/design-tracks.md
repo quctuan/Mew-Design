@@ -1,24 +1,21 @@
 # Route design work through the right track
 
-For a new flow or screen, determine whether the result is a wireframe, production UI, Figma motion, or a coded prototype before writing. Read the project brief and design rules. Apply `explore-vs-final` to decide whether the output is being compared or prepared for handoff.
+For a new flow or screen, determine whether the result is web/React UI, Figma production UI, or a marketing demo before writing. Read the project brief and design rules. Apply `explore-vs-final` to decide whether the output is being compared or prepared for handoff.
 
-For a full wireframe or UI build, read every `references/` file supplied with the selected track skills. Search real app screens with Mobbin MCP before settling an open pattern decision. If Mobbin is unavailable, say which evidence step could not run; do not invent examples. A connection example is the design-stuff-kit plugin's `docs/CODEX.md#connections-and-companions`; `$start-design` can show it. An isolated correction needs only the relevant references.
+### Skill Activation Tiers
+1. **Always-On Default (mandatory on every UI task):** `ui-craft-standards` (`baseline-ui` + `better-ui` + `better-motion`). Applied automatically without waiting for the user to ask.
+2. **Context-Triggered (load automatically when the task matches):**
+   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.
+   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.
+   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.
+   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.
+   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.
+3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs).
 
-- **Wireframe:** `ux-designer` → project context → `figma-wireframe-kit` → `ux-copywriter`. Do not load `ui-designer` for this track.
-- **Production UI:** `ux-designer` → project context → `figma-design-system-ui` → `ui-designer` → `ux-copywriter` → review the five-question build plan below before a substantial canvas write. Once the designer approves the plan, the build can run in the main session or be handed to the `ui-builder` agent with the plan as its brief; the decisions stay here.
-- **Figma motion:** add `figma-prototype-motion` to either track before editing reactions or keyframes.
-- **LottieFiles motion:** use `lottiefiles-motion` to build editable Creator scenes, keyframes, loops and supported dotLottie interactions. Verify exported runtime support; keep Figma reactions for click-through demos.
-- **Web exploration before Figma:** `web-explore` → `design-critique` → designer picks → `ship-to-figma` (token map approved, then the production UI track below, then parity, audit, and re-critique).
-- **Wireframe exploration before Figma:** `web-explore` in wireframe mode (`ux-designer`, `ux-copywriter`, no `ui-designer`) → `design-critique` with track `wireframe` → designer picks a flow → the wireframe track above, with the picked HTML as the settled brief.
-- **Coded prototype:** use `interactive-prototype` instead of the Figma motion skill. Add `beat-synced-motion` if it has music, and `code-to-figma-sync` when Figma must be brought back in line with the build.
-- **Any Figma Plugin API write:** load `figma-mcp-api` when installed, and follow `figma-workflow`.
-
-The external skills above are by Yummy Labs. If a required one is missing, tell the designer, give its official source, and offer `$install-yummy`, which downloads all four from the author's links. Do not silently claim the full track ran. For an isolated fix, load only the skills that affect that fix.
-
-- `ux-designer`, `ui-designer`: https://yummy-design.notion.site/Claude-UX-UI-Design-Skills-31462791470981a99fe1c993b08c5347
-- `ux-copywriter`: https://yummy-design-sprint.notion.site/Claude-UX-Copywriter-Skill-31962791470980989abdcd6312890920
-- `interactive-prototype`: https://yummy-design-sprint.notion.site/Claude-prototype-skill-35f62791470980cc8fffe64e6a5e5894
-- `figma-mcp-api`: bundled API guide; follow the connected Figma integration’s official skill.
+### Track Routing
+- **Web / React UI:** Build with existing project components & tokens while enforcing `ui-craft-standards` by default + `fixing-accessibility` for interactive controls. Run `find-break-ui` / `state-machine` / `design-critique` when requested.
+- **Figma Production UI:** Load `figma-design-system-ui` + `figma-mcp-api`, follow `figma-workflow`, and review the five-question build plan below before a substantial canvas write. Once approved, build in the main session or delegate to `ui-builder`, then audit with `token_scanner` / `figma-auditor`.
+- **Marketing Demo / Walkthrough:** Use `stageshow` for faux product UI or animated cursor demos.
 
 ## Production UI build plan: five questions before designing
 
@@ -45,5 +42,3 @@ Consistency is decided before the first pixel. Before building any UI (a screen,
 **Why:** building without this plan produced components with only a default state (a snooze pill with no pressed or loading state, even though the ad behind it could still be loading) and eight design decisions invented mid-build that had to be approved after the fact.
 
 Before calling the build done, confirm that the plan was approved and that every state it listed exists as a real variant.
-
-This gate is the kit author's addition to the workflow. It is not part of Yummy Labs' upstream `ui-designer` skill.

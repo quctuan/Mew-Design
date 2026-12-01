@@ -6,9 +6,6 @@ metadata:
   version: 1.1.0
 ---
 
-Read [Codex runtime guidance](../../CODEX_RUNTIME.md) before this workflow.
-
-
 # Design critique
 
 Whoever made a screen grades it too kindly, because they see what they intended. A reviewer that never saw the work being made, and sees only the rendered PNGs and the rules, gives an honest score. This skill runs that reviewer, the `design-critic` agent, as a loop that converges, and then makes the project remember what it learned.

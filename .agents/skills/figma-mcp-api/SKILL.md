@@ -1,14 +1,11 @@
 ---
 name: figma-mcp-api
-description: Use the directly connected Figma MCP in Codex to inspect libraries, reuse components, bind variables, and safely edit Figma files with use_figma. Load before Figma Plugin API queries or writes in Design Stuff Kit workflows.
+description: Use the directly connected Figma MCP to inspect libraries, reuse components, bind variables, and safely edit Figma files with use_figma. Load before Figma Plugin API queries or writes.
 metadata:
   author: quctuan
   version: 1.0.0
   mcp-server: figma
 ---
-
-Read [Codex runtime guidance](../../CODEX_RUNTIME.md) before this workflow.
-
 
 # Direct Figma MCP API
 

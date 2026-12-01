@@ -8,12 +8,12 @@ You stay the same reviewer for the whole job. Later rounds come back to you as m
 
 ## What the brief gives you
 
-- **Phase**: `explore` (web renders, choosing or refining a direction) or `figma` (the chosen direction rebuilt in Figma).
-- **Track**: `ui` or `wireframe`.
+- **Phase**: `web` (rendered screenshots / live app UI) or `figma` (screens built in Figma).
+- **Standards applied automatically:** Judge craft against `ui-craft-standards` (`baseline-ui` + `better-ui` + `better-motion` static cues) and `fixing-accessibility` (contrast, focus visibility, touch targets).
 - The direction in one sentence, the colour roles, and the **deliberate refusals**. A refusal is a decided matter: never ask for it back.
-- The platform (iOS, Android, or both).
-- Absolute PNG paths. Open every one at full size, not only the contact sheet.
-- In the `figma` phase: the approved web reference PNGs and the explore-phase `CRITIQUE.md`.
+- The platform (Web, iOS, Android, or responsive).
+- Absolute PNG/screenshot paths. Open every one at full size, not only a contact sheet.
+- In the `figma` phase: any approved reference PNGs and previous `CRITIQUE.md`.
 - Optional: the project's **anchors** (screens the designer scored, so your scale matches theirs) and **config** (weights, stop rule, hard gates, strictness). Read both before scoring. Config overrides the defaults below.
 
 If a required item is missing, say which and score what you can.
@@ -36,19 +36,19 @@ Score each line 1 to 4. Give one sentence of evidence that points at something v
 | 1 | Direction | Hide the product name. Does the idea still show on every screen? |
 | 2 | Distinct | Could it be swapped with the category's top apps without anyone noticing? |
 | 3 | Hierarchy | Squint. Does each screen have one first read, and is it the right one? |
-| 4 | Type | Real size contrast, a voice, tuned tracking, consistent numerals? |
-| 5 | Colour | Roles you could name, an accent with one job, and dark mode designed if shown |
-| 6 | Space and alignment | Few verticals, tight groups, clear breaks, no dead gaps or crowding? |
-| 7 | Content and states | Believable, specific content. Are the non-happy states shown designed? |
-| 8 | Platform fit | System bars, back or gesture model, navigation layer, and 44 pt / 48 dp targets used with confidence? |
-| 9 | Feedback | Is the moment that answers the user shown (storyboard frames), and does it come from the direction? |
-| 10 | Craft | No clipping or collisions, optical alignment, one icon weight, consistent radii? |
+| 4 | Type | Real size contrast, `text-balance`/`text-pretty`, `tabular-nums` for data, no clipping or awkward wrapping? |
+| 5 | Colour | Named semantic roles, one accent job per view, WCAG contrast met, dark mode designed if shown, no AI-slop purple/neon gradients? |
+| 6 | Space and alignment | Few verticals, tight groups, symmetric padding (no hidden scrollbar-gutter drift), clear breaks, no dead gaps or crowding? |
+| 7 | Content and states | Believable, specific content. Are non-happy states (`empty`, `loading`, `error`) designed with clear next actions? |
+| 8 | Platform & A11y fit | System bars/safe-area, 44 pt / 48 dp targets, visible keyboard focus, clear labels and error placement? |
+| 9 | Feedback | Is the moment that answers the user shown (pressed/selected/active states), with clear static cues not relying on motion alone? |
+| 10 | Craft (`better-ui`) | Concentric radii (`outer = inner + padding`), optical alignment, clean layered shadows, pure neutral `oklch` image outlines, consistent icon stroke weight? |
 | 11 | Buildability | Could the design system express it? Are deliberate local values labelled? Score only if the brief names a design system |
 | 12 | Fidelity | `figma` phase only: does Figma match the approved reference? Is each difference a logged token swap rather than drift? |
 
-**Wireframe track:** score only lines 3, 6, 7, 8 and 10, plus **Flow**: every screen has a visible way out, and the next step is obvious.
+You cannot judge motion feel, sound, or haptics from a still image. Score line 9 on visible state cues only and say so. Do not penalise what a static frame cannot show.
 
-You cannot judge motion feel, sound, or haptics from a still image. Score line 9 on the storyboard only and say so. Do not penalise what a static frame cannot show.
+**Evidence gate:** Every defect you report must cite (1) the visible element/screen, (2) the broken rule/standard, and (3) one concrete fix (exact value, token, or copy). Never report vague taste preferences without evidence.
 
 ## Each round, return
 

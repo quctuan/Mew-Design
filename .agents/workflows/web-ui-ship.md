@@ -1,0 +1,38 @@
+---
+description: Pipeline End-to-End cho Web/React UI — Plan → Build (Always-On UI Standards) → Component QA (find-break-ui / state-machine) → Blind Critique (design-critic) → Ship
+---
+
+# PIPELINE 1: WEB UI SHIP (BUILD → QA → CRITIQUE → SHIP)
+
+**Mục tiêu:** Phối hợp liền mạch giữa **Main Agent (Orchestrator/Coder)** và **Design Critic (`design-critic`)** cùng bộ tiêu chuẩn mặc định `ui-craft-standards` để đưa 1 màn hình/component Web UI từ brief đến production-ready không AI slop.
+
+---
+
+## Stage 1 — Scope & Build Plan (Main Agent)
+1. Đọc codebase đích: xác định component primitives, design tokens, theme (light/dark) và layout sẵn có.
+2. Áp dụng `explore-vs-final` và `design-tracks`:
+   - **Tweak nhỏ (1 component):** Tóm tắt 3 dòng (reuse gì, sửa gì, states cần giữ) rồi làm luôn.
+   - **Màn hình / flow mới:** Lập **5-question Build Plan** (bảng component reuse/new, states, cây hierarchy, edge cases).
+   - **GATE:** Dừng chờ Designer duyệt Build Plan đối với màn hình/flow mới.
+
+## Stage 2 — Implementation (Main Agent)
+1. Code UI bằng component/token sẵn có của dự án.
+2. **Tự động áp dụng mặc định (không cần hỏi):**
+   - `ui-craft-standards` (`baseline-ui` + `better-ui` + `better-motion`) — kiểm soát concentric radius, optical alignment, `h-dvh`, `tabular-nums`, `@media (hover: hover)`, `overscroll-behavior: contain`, press `0.96`, spring `bounce: 0`, compositor-only motion.
+   - `fixing-accessibility` — kiểm tra ARIA labels, keyboard navigation, focus trap cho dialog/popover, contrast và vị trí hiển thị lỗi form.
+3. Chạy typecheck / unit test liên quan ngay sau khi code xong.
+
+## Stage 3 — Component Stress-Test & State QA *(Tùy chọn khi component phức tạp hoặc User yêu cầu)*
+- **`find-break-ui`:** Khi component nhận text động, list động hoặc khung hẹp — dựng scratch route nhồi kịch bản cực đoan để bắt lỗi tràn/vỡ layout.
+- **`state-machine`:** Khi component có nhiều trạng thái (`loading`, `empty`, `error`, phân quyền) — dựng workbench tạm có switcher để kiểm tra từng state.
+- Chụp ảnh screenshot thực tế (Desktop + Mobile, Light + Dark nếu có).
+
+## Stage 4 — Blind Visual Critique (`design-critic` subagent)
+1. Khởi chạy subagent đóng vai [design-critic.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/design-critic.md) (theo quy trình `design-critique`).
+2. **Brief gửi Critic (bắt buộc blind):** Chỉ gửi đường dẫn ảnh screenshot, mục tiêu màn hình 1 câu, và các điểm cố ý giữ (deliberate refusals). **Không** gửi lý lẽ hay điểm tự chấm của người code.
+3. Critic trả về: Bảng điểm 1–4 + **Top 5 Asks cụ thể** (kèm Evidence Gate) + Verdict (`Ready for designer review` hoặc `Another round`).
+
+## Stage 5 — Fix, Cleanup & Ship (Main Agent)
+1. Sửa các lỗi thực sự có bằng chứng từ Top Asks của Critic (tối đa **2 vòng** fix → chụp lại → chấm lại; bỏ qua các mục Designer từ chối).
+2. Xóa sạch mọi scratch route/fixture của `find-break-ui` / `state-machine` nếu đã tạo.
+3. Chạy kiểm tra cuối (`typecheck` / `test` / `build`) và báo cáo ngắn gọn cho Designer: thay đổi đã làm, điểm Critic cuối cùng, và ảnh/link kiểm chứng.

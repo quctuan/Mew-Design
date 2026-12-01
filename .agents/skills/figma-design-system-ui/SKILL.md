@@ -7,33 +7,15 @@ metadata:
   mcp-server: figma
 ---
 
-Read [Codex runtime guidance](../../CODEX_RUNTIME.md) before this workflow.
-
-
 # Figma design-system UI
 
 Production UI is reviewed as a **design**, not a flow. Everything built here should use the destination's published components and bound variables, so it survives mode changes, library updates, and handoff. This skill contains no component keys, mode IDs, or token values. Query them live and record the stable ones in the project's own docs.
 
 ---
 
-## 0. This is the UI track
+## 0. Pre-build checklist
 
-| | Wireframe track | **UI track (this skill)** |
-|---|---|---|
-| Source | Wireframe kit or primitives | The product's design system |
-| Fidelity | Grayscale, structural | Production visual |
-| Tokens | None; direct values | Bind variables |
-| Reviewed as | A flow | A design |
-
-Sequence: `ux-designer` → project context → **this skill** → `ui-designer` → `ux-copywriter` → five-question build plan and designer review → build. `ui-designer` is the step that separates this track from the wireframe track; do not skip it. Load `figma-mcp-api` before writing Plugin API code.
-
-### Read the full references
-
-For a full build, read every file in `references/` of `ux-designer`, `ux-copywriter`, and `ui-designer`, roughly 67 KB in total. The `SKILL.md` files are summaries, and references do not load on their own. An isolated fix needs only the relevant file.
-
-### Look at real screens
-
-Search Mobbin MCP before settling an open visual or interaction pattern. References give principles; Mobbin gives visual evidence from shipping apps, including the state a screen is in (keyboard open, empty, loading). Look at the images, cite `mobbin_url`, and borrow the mechanism rather than the screen. If Mobbin is not connected, say that this evidence step could not run. The `figma-wireframe-kit` skill §0 has the full procedure, including the ad-inventory check for ad-supported products.
+Load `figma-mcp-api` before writing Plugin API code (`use_figma`), and review the five-question build plan (`design-tracks`) with the designer before a substantial canvas write.
 
 ### Build plan: where to look for components
 
