@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: Apply when deciding construction fidelity between exploratory design options (for comparison) and final production handoff (auto-layout, bound tokens, complete states).
+---
+
 # Explore versus final
 
 When the designer requests alternatives, experiments, or options that may be discarded, build for comparison and iteration: direct positioning and local values are fine, because auto layout and token binding are costs paid for work that lasts.

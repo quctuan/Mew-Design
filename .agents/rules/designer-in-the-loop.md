@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Designer-in-the-loop collaboration rules: ask before changing approved work, diagnose before fixing, and let the designer judge feel and taste.
+---
+
 # The designer judges; approved work is not yours to change
 
 Three habits that a long motion or UI project taught the hard way. They apply to every track.

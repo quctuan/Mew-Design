@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: Apply when planning or building a new screen, flow, or component. Defines skill activation tiers and the mandatory five-question UI build plan.
+---
+
 # Route design work through the right track
 
 For a new flow or screen, determine whether the result is web/React UI, Figma production UI, or a marketing demo before writing. Read the project brief and design rules. Apply `explore-vs-final` to decide whether the output is being compared or prepared for handoff.

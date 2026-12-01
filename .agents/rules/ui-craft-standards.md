@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Mandatory always-on UI craft standards combining baseline-ui, better-ui, and better-motion for every UI task.
+---
+
 # Mandatory UI Craft Standards (Always-On Default)
 
 > Applies automatically to **every** web/React/CSS/HTML UI task from the first line of code. Do not wait for the user to ask for `baseline-ui`, `better-ui`, or `better-motion`. For deep recipes (shadow layers, icon grids, shared `layoutId`, drag, height animation, performance audit), load the full sub-docs inside `.agents/skills/better-ui/` and `.agents/skills/better-motion/`.

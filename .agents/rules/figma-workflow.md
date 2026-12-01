@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: Apply before any Figma MCP read or write call. Enforces advisory-by-default, single pinned fileKey, restore points before writing, section boundaries, and post-write verification.
+---
+
 # Figma workflow
 
 Use this rule in a project where the designer wants these canvas safety conventions. Keep it without `paths:` frontmatter so it applies from the first turn, before any Figma call.

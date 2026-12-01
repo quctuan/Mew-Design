@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Concise, decision-focused writing style for chat responses, product specs, and UI handoff documentation.
+---
+
 # Design writing style
 
 Use the language requested by the designer and keep interface copy in the product's target language. Code, variable names, and node IDs stay as they are.
