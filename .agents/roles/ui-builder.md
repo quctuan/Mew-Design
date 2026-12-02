@@ -16,6 +16,9 @@ Create one new labelled section in empty canvas space (for example `Onboarding �
 
 Build exactly the screens, components, and states in the plan:
 
+- **ZERO hand-drawn primitives (Hard Ban):** Never write `makeBtn`, `makeInput`, `makeCheckbox`, `makeToggle`, `makeSlider`, `makeBadge`, custom panels, toolbars, or node chrome with `figma.createFrame()` when published DS components exist. Enumerate all subscribed libraries + reference screen instances (`key`, variant axes, `SLOT` names) and verify visual shell parity via screenshot BEFORE the first write.
+- **1-Before-Many & `SLOT` Padding Check:** Never batch-generate a multi-screen flow in one shot. Build **1 representative screen per shell type** first, query `slot.padding*` before appending into any component `SLOT` (wrap in a padded Auto Layout frame if `0px`), call `resize()` *before* setting `"AUTO"` / `"FILL"`, verify with the **Automated Geometry & Spacing Gate** (`figma-design-system-ui` §7) + close-up screenshot, and only then scale out to the remaining screens.
+- **Mandatory Geometry & Spacing Gate:** Before reporting done, run the `figma-design-system-ui` §7 audit on the finished section (`edgeInset >= 12px` inside cards/panels, `sectionGap > innerGap`, zero sibling overlaps or unclipped overflow, zero unintended text truncation, and explicit wires/connectors where the flow requires them).
 - Reuse the components the plan names, by the references it gives. A new component the plan lists is built in the product file as a labelled proposal, never in the library.
 - Bind every bindable value through the semantic layer; never bind a primitive. Bind only the tokens the token map approves.
 - Name each layer after its `data-layer` when building from a web reference, so parity can match them.

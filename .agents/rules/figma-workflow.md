@@ -36,6 +36,9 @@ Do not claim a scoped snapshot is a complete restorable version. Inspect existin
 
 An MCP timeout does not prove that a write failed. Read the file state before retrying a clone, import, transform, or delete; repeating a completed write duplicates it. After a write, verify the affected nodes numerically and capture a screenshot when visual output matters.
 
+- **Component-First Gate (Lesson Learned):** Never draw fake UI primitives (`button`, `input`, `checkbox`, `toggle`, `slider`, `tag`, `panel`, `top-nav`, `toolbar`, `node`) with raw `figma.createFrame()` in a production file that subscribes to a Design System. Always inventory all published components/variants/slots from `get_libraries` + reference screens first, instantiate real components into real slots, and verify both instance counts and visual screenshots (catching wrong variant modes, text truncation, or placeholder imagery) before reporting done.
+- **1-Before-Many & Spacing Gate (Lesson Learned):** For multi-screen builds, build and verify **1 representative screen per shell type** first (querying `slot.padding*` before appending into component slots, and calling `resize()` before `"AUTO"` / `"FILL"`) before scaling out. Before reporting done, run the `figma-design-system-ui` §7 Automated Geometry & Spacing Gate (`edgeInset >= 12px` in panels/cards, `sectionGap > innerGap`, zero sibling overlaps or unclipped overflow) and inspect close-up screenshots.
+
 Figma MCP can inspect geometry and the reaction graph. It cannot play Present mode; ask the designer to judge motion in Figma before calling a prototype finished.
 
 ## 6. Publish docs from the working file

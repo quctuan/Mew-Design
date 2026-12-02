@@ -17,6 +17,24 @@ Production UI is reviewed as a **design**, not a flow. Everything built here sho
 
 Load `figma-mcp-api` before writing Plugin API code (`use_figma`), and review the five-question build plan (`design-tracks`) with the designer before a substantial canvas write.
 
+### HARD GATE: Zero Hand-Drawn Primitives (Lesson Learned)
+
+**NEVER write custom `makeBtn()`, `makeInput()`, `makeCheckbox()`, `makeBadge()`, `makeToggle()`, `makeSlider()`, custom Top Bars, Panels, Toolbars, Selection Boxes, or Nodes with `figma.createFrame()` when the destination file's Design System already publishes them.** Even if a hand-drawn frame binds semantic color/radius variables, it is **NOT** a design-system build: it breaks component parity, misses native variant states/slots, and fails Designer review.
+
+Enforce this 3-step gate **before the first write `use_figma` call**:
+
+1. **Full Live Inventory First:** Run `get_libraries` + scan existing approved reference screens on the target file (extracting every `INSTANCE` → main component/set `key`, `variantOptions`, `componentPropertyDefinitions`, and `SLOT` names) + inspect any linked component library file. Save and read the full inventory — never sample 5 components and improvise the rest.
+2. **Visual Reference Parity Check:** Screenshot at least 1 approved reference screen for each shell type (e.g., Canvas `Fiora space`, Focus Mode `overlay-modal` + `1224×840` modal, and the team's Flow presentation `Flow` / `Title` / `Note` components) and match the exact shell component variant, presentation rhythm, and **100% Auto Layout hierarchy** (every layout container must have `layoutMode = "VERTICAL" | "HORIZONTAL"`; never build screens with raw `layoutMode = "NONE"` frames). Never leave wrong variant defaults (such as `list-has-tab` nav on a canvas screen or `level 2` breadcrumb title on a section header).
+3. **Post-Build Instance, Text Style & Auto Layout Audit:** Before presenting work, run a read-only audit verifying (a) all UI controls are published DS component instances from the target library (clone approved shell templates like `Fiora space` / `focus mode` / `Flow` / `Title` / `Note` to preserve dot-grid patterns, top-nav icon overrides, and presentation styles), (b) **100% `textStyleId` compliance** using official system Text Styles (`T10`/`T12`/`T14`/`T16` — zero unstyled hardcoded font sizes), (c) `unexpectedNonAL = []` (100% Auto Layout on layout containers), AND (d) inspect close-up screenshots for variant text truncation, wrong default placeholder images, or overlapping resized instances (`rescale()` instead of `resize()` when scaling composite node instances).
+
+### HARD GATE: 1-Before-Many & `SLOT` Inspection (Lesson Learned)
+
+Batch-generating 5–12 screens in a single script multiplies every padding, slot, or API bug across the whole section. Enforce these 3 rules on every multi-screen build:
+
+1. **Query `SLOT` padding before appending:** Never assume a component `SLOT` (e.g., a panel's `SLOT content`) has built-in padding. Read `{ paddingLeft, paddingRight, paddingTop, paddingBottom, itemSpacing }` on the target `SLOT` first. If `paddingLeft === 0`, wrap appended content in an Auto Layout frame with explicit container padding (`>= 12px`, typically `16px`).
+2. **1-Before-Many:** Build **1 representative screen per shell type** first (e.g., 1 Canvas screen + 1 Focus Mode screen), run the **Automated Geometry & Spacing Gate (§7)** + inspect a close-up screenshot, and fix every padding/overlap/truncation issue *before* cloning or generating the remaining states.
+3. **`resize()` before `"AUTO"` / `"FILL"`:** In the Figma Plugin API, calling `node.resize(w, h)` after setting `primaryAxisSizingMode = "AUTO"` or `counterAxisSizingMode = "AUTO"` silently flips the axis back to `"FIXED"`. Always call `resize()` first, then set `"AUTO"` / `"FILL"` (and re-check in the §7 audit).
+
 ### Build plan: where to look for components
 
 The `design-tracks` rule defines the five-question plan. For question 1 (which components already exist), look in this order:
@@ -269,6 +287,65 @@ return frame.findAllWithCriteria({ types: ['TEXT'] })
 ```
 
 When chrome changes (a taller keyboard, a new banner), recompute the visible area and tell the designer how many items still fit. Do not let them discover it.
+
+### Automated Geometry & Spacing Gate (mandatory post-write check)
+
+Run this read-only check on the first reference screen (1-Before-Many) and again on the final section before reporting done. Fix every violation or document the intentional exception (e.g., full-bleed cover image or divider).
+
+```js
+const root = await figma.getNodeByIdAsync(SECTION_OR_FRAME_ID);
+const issues = { tightEdge: [], flatSpacing: [], overlap: [], unclippedOverflow: [] };
+const isSurface = n => (n.type === 'FRAME' || n.type === 'INSTANCE') && n.visible &&
+  ((n.strokes?.length > 0) || (n.fills?.length > 0 && n.cornerRadius > 0)) &&
+  n.width >= 160 && n.height >= 80;
+
+for (const box of root.findAll(n => 'children' in n && n.visible && n.layoutMode !== 'NONE')) {
+  const b = box.absoluteBoundingBox;
+  if (!b) continue;
+  const kids = box.children.filter(c => c.visible && c.layoutPositioning !== 'ABSOLUTE' && c.absoluteBoundingBox);
+
+  // 1. Edge inset < 12px inside bordered/card/panel containers (catches 0px SLOT padding)
+  if (isSurface(box) && kids.length > 0 && !/bar|nav|tab|row|header|footer|thumb|media|img/i.test(box.name)) {
+    const padL = box.paddingLeft ?? 0, padR = box.paddingRight ?? 0;
+    const minInset = Math.min(...kids.map(k => Math.min(
+      k.absoluteBoundingBox.x - b.x,
+      (b.x + b.width) - (k.absoluteBoundingBox.x + k.absoluteBoundingBox.width)
+    )));
+    if (padL === 0 && padR === 0 && minInset < 12) {
+      issues.tightEdge.push({ id: box.id, name: box.name, minInset: Math.round(minInset) });
+    }
+  }
+
+  // 2. Spacing hierarchy: outer section gap must exceed inner group gap
+  for (const k of kids) {
+    if ('layoutMode' in k && k.layoutMode === box.layoutMode && k.children?.length > 1) {
+      if (box.itemSpacing > 0 && k.itemSpacing >= box.itemSpacing && box.itemSpacing < 16) {
+        issues.flatSpacing.push({ outer: box.name, outerGap: box.itemSpacing, inner: k.name, innerGap: k.itemSpacing });
+      }
+    }
+  }
+
+  // 3. Sibling bounding-box overlap (> 2px) & unclipped overflow
+  for (let i = 0; i < kids.length; i++) {
+    const a = kids[i].absoluteRenderBounds || kids[i].absoluteBoundingBox;
+    if (box.clipsContent === false && (a.x < b.x - 2 || a.y < b.y - 2 || a.x + a.width > b.x + b.width + 2 || a.y + a.height > b.y + b.height + 2)) {
+      issues.unclippedOverflow.push({ parent: box.name, child: kids[i].name, childId: kids[i].id });
+    }
+    for (let j = i + 1; j < kids.length; j++) {
+      const c = kids[j].absoluteRenderBounds || kids[j].absoluteBoundingBox;
+      const ox = Math.min(a.x + a.width, c.x + c.width) - Math.max(a.x, c.x);
+      const oy = Math.min(a.y + a.height, c.y + c.height) - Math.max(a.y, c.y);
+      if (ox > 2 && oy > 2) {
+        issues.overlap.push({ parent: box.name, a: kids[i].name, b: kids[j].name, ox: Math.round(ox), oy: Math.round(oy) });
+      }
+    }
+  }
+}
+return issues;
+```
+
+- **Zero tolerance on `overlap` and `unclippedOverflow`** inside panels/cards/modals (set `clipsContent = true` on containers holding illustrations or thumbnails).
+- **Canvas node flows:** Also verify that every step/state that implies a data connection renders an explicit connector/wire between output and input ports, and every screen transition in a `Flow` row has a directional connector.
 
 ---
 
