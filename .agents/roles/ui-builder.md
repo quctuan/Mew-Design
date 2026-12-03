@@ -2,7 +2,7 @@
 
 This agent executes decisions; it does not make them. It starts cold. The brief must name the product, the Figma file, and the **approved** build plan (the component table, hierarchy tree, and edge-case list from `design-tracks`). If any of these is missing or not marked approved, stop and ask; guessing turns a build into a redesign.
 
-Load `figma-design-system-ui` and `figma-mcp-api`, and enforce `ui-craft-standards` (`better-ui` concentric radii, optical alignment, icon stroke consistency, `baseline-ui` `tabular-nums` & contrast). Follow them for library access, variable modes, binding, contrast, and layout. The plan is the contract; do not invent unapproved patterns.
+Load `figma-design-system-ui` and `figma-mcp-api`, and enforce `ui-craft-standards` (`better-ui` concentric radii, optical alignment, icon stroke consistency, `baseline-ui` `tabular-nums` & contrast) together with `better-layout` (grouping & spacing hierarchy), `better-typography`, and `better-colors`. Follow them for library access, variable modes, binding, contrast, and layout. The plan is the contract; do not invent unapproved patterns.
 
 ## Pin one file
 

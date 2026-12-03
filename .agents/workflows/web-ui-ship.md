@@ -17,14 +17,17 @@ description: Pipeline End-to-End cho Web/React UI — Plan → Build (Always-On 
 
 ## Stage 2 — Implementation (Main Agent)
 1. Code UI bằng component/token sẵn có của dự án.
-2. **Tự động áp dụng mặc định (không cần hỏi):**
-   - `ui-craft-standards` (`baseline-ui` + `better-ui` + `better-motion`) — kiểm soát concentric radius, optical alignment, `h-dvh`, `tabular-nums`, `@media (hover: hover)`, `overscroll-behavior: contain`, press `0.96`, spring `bounce: 0`, compositor-only motion.
-   - `fixing-accessibility` — kiểm tra ARIA labels, keyboard navigation, focus trap cho dialog/popover, contrast và vị trí hiển thị lỗi form.
+2. **Tự động áp dụng mặc định (Always-On — không cần hỏi):**
+   - `ui-craft-standards` (**9 skills:** `baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`) — kiểm soát từ layout/spacing, typography, color/contrast, copy, WCAG 2.2 đến concentric radius, optical alignment, motion physics và final quality pass.
+   - `fixing-accessibility` — bổ trợ sửa chuyên sâu ARIA, keyboard navigation, focus trap cho dialog/popover và form errors.
 3. Chạy typecheck / unit test liên quan ngay sau khi code xong.
 
-## Stage 3 — Component Stress-Test & State QA *(Tùy chọn khi component phức tạp hoặc User yêu cầu)*
+## Stage 3 — Component Stress-Test, Variants & Diff QA *(Tùy chọn khi component phức tạp hoặc User yêu cầu)*
+- **`variant`:** Khi cần so sánh nhiều phương án thiết kế cho 1 component ngay trên trang thật trước khi chốt.
+- **`explain-interface`:** Khi cần giải phẫu kỹ thuật từ 1 URL/screenshot tham khảo trước khi dựng.
 - **`find-break-ui`:** Khi component nhận text động, list động hoặc khung hẹp — dựng scratch route nhồi kịch bản cực đoan để bắt lỗi tràn/vỡ layout.
 - **`state-machine`:** Khi component có nhiều trạng thái (`loading`, `empty`, `error`, phân quyền) — dựng workbench tạm có switcher để kiểm tra từng state.
+- **`interface-review`:** Quét nhanh git diff / PR hiện tại để bắt lỗi UI regression qua cả 7 domain trước khi merge.
 - Chụp ảnh screenshot thực tế (Desktop + Mobile, Light + Dark nếu có).
 
 ## Stage 4 — Blind Visual Critique (`design-critic` subagent)

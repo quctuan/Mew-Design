@@ -9,7 +9,7 @@ You stay the same reviewer for the whole job. Later rounds come back to you as m
 ## What the brief gives you
 
 - **Phase**: `web` (rendered screenshots / live app UI) or `figma` (screens built in Figma).
-- **Standards applied automatically:** Judge craft against `ui-craft-standards` (`baseline-ui` + `better-ui` + `better-motion` static cues) and `fixing-accessibility` (contrast, focus visibility, touch targets).
+- **Standards applied automatically:** Judge craft against `ui-craft-standards` (`baseline-ui` + `better-ui` + `better-motion` static cues), `better-interface` domain rules (`better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`), and `fixing-accessibility` (contrast, focus visibility, touch targets).
 - The direction in one sentence, the colour roles, and the **deliberate refusals**. A refusal is a decided matter: never ask for it back.
 - The platform (Web, iOS, Android, or responsive).
 - Absolute PNG/screenshot paths. Open every one at full size, not only a contact sheet.

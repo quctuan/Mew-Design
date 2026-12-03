@@ -8,14 +8,14 @@ description: Apply when planning or building a new screen, flow, or component. D
 For a new flow or screen, determine whether the result is web/React UI, Figma production UI, or a marketing demo before writing. Read the project brief and design rules. Apply `explore-vs-final` to decide whether the output is being compared or prepared for handoff.
 
 ### Skill Activation Tiers
-1. **Always-On Default (mandatory on every UI task):** `ui-craft-standards` (`baseline-ui` + `better-ui` + `better-motion`). Applied automatically without waiting for the user to ask.
+1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Applied automatically without waiting for the user to ask.
 2. **Context-Triggered (load automatically when the task matches):**
    - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.
    - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.
    - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.
    - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.
    - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.
-3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs).
+3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot).
 
 ### Track Routing
 - **Web / React UI:** Build with existing project components & tokens while enforcing `ui-craft-standards` by default + `fixing-accessibility` for interactive controls. Run `find-break-ui` / `state-machine` / `design-critique` when requested.
