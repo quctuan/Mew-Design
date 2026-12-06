@@ -37,3 +37,13 @@ class OntologyTests(unittest.TestCase):
                 self.assertEqual(lines[n['line']-1],n['text'].splitlines()[0])
                 self.assertEqual(n['status'],'recorded')
         self.assertEqual(o.validate(self.graph),6)
+
+    def test_default_skills_follow_track(self):
+        expected=set(self.graph['default_ui_skills'])
+        self.assertEqual(len(expected),9)
+        for track in ('web','figma','demo'):
+            self.assertEqual(set(o.query(self.graph,track,'')['default_ui_skills']),expected)
+        self.assertEqual(o.query(self.graph,'documentation','')['default_ui_skills'],[])
+    def test_missing_default_skill_rejected(self):
+        self.graph['default_ui_skills'][0]='nonexistent-skill'
+        with self.assertRaises(AssertionError):o.validate(self.graph)

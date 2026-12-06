@@ -8,7 +8,7 @@ description: Apply when planning or building a new screen, flow, or component. D
 For a new flow or screen, determine whether the result is web/React UI, Figma production UI, or a marketing demo before writing. Read the project brief and design rules. Apply `explore-vs-final` to decide whether the output is being compared or prepared for handoff.
 
 ### Skill Activation Tiers
-1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Applied automatically without waiting for the user to ask.
+1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Load all nine SKILL.md entry points automatically before any UI creation, revision or review. Read deeper references on demand. Apply platform-specific checks only where relevant; record not-applicable checks with a reason. `better-interface` is the default final pass, not permission to run user-invoked QA.
 2. **Context-Triggered (load automatically when the task matches):**
    - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.
    - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.

@@ -1,4 +1,6 @@
 ---
+
+UI stages automatically apply all nine default skills from [ui-craft-standards](../rules/ui-craft-standards.md). Role permissions, approval gates and user-invoked QA triggers remain in force.
 description: Pipeline End-to-End cho Web/React UI — Plan → Build (Always-On UI Standards) → Component QA (find-break-ui / state-machine) → Blind Critique (design-critic) → Ship
 ---
 

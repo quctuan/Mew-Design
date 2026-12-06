@@ -1,4 +1,6 @@
 ---
+
+UI stages automatically apply all nine default skills from [ui-craft-standards](../rules/ui-craft-standards.md). Role permissions, approval gates and user-invoked QA triggers remain in force.
 description: Pipeline End-to-End cho Figma Production UI — Discovery & Plan → Build (ui-builder) → Audit (figma-auditor + token_scanner) → Blind Critique (design-critic) → Hand-off
 ---
 

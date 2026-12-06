@@ -6,7 +6,7 @@ Chào mừng bạn đến với **Mew-Design AI Studio System**. Tài liệu nà
 
 ## 🏛️ 1. Triết lý & Tiêu chuẩn UI Mặc định (ALWAYS-ON)
 
-Mọi Agent khi đụng vào **bất kỳ giao diện nào (Web/React/CSS/HTML/Figma)** đều **BẮT BUỘC tự động áp dụng** bộ 3 tiêu chuẩn **`baseline-ui` + `better-ui` + `better-motion`** (định nghĩa chi tiết tại [ui-craft-standards.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/rules/ui-craft-standards.md)) — **không chờ người dùng phải gọi skill**:
+Mọi Agent khi đụng vào **bất kỳ giao diện nào (Web/React/CSS/HTML/Figma)** đều **BẮT BUỘC tự động áp dụng** bộ 9 tiêu chuẩn **`baseline-ui` + `better-accessibility` + `better-colors` + `better-interface` + `better-layout` + `better-motion` + `better-typography` + `better-ui` + `better-writing`** (định nghĩa chi tiết tại [ui-craft-standards.md](.agents/rules/ui-craft-standards.md)) — **không chờ người dùng phải gọi skill**:
 
 1. **Anti-AI-Slop & Baseline (`baseline-ui`):**
    - Dùng component primitive accessible có sẵn (`Base UI`, `Radix`, `React Aria`) và token của dự án trước; không tự viết lại keyboard/focus bằng tay.
@@ -31,9 +31,9 @@ Mọi Agent khi đụng vào **bất kỳ giao diện nào (Web/React/CSS/HTML/F
 
 | Role | Định danh File | Skills lồng ghép | Trách nhiệm chính |
 | :--- | :--- | :--- | :--- |
-| **Design Critic** | [design-critic.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/design-critic.md) | `ui-craft-standards` (mặc định) + `fixing-accessibility` + `design-critique` | Giám khảo độc lập chấm điểm screenshot/PNG theo thang 1–4, áp dụng Evidence Gate (chỉ báo lỗi có bằng chứng + 1 cách sửa cụ thể). |
-| **UI Builder** | [ui-builder.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/ui-builder.md) | `figma-design-system-ui` + `figma-mcp-api` + `ui-craft-standards` | Dựng Production UI chuẩn xác trên Figma từ Build Plan đã duyệt, bound tokens, giữ đúng concentric radius / optical alignment / `tabular-nums`. |
-| **Figma Auditor** | [figma-auditor.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/figma-auditor.md) | `figma-mcp-api` + `token_scanner` + `ui-craft-standards` + `fixing-accessibility` | Kiểm toán file Figma read-only: đo % token compliance, kiểm tra component reuse, contrast và layout hygiene. |
+| **Design Critic** | [design-critic.md](.agents/roles/design-critic.md) | `ui-craft-standards` (mặc định) + `fixing-accessibility` + `design-critique` | Giám khảo độc lập chấm điểm screenshot/PNG theo thang 1–4, áp dụng Evidence Gate (chỉ báo lỗi có bằng chứng + 1 cách sửa cụ thể). |
+| **UI Builder** | [ui-builder.md](.agents/roles/ui-builder.md) | `figma-design-system-ui` + `figma-mcp-api` + `ui-craft-standards` | Dựng Production UI chuẩn xác trên Figma từ Build Plan đã duyệt, bound tokens, giữ đúng concentric radius / optical alignment / `tabular-nums`. |
+| **Figma Auditor** | [figma-auditor.md](.agents/roles/figma-auditor.md) | `figma-mcp-api` + `token_scanner` + `ui-craft-standards` + `fixing-accessibility` | Kiểm toán file Figma read-only: đo % token compliance, kiểm tra component reuse, contrast và layout hygiene. |
 
 ---
 
@@ -60,39 +60,52 @@ flowchart TD
 
 ---
 
-## 🧰 4. Phân tầng Kích hoạt 13 Core Skills
+## 🧰 4. Phân tầng Kích hoạt 22 Core Skills
 
-### Lớp 1: Mặc định luôn bật cho mọi UI (Always-On — 3 skills)
+### Lớp 1: Mặc định luôn bật cho mọi UI (Always-On — 9 skills)
 *(Áp dụng tự động qua rule `ui-craft-standards.md`, tự mở sub-doc khi cần chi tiết)*
-- [`baseline-ui`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/baseline-ui/SKILL.md): Bộ luật cứng `MUST/SHOULD/NEVER` chống AI slop trên web/React/Tailwind.
-- [`better-ui`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/better-ui/SKILL.md): Thông số chuẩn xác cho surface, concentric radius, optical alignment, shadows, image outlines và icon states.
-- [`better-motion`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/better-motion/SKILL.md): Quy tắc chọn motion theo tần suất, physics (`bounce: 0`, press `0.96`), công thức enter/exit/icon swap/layoutId/drag và performance.
+- [`baseline-ui`](.agents/skills/baseline-ui/SKILL.md): Bộ luật cứng `MUST/SHOULD/NEVER` chống AI slop trên web/React/Tailwind.
+- [`better-ui`](.agents/skills/better-ui/SKILL.md): Thông số chuẩn xác cho surface, concentric radius, optical alignment, shadows, image outlines và icon states.
+- [`better-motion`](.agents/skills/better-motion/SKILL.md): Quy tắc chọn motion theo tần suất, physics (`bounce: 0`, press `0.96`), công thức enter/exit/icon swap/layoutId/drag và performance.
+
+- [`better-accessibility`](.agents/skills/better-accessibility/SKILL.md): Keyboard, focus, semantics, screen reader và khả năng tiếp cận.
+- [`better-colors`](.agents/skills/better-colors/SKILL.md): Semantic tokens, bảng màu, theme và tương phản.
+- [`better-interface`](.agents/skills/better-interface/SKILL.md): Rà soát cuối mặc định trên toàn giao diện, ghi rõ bằng chứng và giới hạn.
+- [`better-layout`](.agents/skills/better-layout/SKILL.md): Grouping, alignment, spacing hierarchy và responsive.
+- [`better-typography`](.agents/skills/better-typography/SKILL.md): Thang chữ, wrapping, line-height và khả năng đọc.
+- [`better-writing`](.agents/skills/better-writing/SKILL.md): Nhãn, thông báo lỗi, empty state và hướng dẫn hành động.
+
+Đọc cả 9 file `SKILL.md` trước tác vụ UI; các tài liệu chuyên sâu chỉ nạp khi cần. Áp dụng theo nền tảng và phạm vi role; đánh dấu không áp dụng khi cần.
 
 ### Lớp 2: Tự động gọi theo ngữ cảnh công việc (Context-Triggered — 7 skills)
-- [`fixing-accessibility`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/fixing-accessibility/SKILL.md): Tự gọi khi làm form, dialog, menu, interactive control để đảm bảo ARIA, keyboard, focus trap, WCAG contrast.
-- [`figma-mcp-api`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/figma-mcp-api/SKILL.md): Tự gọi trước mọi truy vấn/ghi Figma Plugin API qua `use_figma`.
-- [`figma-design-system-ui`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/figma-design-system-ui/SKILL.md): Tự gọi khi dựng Production UI trên Figma từ thư viện Design System đã publish.
-- [`token_scanner`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/token_scanner/SKILL.md): Tự gọi để đo tỷ lệ token-hoá (% compliance) và chuẩn hóa Design Tokens/Styles trong Figma.
-- [`create-design-md`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/create-design-md/SKILL.md): Tự gọi khi cần trích xuất và chuẩn hóa `DESIGN.md` từ repo hoặc URL công khai kèm kiểm định schema.
-- [`stageshow`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/stageshow/SKILL.md): Tự gọi khi dựng ảnh minh họa sản phẩm giả lập (faux UI) hoặc walkthrough có con trỏ hoạt họa cho marketing/docs.
-- [`jira_logwork_automation`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/jira_logwork_automation/SKILL.md): Tự gọi cho quy trình Google Sheet → tạo sub-task Jira → điền link ngược → log work 8h/ngày qua `ego-browser`.
+- [`fixing-accessibility`](.agents/skills/fixing-accessibility/SKILL.md): Tự gọi khi làm form, dialog, menu, interactive control để đảm bảo ARIA, keyboard, focus trap, WCAG contrast.
+- [`figma-mcp-api`](.agents/skills/figma-mcp-api/SKILL.md): Tự gọi trước mọi truy vấn/ghi Figma Plugin API qua `use_figma`.
+- [`figma-design-system-ui`](.agents/skills/figma-design-system-ui/SKILL.md): Tự gọi khi dựng Production UI trên Figma từ thư viện Design System đã publish.
+- [`token_scanner`](.agents/skills/token_scanner/SKILL.md): Tự gọi để đo tỷ lệ token-hoá (% compliance) và chuẩn hóa Design Tokens/Styles trong Figma.
+- [`create-design-md`](.agents/skills/create-design-md/SKILL.md): Tự gọi khi cần trích xuất và chuẩn hóa `DESIGN.md` từ repo hoặc URL công khai kèm kiểm định schema.
+- [`stageshow`](.agents/skills/stageshow/SKILL.md): Tự gọi khi dựng ảnh minh họa sản phẩm giả lập (faux UI) hoặc walkthrough có con trỏ hoạt họa cho marketing/docs.
+- [`jira_logwork_automation`](.agents/skills/jira_logwork_automation/SKILL.md): Tự gọi cho quy trình Google Sheet → tạo sub-task Jira → điền link ngược → log work 8h/ngày qua `ego-browser`.
 
-### Lớp 3: Chỉ chạy khi người dùng gọi đích danh (User-Invoked QA/Review — 3 skills)
-- [`find-break-ui`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/find-break-ui/SKILL.md): Dựng trang scratch cô lập 1 component và stress-test toàn bộ kịch bản khắc nghiệt (chuỗi siêu dài, 0 item, khung hẹp...) để tìm chỗ vỡ layout.
-- [`state-machine`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/state-machine/SKILL.md): Dựng trang workbench tạm với switcher chuyển mọi trạng thái của 1 component (`loading`, `empty`, `error`, phân quyền...) bằng mock data giống thật.
-- [`design-critique`](file:///Users/tuanvq/Documents/Mew-Design/.agents/skills/design-critique/SKILL.md): Chạy vòng chấm điểm độc lập với `design-critic` trên ảnh render/screenshot, lưu lịch sử vào `CRITIQUE.md`.
+### Lớp 3: Chỉ chạy khi người dùng gọi đích danh (User-Invoked QA/Review/Explore — 6 skills)
+- [`find-break-ui`](.agents/skills/find-break-ui/SKILL.md): Dựng trang scratch cô lập 1 component và stress-test toàn bộ kịch bản khắc nghiệt (chuỗi siêu dài, 0 item, khung hẹp...) để tìm chỗ vỡ layout.
+- [`state-machine`](.agents/skills/state-machine/SKILL.md): Dựng trang workbench tạm với switcher chuyển mọi trạng thái của 1 component (`loading`, `empty`, `error`, phân quyền...) bằng mock data giống thật.
+- [`design-critique`](.agents/skills/design-critique/SKILL.md): Chạy vòng chấm điểm độc lập với `design-critic` trên ảnh render/screenshot, lưu lịch sử vào `CRITIQUE.md`.
 
 ---
+
+- [`interface-review`](.agents/skills/interface-review/SKILL.md): Review thay đổi UI khi được gọi.
+- [`variant`](.agents/skills/variant/SKILL.md): Tạo các phương án UI khi được gọi.
+- [`explain-interface`](.agents/skills/explain-interface/SKILL.md): Phân tích giao diện tham chiếu khi được gọi.
 
 ## 📜 5. Quy tắc Vận hành Studio (6 Core Rules — Luôn bật)
 
 Hệ thống tuân thủ 6 quy tắc cốt lõi tại `.agents/rules/`:
-1. [ui-craft-standards.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/rules/ui-craft-standards.md): Tiêu chuẩn UI mặc định luôn bật hợp nhất từ `baseline-ui`, `better-ui` và `better-motion`.
-2. [design-tracks.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/rules/design-tracks.md): Phân tầng kích hoạt skill và 5 bước lập kế hoạch dựng UI (Component reuse, new components, states, hierarchy, edge cases).
-3. [explore-vs-final.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/rules/explore-vs-final.md): Tách bạch ranh giới giữa bản nháp tìm kiếm ý tưởng và bản bàn giao kỹ thuật.
-4. [figma-workflow.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/rules/figma-workflow.md): Ghim File Key, lưu restore point trước mỗi lần ghi, kiểm tra canvas sau mỗi hành động ghi.
-5. [designer-in-the-loop.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/rules/designer-in-the-loop.md): Designer là người đưa ra quyết định cuối cùng về gu thẩm mỹ và phương án lựa chọn.
-6. [writing-style.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/rules/writing-style.md): Chuẩn mực ngôn từ trong specs & UI copy: súc tích, chính xác, không phóng đại.
+1. [ui-craft-standards.md](.agents/rules/ui-craft-standards.md): Tiêu chuẩn UI mặc định luôn bật hợp nhất từ `baseline-ui`, `better-ui` và `better-motion`.
+2. [design-tracks.md](.agents/rules/design-tracks.md): Phân tầng kích hoạt skill và 5 bước lập kế hoạch dựng UI (Component reuse, new components, states, hierarchy, edge cases).
+3. [explore-vs-final.md](.agents/rules/explore-vs-final.md): Tách bạch ranh giới giữa bản nháp tìm kiếm ý tưởng và bản bàn giao kỹ thuật.
+4. [figma-workflow.md](.agents/rules/figma-workflow.md): Ghim File Key, lưu restore point trước mỗi lần ghi, kiểm tra canvas sau mỗi hành động ghi.
+5. [designer-in-the-loop.md](.agents/rules/designer-in-the-loop.md): Designer là người đưa ra quyết định cuối cùng về gu thẩm mỹ và phương án lựa chọn.
+6. [writing-style.md](.agents/rules/writing-style.md): Chuẩn mực ngôn từ trong specs & UI copy: súc tích, chính xác, không phóng đại.
 
 ### Các Điều Cấm Bất Di Bất Dịch:
 - **CẤM Tự ý vẽ đè lên component thư viện chung:** Thư viện thiết kế dùng chung luôn là Read-only trừ khi có chỉ định rõ ràng.

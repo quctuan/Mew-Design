@@ -1,5 +1,16 @@
 {
   "schema_version": 1,
+  "default_ui_skills": [
+    "baseline-ui",
+    "better-accessibility",
+    "better-colors",
+    "better-interface",
+    "better-layout",
+    "better-motion",
+    "better-typography",
+    "better-ui",
+    "better-writing"
+  ],
   "nodes": [
     {
       "id": "track:web",
@@ -28,7 +39,7 @@
       ],
       "authority": "existing_repository_rule",
       "enforcement": "agent_instruction_and_manual_review",
-      "sha256": "19aac83bcbb230b5b953625665aee27130763f420a24ab548202c31f9d85af10"
+      "sha256": "5a5d5137167ae55132f6a80c022fca17de9970b7e7c194f765ffb4539272dd31"
     },
     {
       "id": "policy:ui-craft-standards:section:1",
@@ -43,8 +54,8 @@
     {
       "id": "policy:ui-craft-standards:section:2",
       "type": "RuleSection",
-      "title": "1. Baseline Anti-Slop (`baseline-ui`)",
-      "text": "## 1. Baseline Anti-Slop (`baseline-ui`)\n- **Stack & Primitives:** Reuse the project's existing tokens and accessible primitives (`Base UI`, `Radix`, `React Aria`) first. Never rebuild keyboard/focus behavior by hand; never mix primitive libraries in the same interaction surface.\n- **Layout & Viewport:** Never use `h-screen` — always use `h-dvh`. Respect `safe-area-inset` for fixed elements. Use a fixed `z-index` scale (no arbitrary `z-[999]`). Use `size-*` for square elements.\n- **Typography & Data:** `text-balance` on headings, `text-pretty` on body copy, `tabular-nums` on all numbers/metrics/tables, `truncate` or `line-clamp` for dense UI.\n- **Interaction & Copy:** Use `AlertDialog` for destructive actions; structural skeletons for loading; show errors right next to the action; never block paste in `input`/`textarea`; every empty state must have one clear next action.\n- **Visual Restraint:** Never use purple/multicolor gradients, neon glows as primary affordances, or generic AI copy. Limit accent color to one job per view.",
+      "title": "Default UI skills",
+      "text": "## Default UI skills\n\nFor every UI task, load and apply all nine skills automatically: `baseline-ui`, `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`.\nRead each SKILL.md under `.agents/skills/` before acting; load deeper reference\nfiles only when needed. Do not wait for the user to name a skill. Apply the\nstandards within the role's existing permissions and the selected track/fidelity.\nWeb/CSS-specific checks that do not apply to Figma must be marked not applicable,\nwith a reason; do not invent measurements. `better-interface` provides the default\nfinal quality pass; it does not automatically invoke blind critique, interface-review\nor other user-invoked QA. Documentation-only tasks do not trigger UI building.",
       "source": ".agents/rules/ui-craft-standards.md",
       "line": 12,
       "status": "recorded",
@@ -53,80 +64,90 @@
     {
       "id": "policy:ui-craft-standards:section:3",
       "type": "RuleSection",
-      "title": "2. Visual Surface & Icon Craft (`better-ui`)",
-      "text": "## 2. Visual Surface & Icon Craft (`better-ui`)\n- **Concentric Border Radius:** For nested surfaces with even padding `<= 24px`, `outer radius = inner radius + padding (+ border width)`.\n- **Optical Alignment:** Nudge optically where geometric centering looks off (e.g., `2px` less padding on a button's icon side, shift play triangles toward their point).\n- **Elevation vs Structure:** Use layered transparent `box-shadow` for elevation; keep borders for dividers, table cells, selected states, and form inputs (3:1 non-text contrast). Always pair a `box-shadow: 0 0 0 1px` ring with `border: 1px solid transparent` for forced-colors mode.\n- **Image Outlines:** Give content images a `1px` inset outline using pure neutral `oklch(0 0 0 / 0.1)` (light) and `oklch(1 0 0 / 0.1)` (dark) — never tinted neutrals or accent colors. Skip transparent logos/illustrations.\n- **Touch & Scroll Hygiene:** Wrap hover-only styles in `@media (hover: hover)` (prevents sticky hover on touch). Set `overscroll-behavior: contain` on all scrollable dialogs, drawers, menus, and side panels.\n- **Icons:** Match icon stroke to adjacent text weight (`1.5px` at 400 → `2.5px` at 700). One icon library per surface. Use `currentColor` for all icon SVGs (recolor via CSS per state; outline default, filled active).",
+      "title": "1. Baseline Anti-Slop (`baseline-ui`)",
+      "text": "## 1. Baseline Anti-Slop (`baseline-ui`)\n- **Stack & Primitives:** Reuse the project's existing tokens and accessible primitives (`Base UI`, `Radix`, `React Aria`) first. Never rebuild keyboard/focus behavior by hand; never mix primitive libraries in the same interaction surface.\n- **Layout & Viewport:** Never use `h-screen` — always use `h-dvh`. Respect `safe-area-inset` for fixed elements. Use a fixed `z-index` scale (no arbitrary `z-[999]`). Use `size-*` for square elements.\n- **Typography & Data:** `text-balance` on headings, `text-pretty` on body copy, `tabular-nums` on all numbers/metrics/tables, `truncate` or `line-clamp` for dense UI.\n- **Interaction & Copy:** Use `AlertDialog` for destructive actions; structural skeletons for loading; show errors right next to the action; never block paste in `input`/`textarea`; every empty state must have one clear next action.\n- **Visual Restraint:** Never use purple/multicolor gradients, neon glows as primary affordances, or generic AI copy. Limit accent color to one job per view.",
       "source": ".agents/rules/ui-craft-standards.md",
-      "line": 19,
+      "line": 23,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
     {
       "id": "policy:ui-craft-standards:section:4",
       "type": "RuleSection",
-      "title": "3. Motion Physics & Performance (`better-motion`)",
-      "text": "## 3. Motion Physics & Performance (`better-motion`)\n- **Frequency Decides Motion:** High-frequency actions (typing, row hover, tab content, frequent context/command menus) run instant or `<= 150ms` opacity/color only. Reserve expressive motion for infrequent moments (first load, success, empty state). Never use motion as the sole feedback channel.\n- **Mechanism & Performance:** Animate **compositor props only** (`transform`, `opacity`). Never animate layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`) or large `blur()`/`backdrop-filter` surfaces (`blur <= 8px` short one-shots only). Use CSS transitions or springs for interactive states (retargetable), never keyframes. Respect `prefers-reduced-motion`.\n- **Exact Values:**\n  - **Button press:** `scale(0.96)` over `150ms ease-out` (never on disabled buttons).\n  - **Duration by size:** Tooltips `150ms`, dropdowns/menus `250ms`, modals/drawers `350ms–450ms`. Exits are shorter and smaller than enters (e.g., `150ms`, `-12px translateY`).\n  - **Easing & Springs:** `ease-out` for enters/exits/states (`cubic-bezier(0.2, 0, 0, 1)` in pure CSS); `linear` for continuous loops. Springs always use `{ type: \"spring\", duration: 0.3 | 0.4 | 0.45, bounce: 0 }`.\n  - **Scale & Origin:** Tooltips/dropdowns enter from `0.96–0.97`, modals/panels from `0.98–0.99`. Always set `transform-origin` toward the trigger element.\n  - **First Render:** Set `initial={false}` on `AnimatePresence` wrapping state swaps so default state does not animate on mount.",
+      "title": "2. Visual Surface & Icon Craft (`better-ui`)",
+      "text": "## 2. Visual Surface & Icon Craft (`better-ui`)\n- **Concentric Border Radius:** For nested surfaces with even padding `<= 24px`, `outer radius = inner radius + padding (+ border width)`.\n- **Optical Alignment:** Nudge optically where geometric centering looks off (e.g., `2px` less padding on a button's icon side, shift play triangles toward their point).\n- **Elevation vs Structure:** Use layered transparent `box-shadow` for elevation; keep borders for dividers, table cells, selected states, and form inputs (3:1 non-text contrast). Always pair a `box-shadow: 0 0 0 1px` ring with `border: 1px solid transparent` for forced-colors mode.\n- **Image Outlines:** Give content images a `1px` inset outline using pure neutral `oklch(0 0 0 / 0.1)` (light) and `oklch(1 0 0 / 0.1)` (dark) — never tinted neutrals or accent colors. Skip transparent logos/illustrations.\n- **Touch & Scroll Hygiene:** Wrap hover-only styles in `@media (hover: hover)` (prevents sticky hover on touch). Set `overscroll-behavior: contain` on all scrollable dialogs, drawers, menus, and side panels.\n- **Icons:** Match icon stroke to adjacent text weight (`1.5px` at 400 → `2.5px` at 700). One icon library per surface. Use `currentColor` for all icon SVGs (recolor via CSS per state; outline default, filled active).",
       "source": ".agents/rules/ui-craft-standards.md",
-      "line": 27,
+      "line": 30,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
     {
       "id": "policy:ui-craft-standards:section:5",
       "type": "RuleSection",
-      "title": "4. Layout & Spacing (`better-layout`)",
-      "text": "## 4. Layout & Spacing (`better-layout`)\n- **Grouping & Hierarchy:** Enforce strict spacing hierarchy (`outer section gap > group gap > inner item gap`). Never use identical flat gaps across nested levels.\n- **Alignment & Reading Order:** Minimize vertical alignment rails; align text edges (not card boxes) across columns; keep DOM reading order matching visual order.\n- **Adaptivity:** Design containers so content holds up when resized (narrow/wide), translated (+30–40% expansion), or mirrored (RTL), with symmetric container padding and zero clipping.",
+      "title": "3. Motion Physics & Performance (`better-motion`)",
+      "text": "## 3. Motion Physics & Performance (`better-motion`)\n- **Frequency Decides Motion:** High-frequency actions (typing, row hover, tab content, frequent context/command menus) run instant or `<= 150ms` opacity/color only. Reserve expressive motion for infrequent moments (first load, success, empty state). Never use motion as the sole feedback channel.\n- **Mechanism & Performance:** Animate **compositor props only** (`transform`, `opacity`). Never animate layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`) or large `blur()`/`backdrop-filter` surfaces (`blur <= 8px` short one-shots only). Use CSS transitions or springs for interactive states (retargetable), never keyframes. Respect `prefers-reduced-motion`.\n- **Exact Values:**\n  - **Button press:** `scale(0.96)` over `150ms ease-out` (never on disabled buttons).\n  - **Duration by size:** Tooltips `150ms`, dropdowns/menus `250ms`, modals/drawers `350ms–450ms`. Exits are shorter and smaller than enters (e.g., `150ms`, `-12px translateY`).\n  - **Easing & Springs:** `ease-out` for enters/exits/states (`cubic-bezier(0.2, 0, 0, 1)` in pure CSS); `linear` for continuous loops. Springs always use `{ type: \"spring\", duration: 0.3 | 0.4 | 0.45, bounce: 0 }`.\n  - **Scale & Origin:** Tooltips/dropdowns enter from `0.96–0.97`, modals/panels from `0.98–0.99`. Always set `transform-origin` toward the trigger element.\n  - **First Render:** Set `initial={false}` on `AnimatePresence` wrapping state swaps so default state does not animate on mount.",
       "source": ".agents/rules/ui-craft-standards.md",
-      "line": 37,
+      "line": 38,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
     {
       "id": "policy:ui-craft-standards:section:6",
       "type": "RuleSection",
-      "title": "5. Typography (`better-typography`)",
-      "text": "## 5. Typography (`better-typography`)\n- **Scale & Rhythm:** Maintain clear size/weight contrast across heading, body, and metadata; tighten tracking slightly on large headings and keep body line-height comfortable (`1.4–1.6`).\n- **Wrapping & Truncation:** Use `text-balance` on headings, `text-pretty` on paragraphs, `tabular-nums` on all numbers/tables, and explicit `truncate` / `line-clamp` with accessible full text where needed — never allow accidental mid-word breaks or clipped descenders.\n- **Punctuation & Features:** Use proper typographic punctuation (`…`, `×`, `—`, `–`) and OpenType numeral/kerning features consistently.",
+      "title": "4. Layout & Spacing (`better-layout`)",
+      "text": "## 4. Layout & Spacing (`better-layout`)\n- **Grouping & Hierarchy:** Enforce strict spacing hierarchy (`outer section gap > group gap > inner item gap`). Never use identical flat gaps across nested levels.\n- **Alignment & Reading Order:** Minimize vertical alignment rails; align text edges (not card boxes) across columns; keep DOM reading order matching visual order.\n- **Adaptivity:** Design containers so content holds up when resized (narrow/wide), translated (+30–40% expansion), or mirrored (RTL), with symmetric container padding and zero clipping.",
       "source": ".agents/rules/ui-craft-standards.md",
-      "line": 42,
+      "line": 48,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
     {
       "id": "policy:ui-craft-standards:section:7",
       "type": "RuleSection",
-      "title": "6. Color Systems & Contrast (`better-colors`)",
-      "text": "## 6. Color Systems & Contrast (`better-colors`)\n- **Semantic Tokens Only:** Bind surface, text, border, and accent roles through semantic tokens (never raw primitive hex values). Keep accent color focused on one primary job per view.\n- **Contrast & Polarity:** Meet WCAG 2.2 AA contrast (`>= 4.5:1` normal text, `>= 3:1` large text & UI controls/borders) in both light and dark themes; never rely on color alone to convey state.",
+      "title": "5. Typography (`better-typography`)",
+      "text": "## 5. Typography (`better-typography`)\n- **Scale & Rhythm:** Maintain clear size/weight contrast across heading, body, and metadata; tighten tracking slightly on large headings and keep body line-height comfortable (`1.4–1.6`).\n- **Wrapping & Truncation:** Use `text-balance` on headings, `text-pretty` on paragraphs, `tabular-nums` on all numbers/tables, and explicit `truncate` / `line-clamp` with accessible full text where needed — never allow accidental mid-word breaks or clipped descenders.\n- **Punctuation & Features:** Use proper typographic punctuation (`…`, `×`, `—`, `–`) and OpenType numeral/kerning features consistently.",
       "source": ".agents/rules/ui-craft-standards.md",
-      "line": 47,
+      "line": 53,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
     {
       "id": "policy:ui-craft-standards:section:8",
       "type": "RuleSection",
-      "title": "7. Interface Copy (`better-writing`)",
-      "text": "## 7. Interface Copy (`better-writing`)\n- **Clear & Actionable:** Write concise, product-voice labels, empty states, confirmations, and error messages that tell the user what happened and what to do next. Never leak internal spec codes, technical jargon, or generic marketing fluff into UI copy.",
+      "title": "6. Color Systems & Contrast (`better-colors`)",
+      "text": "## 6. Color Systems & Contrast (`better-colors`)\n- **Semantic Tokens Only:** Bind surface, text, border, and accent roles through semantic tokens (never raw primitive hex values). Keep accent color focused on one primary job per view.\n- **Contrast & Polarity:** Meet WCAG 2.2 AA contrast (`>= 4.5:1` normal text, `>= 3:1` large text & UI controls/borders) in both light and dark themes; never rely on color alone to convey state.",
       "source": ".agents/rules/ui-craft-standards.md",
-      "line": 51,
+      "line": 58,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
     {
       "id": "policy:ui-craft-standards:section:9",
       "type": "RuleSection",
-      "title": "8. Accessibility (`better-accessibility`)",
-      "text": "## 8. Accessibility (`better-accessibility`)\n- **Keyboard, Focus & Semantics:** Use native HTML semantics first; guarantee full keyboard reachability, visible `:focus-visible` rings, proper ARIA/accessible names, form error association (`aria-describedby`), `>= 44×44px` hit areas on touch targets, and clean behavior at `200%` zoom and `prefers-reduced-motion`.",
+      "title": "7. Interface Copy (`better-writing`)",
+      "text": "## 7. Interface Copy (`better-writing`)\n- **Clear & Actionable:** Write concise, product-voice labels, empty states, confirmations, and error messages that tell the user what happened and what to do next. Never leak internal spec codes, technical jargon, or generic marketing fluff into UI copy.",
       "source": ".agents/rules/ui-craft-standards.md",
-      "line": 54,
+      "line": 62,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
     {
       "id": "policy:ui-craft-standards:section:10",
       "type": "RuleSection",
+      "title": "8. Accessibility (`better-accessibility`)",
+      "text": "## 8. Accessibility (`better-accessibility`)\n- **Keyboard, Focus & Semantics:** Use native HTML semantics first; guarantee full keyboard reachability, visible `:focus-visible` rings, proper ARIA/accessible names, form error association (`aria-describedby`), `>= 44×44px` hit areas on touch targets, and clean behavior at `200%` zoom and `prefers-reduced-motion`.",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 65,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:11",
+      "type": "RuleSection",
       "title": "9. Final Interface Pass (`better-interface`)",
       "text": "## 9. Final Interface Pass (`better-interface`)\n- Before reporting any UI task done, run a concise final quality pass across all 7 domains (`accessibility`, `layout`, `writing`, `typography`, `color`, `ui`, `motion`) and fix any introduced defects.",
       "source": ".agents/rules/ui-craft-standards.md",
-      "line": 57,
+      "line": 68,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
@@ -141,7 +162,7 @@
       ],
       "authority": "existing_repository_rule",
       "enforcement": "agent_instruction_and_manual_review",
-      "sha256": "a360e4165eba6503f50883b2d0cf124decaa17cca7530afadaa19f2d74653d5e"
+      "sha256": "a6f04910b5a2931f5488cb479bf161ab8557dd23eea7b906db2f49c41f383578"
     },
     {
       "id": "policy:design-tracks:section:1",
@@ -157,7 +178,7 @@
       "id": "policy:design-tracks:section:2",
       "type": "RuleSection",
       "title": "Skill Activation Tiers",
-      "text": "### Skill Activation Tiers\n1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Applied automatically without waiting for the user to ask.\n2. **Context-Triggered (load automatically when the task matches):**\n   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.\n   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.\n   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.\n   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.\n   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.\n3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot).",
+      "text": "### Skill Activation Tiers\n1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Load all nine SKILL.md entry points automatically before any UI creation, revision or review. Read deeper references on demand. Apply platform-specific checks only where relevant; record not-applicable checks with a reason. `better-interface` is the default final pass, not permission to run user-invoked QA.\n2. **Context-Triggered (load automatically when the task matches):**\n   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.\n   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.\n   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.\n   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.\n   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.\n3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot).",
       "source": ".agents/rules/design-tracks.md",
       "line": 10,
       "status": "recorded",
@@ -501,37 +522,37 @@
       "id": "role:design-critic",
       "type": "Role",
       "path": ".agents/roles/design-critic.md",
-      "sha256": "faa0a742ee34c1d48a980780bf12120f00f7bb6b5a4dade7be6f866f6d0a4e4a"
+      "sha256": "536020dbad3bb9eb71f5654fb6ec9bcbbe568b0fa0b9bcb96703f5a2d9d7d5ff"
     },
     {
       "id": "role:figma-auditor",
       "type": "Role",
       "path": ".agents/roles/figma-auditor.md",
-      "sha256": "632b553e00d5afbaa0e1157dc9d50eae165eebb49dd7a2bd1b5f7d2ad8cacae7"
+      "sha256": "f8127e4bd0987e8015d36b83ddd59f9b9e6fc6eec876ab72ea49db60a7a8a89e"
     },
     {
       "id": "role:ui-builder",
       "type": "Role",
       "path": ".agents/roles/ui-builder.md",
-      "sha256": "b937dc220101e464381b12ef5e156b707cc3f283709d9cdabf5cc880e0fc9b8f"
+      "sha256": "c088f7a53d8dea38b053d14d5146afa49edf034395545dd6c400ce53286569f1"
     },
     {
       "id": "workflow:design-system-extract-and-audit",
       "type": "Workflow",
       "path": ".agents/workflows/design-system-extract-and-audit.md",
-      "sha256": "15a1cb2483745f36a396088e9deba9770662cdeeefdfccfe35b1397bd5b52103"
+      "sha256": "9f0425d61dc7c500fa7439204376f0fea95c5052295b4dbfe2ab09192bf2cbbf"
     },
     {
       "id": "workflow:figma-production-ship",
       "type": "Workflow",
       "path": ".agents/workflows/figma-production-ship.md",
-      "sha256": "0d809175b694e43e93a83c6f90d9bb2a325fe39d8c308408907b443fed9a1f35"
+      "sha256": "2fd612b1eb2fd165f1f3507445c227fe6e1fc63ef09480c203930380bb3dbb0a"
     },
     {
       "id": "workflow:web-ui-ship",
       "type": "Workflow",
       "path": ".agents/workflows/web-ui-ship.md",
-      "sha256": "7b755d7ae8a3c9f3a1dfe2ff8c550fcd42dbb69f47eb2365fab0ea51801bff2d"
+      "sha256": "5ddbab07e3672ecc121a20b21365757c161836759556acce251dd8427db230c5"
     }
   ],
   "edges": [
@@ -886,6 +907,11 @@
       "policy:ui-craft-standards"
     ],
     [
+      "policy:ui-craft-standards:section:11",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
       "policy:ui-craft-standards:section:2",
       "part_of",
       "policy:ui-craft-standards"
@@ -1013,6 +1039,11 @@
     [
       "role:figma-auditor",
       "mentions",
+      "skill:baseline-ui"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
       "skill:better-accessibility"
     ],
     [
@@ -1023,7 +1054,32 @@
     [
       "role:figma-auditor",
       "mentions",
+      "skill:better-interface"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
       "skill:better-layout"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:better-motion"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:better-typography"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:better-ui"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:better-writing"
     ],
     [
       "role:figma-auditor",
@@ -1068,12 +1124,27 @@
     [
       "role:ui-builder",
       "mentions",
+      "skill:better-accessibility"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
       "skill:better-colors"
     ],
     [
       "role:ui-builder",
       "mentions",
+      "skill:better-interface"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
       "skill:better-layout"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "skill:better-motion"
     ],
     [
       "role:ui-builder",
@@ -1084,6 +1155,11 @@
       "role:ui-builder",
       "mentions",
       "skill:better-ui"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "skill:better-writing"
     ],
     [
       "role:ui-builder",

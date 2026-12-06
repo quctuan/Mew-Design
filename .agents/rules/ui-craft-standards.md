@@ -9,6 +9,17 @@ description: Mandatory always-on UI craft standards combining baseline-ui and th
 
 ---
 
+## Default UI skills
+
+For every UI task, load and apply all nine skills automatically: `baseline-ui`, `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`.
+Read each SKILL.md under `.agents/skills/` before acting; load deeper reference
+files only when needed. Do not wait for the user to name a skill. Apply the
+standards within the role's existing permissions and the selected track/fidelity.
+Web/CSS-specific checks that do not apply to Figma must be marked not applicable,
+with a reason; do not invent measurements. `better-interface` provides the default
+final quality pass; it does not automatically invoke blind critique, interface-review
+or other user-invoked QA. Documentation-only tasks do not trigger UI building.
+
 ## 1. Baseline Anti-Slop (`baseline-ui`)
 - **Stack & Primitives:** Reuse the project's existing tokens and accessible primitives (`Base UI`, `Radix`, `React Aria`) first. Never rebuild keyboard/focus behavior by hand; never mix primitive libraries in the same interaction surface.
 - **Layout & Viewport:** Never use `h-screen` — always use `h-dvh`. Respect `safe-area-inset` for fixed elements. Use a fixed `z-index` scale (no arbitrary `z-[999]`). Use `size-*` for square elements.

@@ -1,5 +1,16 @@
 # Mew-Design — task routing and decision context
 
+## Default UI skills
+
+For every UI task, load and apply all nine skills automatically: `baseline-ui`, `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`.
+Read each SKILL.md under `.agents/skills/` before acting; load deeper reference
+files only when needed. Do not wait for the user to name a skill. Apply the
+standards within the role's existing permissions and the selected track/fidelity.
+Web/CSS-specific checks that do not apply to Figma must be marked not applicable,
+with a reason; do not invent measurements. `better-interface` provides the default
+final quality pass; it does not automatically invoke blind critique, interface-review
+or other user-invoked QA. Documentation-only tasks do not trigger UI building.
+
 ## Before acting
 
 1. Read the brief and select track: `web`, `figma`, `demo`, or `documentation`.

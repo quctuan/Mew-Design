@@ -1,4 +1,6 @@
 ---
+
+UI stages automatically apply all nine default skills from [ui-craft-standards](../rules/ui-craft-standards.md). Role permissions, approval gates and user-invoked QA triggers remain in force.
 description: Pipeline Chuẩn hóa & Kiểm toán Design System — Extract DESIGN.md (create-design-md) → Audit Drift (figma-auditor / design-critic) → Targeted Polish
 ---
 

@@ -53,3 +53,11 @@ bên trong tài liệu vẫn cần được đọc, không tự resolve xung đ�
 Chưa có validator cho UI, canvas, bindings, contrast hoặc quyền công cụ. Các gate
 trong tài liệu là hướng dẫn kiểm tra, không phải bằng chứng đã chạy. Không tuyên
 bố UI đạt chuẩn chỉ vì `check` trả OK.
+
+## Default UI skills
+
+`catalog.json` khai báo `default_ui_skills` gồm chín skill mặc định. Build xác nhận
+mọi skill tồn tại, ghi danh sách vào graph; query cho web/figma/demo trả danh sách
+này để agent nạp trước khi thực hiện. Track documentation trả danh sách rỗng.
+Đây là cấu hình kích hoạt rõ ràng, khác với quan hệ `mentions` chỉ để khám phá.
+Quyền read-only của auditor/critic và các QA user-invoked vẫn giữ nguyên.

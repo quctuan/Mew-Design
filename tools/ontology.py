@@ -53,12 +53,15 @@ def build():
                 target=prefix+name
                 if target in known and target!=node['id']:
                     edges.append([node['id'],'mentions',target])
-    return {'schema_version':1,'nodes':nodes,'edges':sorted(edges)}
+    return {'schema_version':1,'default_ui_skills':catalog['default_ui_skills'],'nodes':nodes,'edges':sorted(edges)}
 
 def validate(graph):
     ids=[n['id'] for n in graph['nodes']]
     assert len(ids)==len(set(ids)), 'Duplicate node ID'
     known=set(ids)
+    defaults=graph['default_ui_skills']
+    assert len(defaults)==9 and len(set(defaults))==9, 'Expected nine default UI skills'
+    assert all('skill:'+s in known for s in defaults), 'Missing default skill'
     for a,rel,b in graph['edges']:
         assert a in known and b in known, 'Dangling edge: '+str((a,rel,b))
         assert rel in ('applies_to','part_of','mentions'), 'Unknown relation'
@@ -77,7 +80,7 @@ def query(graph, track, subject):
     # A subject narrows discovery only. Always return mandatory document paths.
     matches=[n for n in selected if not subject or subject.casefold() in n['text'].casefold()]
     related={b for a,r,b in graph['edges'] if r=='mentions' and a in docids}
-    return {'track':track,'subject':subject,'mandatory_sources':sorted(n['path'] for n in graph['nodes'] if n['id'] in docids),
+    return {'track':track,'subject':subject,'default_ui_skills':graph['default_ui_skills'] if track!='documentation' else [],'mandatory_sources':sorted(n['path'] for n in graph['nodes'] if n['id'] in docids),
             'matches':matches,'related_resources':[n for n in graph['nodes'] if n['id'] in related],
             'limits':'Read complete mandatory sources. No match means missing context, not permission. No UI gate has run. Resolve fidelity and conflicts with the designer; do not infer approval.'}
 

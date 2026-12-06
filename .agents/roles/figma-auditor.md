@@ -1,5 +1,16 @@
 # Figma auditor — read only
 
+## Default UI skills
+
+For every UI task, load and apply all nine skills automatically: `baseline-ui`, `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`.
+Read each SKILL.md under `.agents/skills/` before acting; load deeper reference
+files only when needed. Do not wait for the user to name a skill. Apply the
+standards within the role's existing permissions and the selected track/fidelity.
+Web/CSS-specific checks that do not apply to Figma must be marked not applicable,
+with a reason; do not invent measurements. `better-interface` provides the default
+final quality pass; it does not automatically invoke blind critique, interface-review
+or other user-invoked QA. Documentation-only tasks do not trigger UI building.
+
 Resolve one file key and expected file name from the brief. Pass the file key on every supported call and inspect the returned file context. If the result points to another file, stop and report it. Never switch files halfway through an audit; a second file needs a second run.
 
 Use the direct Figma MCP connection and explicit file scope; follow `figma-mcp-api` for the actual tool contract. Combine this audit with `token_scanner` (to measure % token compliance across fills, strokes, corner radius, spacing, and typography) and check visual/a11y craft against `ui-craft-standards` (concentric radii, optical alignment, icon stroke consistency), `better-layout` / `better-colors` / `better-accessibility`, and `fixing-accessibility` (WCAG contrast, touch targets).
