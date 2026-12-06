@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "id": "term:ontology",
+      "label": "Ontology",
+      "aliases": [
+        "bản thể học"
+      ],
+      "definition": "Mô hình các loại đối tượng, thuộc tính, quan hệ và ràng buộc trong một miền tri thức.",
+      "distinction": "Không đồng nghĩa glossary hoặc một graph bất kỳ.",
+      "sources": [
+        "ontology/README.md"
+      ],
+      "related_nodes": [],
+      "defines_type": null
+    },
+    {
+      "id": "term:glossary",
+      "label": "Glossary",
+      "aliases": [
+        "bảng thuật ngữ",
+        "thuật ngữ"
+      ],
+      "definition": "Bộ định nghĩa và cách gọi thống nhất cho người và agent.",
+      "distinction": "Định nghĩa thuật ngữ không tự tạo quan hệ sản phẩm hoặc quyền thực thi.",
+      "sources": [
+        "ontology/README.md"
+      ],
+      "related_nodes": [],
+      "defines_type": null
+    },
+    {
+      "id": "term:context-map",
+      "label": "Context Map",
+      "aliases": [
+        "bản đồ ngữ cảnh"
+      ],
+      "definition": "Graph vận hành của studio dùng để tìm rule, skill, role và workflow phù hợp.",
+      "distinction": "Bản đồ hiện tại chưa bao phủ đầy đủ component và dữ liệu sản phẩm.",
+      "sources": [
+        "ontology/README.md"
+      ],
+      "related_nodes": [],
+      "defines_type": null
+    },
+    {
+      "id": "term:rule",
+      "label": "Rule",
+      "aliases": [
+        "quy tắc",
+        "policy"
+      ],
+      "definition": "Hướng dẫn hoặc ràng buộc áp dụng trong phạm vi được nêu tại nguồn policy.",
+      "distinction": "Được ghi trong tài liệu chưa có nghĩa đã được kiểm tự động.",
+      "sources": [
+        ".agents/rules/ui-craft-standards.md"
+      ],
+      "related_nodes": [
+        "policy:ui-craft-standards"
+      ],
+      "defines_type": "RuleDocument"
+    },
+    {
+      "id": "term:rule-section",
+      "label": "Rule Section",
+      "aliases": [
+        "đoạn quy tắc"
+      ],
+      "definition": "Đơn vị truy xuất theo heading, giữ văn bản và vị trí trong tài liệu gốc.",
+      "distinction": "Không phải một predicate đã được máy thực thi.",
+      "sources": [
+        "ontology/README.md"
+      ],
+      "related_nodes": [],
+      "defines_type": "RuleSection"
+    },
+    {
+      "id": "term:guideline",
+      "label": "Guideline",
+      "aliases": [
+        "hướng dẫn"
+      ],
+      "definition": "Giải thích cách làm, nguyên tắc và ví dụ áp dụng.",
+      "distinction": "Có thể chứa rule; định dạng Markdown không quyết định mức độ bắt buộc.",
+      "sources": [
+        ".agents/rules/writing-style.md"
+      ],
+      "related_nodes": [
+        "policy:writing-style"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:skill",
+      "label": "Skill",
+      "aliases": [
+        "kỹ năng"
+      ],
+      "definition": "Gói hướng dẫn SKILL.md và tài nguyên hỗ trợ cho một loại công việc.",
+      "distinction": "Có mặt trong repo không đồng nghĩa được kích hoạt trong mọi tác vụ.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks"
+      ],
+      "defines_type": "Skill"
+    },
+    {
+      "id": "term:role",
+      "label": "Role",
+      "aliases": [
+        "vai trò"
+      ],
+      "definition": "Trách nhiệm, phạm vi và giới hạn quyền của một agent khi được giao việc.",
+      "distinction": "Role brief không tự đăng ký native agent hoặc mở quyền công cụ.",
+      "sources": [
+        ".agents/roles/figma-auditor.md"
+      ],
+      "related_nodes": [
+        "role:figma-auditor"
+      ],
+      "defines_type": "Role"
+    },
+    {
+      "id": "term:workflow",
+      "label": "Workflow",
+      "aliases": [
+        "pipeline",
+        "quy trình"
+      ],
+      "definition": "Chuỗi phối hợp công việc để đạt một kết quả theo track.",
+      "distinction": "Nhắc tới role hoặc QA không tự cấp quyền hoặc bỏ trigger user-invoked.",
+      "sources": [
+        ".agents/workflows/figma-production-ship.md"
+      ],
+      "related_nodes": [
+        "workflow:figma-production-ship"
+      ],
+      "defines_type": "Workflow"
+    },
+    {
+      "id": "term:track",
+      "label": "Track",
+      "aliases": [
+        "luồng công việc"
+      ],
+      "definition": "Phân loại tác vụ: web, figma, demo hoặc documentation, dùng để chọn policy và tài nguyên.",
+      "distinction": "Track khác fidelity; Figma vẫn có thể là explore hoặc final.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks"
+      ],
+      "defines_type": "Track"
+    },
+    {
+      "id": "term:always-on",
+      "label": "Always-On",
+      "aliases": [
+        "mặc định UI"
+      ],
+      "definition": "Nhóm chín skill tự áp dụng khi làm UI trong track web, figma hoặc demo.",
+      "distinction": "Không tự kích hoạt dựng UI cho tác vụ chỉ viết tài liệu.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:context-triggered",
+      "label": "Context-Triggered",
+      "aliases": [
+        "theo ngữ cảnh"
+      ],
+      "definition": "Skill được nạp khi tác vụ khớp điều kiện kích hoạt của nó.",
+      "distinction": "Không đồng nghĩa skill nào có nhắc tên cũng phải chạy.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:user-invoked",
+      "label": "User-Invoked",
+      "aliases": [
+        "gọi đích danh"
+      ],
+      "definition": "Nhóm skill chạy khi người dùng yêu cầu rõ theo quy định của studio.",
+      "distinction": "Khác bước rà chất lượng mặc định better-interface.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks",
+        "skill:better-interface"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:component",
+      "label": "Component",
+      "aliases": [
+        "thành phần UI"
+      ],
+      "definition": "Thành phần giao diện có thể tái sử dụng, cần xác định nguồn, biến thể và trạng thái phù hợp.",
+      "distinction": "Danh từ Component trong glossary không phải inventory component đã kiểm chứng.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:button",
+      "label": "Button",
+      "aliases": [
+        "nút bấm"
+      ],
+      "definition": "Control thực hiện hành động; cần chọn component, variant, state và ngữ cảnh sử dụng.",
+      "distinction": "Không tự áp ví dụ Export secondary thành rule chung của sản phẩm.",
+      "sources": [
+        ".agents/rules/ui-craft-standards.md"
+      ],
+      "related_nodes": [
+        "policy:ui-craft-standards",
+        "policy:figma-workflow"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:token",
+      "label": "Token",
+      "aliases": [
+        "design token"
+      ],
+      "definition": "Giá trị thiết kế có tên, dùng để liên kết thuộc tính UI với hệ thống thiết kế.",
+      "distinction": "Semantic token diễn tả vai trò; primitive token là lớp giá trị nền.",
+      "sources": [
+        ".agents/rules/ui-craft-standards.md"
+      ],
+      "related_nodes": [
+        "policy:ui-craft-standards",
+        "skill:token_scanner"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:slot",
+      "label": "Slot",
+      "aliases": [
+        "vùng đặt component"
+      ],
+      "definition": "Vùng trong component hoặc shell để chứa nội dung; cần kiểm tra cấu trúc và padding trước khi đưa nội dung vào.",
+      "distinction": "Không tự suy ra slot hoặc kích thước của sản phẩm từ tên gọi.",
+      "sources": [
+        ".agents/rules/figma-workflow.md"
+      ],
+      "related_nodes": [
+        "policy:figma-workflow"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:variant",
+      "label": "Variant",
+      "aliases": [
+        "biến thể"
+      ],
+      "definition": "Cấu hình hoặc phương án khác nhau của component; ý nghĩa cụ thể phụ thuộc thư viện.",
+      "distinction": "Thuật ngữ variant không tự kích hoạt skill variant.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks",
+        "skill:variant"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:state",
+      "label": "State",
+      "aliases": [
+        "trạng thái"
+      ],
+      "definition": "Điều kiện hiển thị hoặc tương tác như loading, disabled, error và empty.",
+      "distinction": "Phải phân biệt trạng thái giao diện với trạng thái phê duyệt.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:hierarchy",
+      "label": "Hierarchy",
+      "aliases": [
+        "thứ bậc"
+      ],
+      "definition": "Cấu trúc screen → region → component → sub-component và mức ưu tiên thị giác cần được làm rõ trong kế hoạch.",
+      "distinction": "Cây cấu trúc và độ nhấn mạnh thị giác liên quan nhưng không hoàn toàn đồng nhất.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:flow",
+      "label": "Flow",
+      "aliases": [
+        "luồng người dùng"
+      ],
+      "definition": "Chuỗi bước hoặc màn hình phục vụ một mục tiêu người dùng.",
+      "distinction": "Không đồng nghĩa workflow vận hành của agent.",
+      "sources": [
+        ".agents/rules/design-tracks.md"
+      ],
+      "related_nodes": [
+        "policy:design-tracks"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:gate",
+      "label": "Gate",
+      "aliases": [
+        "bước kiểm tra"
+      ],
+      "definition": "Điểm kiểm với tiêu chí và bằng chứng để quyết định có thể đi tiếp hay cần sửa.",
+      "distinction": "Gate được nhắc trong tài liệu không có nghĩa công cụ đã chạy hoặc kết quả đã đạt.",
+      "sources": [
+        ".agents/rules/figma-workflow.md"
+      ],
+      "related_nodes": [
+        "policy:figma-workflow"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:approval",
+      "label": "Approval",
+      "aliases": [
+        "phê duyệt"
+      ],
+      "definition": "Chấp thuận rõ ràng của designer cho phương án và phạm vi cụ thể.",
+      "distinction": "Đề xuất của agent, check thành công hoặc từ Ready không thay thế phê duyệt.",
+      "sources": [
+        ".agents/rules/designer-in-the-loop.md"
+      ],
+      "related_nodes": [
+        "policy:designer-in-the-loop"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:evidence",
+      "label": "Evidence",
+      "aliases": [
+        "bằng chứng"
+      ],
+      "definition": "Dữ liệu đã kiểm tra như node, số đo, ảnh hoặc nguồn làm căn cứ cho nhận định.",
+      "distinction": "Ý định hoặc lời mô tả trong brief chưa chứng minh kết quả thực tế.",
+      "sources": [
+        ".agents/roles/design-critic.md"
+      ],
+      "related_nodes": [
+        "role:design-critic"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:scope",
+      "label": "Scope",
+      "aliases": [
+        "phạm vi"
+      ],
+      "definition": "Giới hạn nơi rule hoặc hành động được áp dụng: track, actor, file, section hoặc đối tượng.",
+      "distinction": "Quy tắc chung không tự mở rộng quyền ghi của role hẹp hơn.",
+      "sources": [
+        ".agents/roles/ui-builder.md"
+      ],
+      "related_nodes": [
+        "role:ui-builder"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:read-only",
+      "label": "Read-Only",
+      "aliases": [
+        "chỉ đọc",
+        "read_only"
+      ],
+      "definition": "Chỉ được quan sát và báo cáo trong phạm vi; không tự sửa tài sản.",
+      "distinction": "Một công cụ có thể ghi không có nghĩa role được phép dùng nó để ghi.",
+      "sources": [
+        ".agents/roles/figma-auditor.md"
+      ],
+      "related_nodes": [
+        "role:figma-auditor"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:write-scoped",
+      "label": "Write-Scoped",
+      "aliases": [
+        "ghi có giới hạn",
+        "write_scoped"
+      ],
+      "definition": "Quyền ghi trong vùng được giao và phê duyệt cụ thể.",
+      "distinction": "Không phải quyền chỉnh mọi file, section hoặc thư viện.",
+      "sources": [
+        ".agents/roles/ui-builder.md"
+      ],
+      "related_nodes": [
+        "role:ui-builder"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:explore",
+      "label": "Explore",
+      "aliases": [
+        "khám phá phương án"
+      ],
+      "definition": "Giai đoạn xây phương án để so sánh; có thể giảm chi phí cấu trúc theo rule fidelity.",
+      "distinction": "Không nới quyền sửa thư viện hoặc giảm chất lượng nội dung.",
+      "sources": [
+        ".agents/rules/explore-vs-final.md"
+      ],
+      "related_nodes": [
+        "policy:explore-vs-final"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:final",
+      "label": "Final",
+      "aliases": [
+        "bàn giao"
+      ],
+      "definition": "Hướng đã chọn được hoàn thiện với layout, token, component và state phù hợp cho handoff.",
+      "distinction": "Agent gọi kết quả final không tự tạo approval của designer.",
+      "sources": [
+        ".agents/rules/explore-vs-final.md"
+      ],
+      "related_nodes": [
+        "policy:explore-vs-final"
+      ],
+      "defines_type": null
+    },
+    {
+      "id": "term:source",
+      "label": "Source",
+      "aliases": [
+        "nguồn"
+      ],
+      "definition": "Tài liệu và vị trí làm căn cứ để đọc lại ý nghĩa, điều kiện và phạm vi.",
+      "distinction": "Hash xác nhận độ khớp nội dung, không chứng minh tính đúng hoặc được phê duyệt.",
+      "sources": [
+        "ontology/README.md"
+      ],
+      "related_nodes": [],
+      "defines_type": null
+    },
+    {
+      "id": "term:node",
+      "label": "Node",
+      "aliases": [
+        "đối tượng graph"
+      ],
+      "definition": "Một đối tượng được định danh trong graph, có loại và thuộc tính.",
+      "distinction": "Có tên trong glossary không đồng nghĩa có instance sản phẩm trong graph.",
+      "sources": [
+        "ontology/README.md"
+      ],
+      "related_nodes": [],
+      "defines_type": null
+    },
+    {
+      "id": "term:edge",
+      "label": "Edge",
+      "aliases": [
+        "quan hệ"
+      ],
+      "definition": "Liên kết có hướng và tên giữa hai node đã được định danh.",
+      "distinction": "mentions hay related_to chỉ hỗ trợ khám phá, không cấp quyền hoặc tự kích hoạt.",
+      "sources": [
+        "ontology/README.md"
+      ],
+      "related_nodes": [],
+      "defines_type": null
+    }
+  ]
+}

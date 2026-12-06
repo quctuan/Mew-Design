@@ -7,7 +7,11 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import glossary
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'ontology/catalog.json'
@@ -130,6 +134,7 @@ def build():
                 target=prefix+name
                 if target in known and target!=node['id']:
                     edges.append([node['id'],'mentions',target])
+    glossary.extend_graph(ROOT, nodes, edges)
     return {
         'schema_version': 2,
         'default_ui_skills': catalog['default_ui_skills'],
@@ -176,6 +181,7 @@ def render_llms_txt(graph):
     ]:
         names = tiers[tier]
         lines.append(f"- **{label} ({len(names)}):** {', '.join(f'`{s}`' for s in names)}")
+    lines += ['', '## Glossary', '- `GLOSSARY.md` — generated Vietnamese studio vocabulary', '- `ontology/glossary.json` — term IDs, aliases, definitions and explicit graph references']
     return '\n'.join(lines) + '\n'
 
 def render_llms_full_txt(graph):
@@ -259,13 +265,17 @@ def validate(graph):
 
     for a,rel,b in graph['edges']:
         assert a in known and b in known, 'Dangling edge: '+str((a,rel,b))
-        assert rel in ('applies_to','part_of','mentions'), 'Unknown relation'
+        assert rel in ('applies_to','part_of','mentions','defines','related_to'), 'Unknown relation'
     docs=[n for n in graph['nodes'] if n['type']=='RuleDocument']
     actual={str(p.relative_to(ROOT)) for p in (ROOT/'.agents/rules').glob('*.md')}
     assert {n['path'] for n in docs}==actual, 'Rule catalog coverage differs from rules directory'
     for n in graph['nodes']:
         if 'path' in n:
             assert digest((ROOT/n['path']).read_text())==n['sha256'], 'Stale source: '+n['path']
+    for term in graph['nodes']:
+        if term['type']=='Term':
+            for path, sha in term['source_hashes'].items():
+                assert digest((ROOT/path).read_text())==sha, 'Stale glossary source: '+path
     return len(docs)
 
 def query(graph, track, subject):
@@ -274,7 +284,9 @@ def query(graph, track, subject):
     sections = {a for a,r,b in graph['edges'] if r=='part_of' and b in docids}
     selected = [n for n in graph['nodes'] if n['id'] in sections]
     # A subject narrows discovery only. Always return mandatory document paths.
-    matches = [n for n in selected if not subject or subject.casefold() in n['text'].casefold()]
+    terms = glossary.find_terms(graph, subject)
+    search_terms = [subject] + [s for t in terms for s in [t['label'], *t['aliases']]]
+    matches = [n for n in selected if not subject or any(s.casefold() in n['text'].casefold() for s in search_terms)]
     related = {b for a,r,b in graph['edges'] if r=='mentions' and a in applies}
     workflows = [
         {'id': n['id'], 'path': n['path']}
@@ -284,7 +296,10 @@ def query(graph, track, subject):
         {'id': n['id'], 'path': n['path'], 'permission': n['permission']}
         for n in graph['nodes'] if n['type']=='Role' and n['id'] in applies
     ]
+    term_related={id for t in terms for id in t['related_nodes']}
     return {
+        'glossary_terms': terms,
+        'glossary_resources': [n for n in graph['nodes'] if n['id'] in term_related],
         'track': track,
         'subject': subject,
         'default_ui_skills': graph['default_ui_skills'] if track!='documentation' else [],
@@ -305,6 +320,7 @@ def main():
     args=p.parse_args()
     if args.command=='build':
         graph=build();validate(graph)
+        (ROOT/'GLOSSARY.md').write_text(glossary.render(graph))
         GRAPH.write_text(json.dumps(graph,ensure_ascii=False,indent=2)+'\n')
         LLMS_TXT.write_text(render_llms_txt(graph))
         LLMS_FULL_TXT.write_text(render_llms_full_txt(graph))
@@ -313,6 +329,7 @@ def main():
     else:
         graph=json.loads(GRAPH.read_text());validate(graph)
         built=build()
+        assert (ROOT/'GLOSSARY.md').read_text()==glossary.render(built), 'GLOSSARY.md is stale; run build'
         assert graph==built, 'ontology/graph.json is stale; run build'
         assert LLMS_TXT.exists() and LLMS_TXT.read_text()==render_llms_txt(built), 'llms.txt is stale; run build'
         assert LLMS_FULL_TXT.exists() and LLMS_FULL_TXT.read_text()==render_llms_full_txt(built), 'llms-full.txt is stale; run build'

@@ -32,3 +32,7 @@ Studio operating system with 6 core rules, 3 roles, 3 workflows, and 27 skills a
 - **Always-On Default (every UI task) (9):** `baseline-ui`, `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`
 - **Context-Triggered (9):** `create-design-md`, `figma-design-system-ui`, `figma-mcp-api`, `fixing-accessibility`, `hyperframes`, `jira_logwork_automation`, `remotion-best-practices`, `stageshow`, `token_scanner`
 - **User-Invoked Only (9):** `design-critique`, `design-os-code2flow`, `explain-interface`, `find-break-ui`, `interface-review`, `pick-design-tools`, `state-machine`, `ui-ux-pro-max`, `variant`
+
+## Glossary
+- `GLOSSARY.md` — generated Vietnamese studio vocabulary
+- `ontology/glossary.json` — term IDs, aliases, definitions and explicit graph references

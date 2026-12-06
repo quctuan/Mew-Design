@@ -120,3 +120,11 @@ Mọi cấu hình Studio quản lý tập trung tại **`ontology/catalog.json`*
    ```
 
 > **Lưu ý quan trọng:** Không sửa tay `ontology/graph.json`, `llms.txt`, `llms-full.txt` hoặc nội dung giữa `<!-- BEGIN:ONTOLOGY_SKILLS -->` và `<!-- END:ONTOLOGY_SKILLS -->` trong `README.md`. GitHub Actions (`.github/workflows/ci.yml`) sẽ báo fail nếu các file này lệch với `ontology/catalog.json`.
+
+
+## Glossary: tra cứu khái niệm trước khi áp dụng
+
+Đọc [GLOSSARY.md](GLOSSARY.md) khi cần phân biệt thuật ngữ. Chỉnh nguồn
+`ontology/glossary.json`, chạy `python3 tools/ontology.py build` rồi `check`.
+Các ví dụ truy vấn tiếng Việt và quan hệ với Ontology nằm ở
+[ontology/README.md](ontology/README.md#glossary-liên-kết-context-map).

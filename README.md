@@ -173,3 +173,23 @@ designer thay vì đoán.
 component, slot và quyết định riêng của sản phẩm cần được bổ sung từ dữ liệu đã
 xác minh. Truy vấn hiện tìm theo chuỗi và quan hệ đã ghi; kiểm tra graph không
 thay thế kiểm tra UI/Figma, token audit hay phê duyệt của designer.
+
+
+## 📖 7. Glossary — Ngôn ngữ chung cho người và agent
+
+[Glossary](GLOSSARY.md) thống nhất 32 thuật ngữ của studio, từ rule, skill, role
+đến component, gate, approval và evidence. Mỗi thuật ngữ có ID, cách gọi khác,
+định nghĩa, điểm dễ nhầm và nguồn. Đây là định nghĩa sử dụng trong Mew-Design,
+không phải một bộ tiêu chuẩn phổ quát.
+
+Nguồn là [ontology/glossary.json](ontology/glossary.json); bảng Markdown được sinh
+khi build. Term nối với tài nguyên có sẵn bằng `related_to`, với loại đối tượng
+bằng `defines`. Các thuật ngữ sản phẩm như Button chưa tự tạo inventory sản phẩm.
+
+```sh
+python3 tools/ontology.py query --track figma --subject "nút bấm"
+python3 tools/ontology.py query --track figma --subject "chỉ đọc"
+```
+
+Agent giải nghĩa thuật ngữ trước, đọc nguồn và phạm vi áp dụng sau. Glossary không
+cấp quyền, không thay thế policy, không tự xác nhận kết quả UI đã đạt.

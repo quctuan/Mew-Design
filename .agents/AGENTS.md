@@ -15,7 +15,7 @@ or other user-invoked QA. Documentation-only tasks do not trigger UI building.
 
 1. Read the brief and select track: `web`, `figma`, `demo`, or `documentation`.
 2. Run `python3 tools/ontology.py check`. If stale, rebuild and inspect source changes.
-3. Run `python3 tools/ontology.py query --track <track> [--subject <term>]`.
+3. Use [GLOSSARY.md](../GLOSSARY.md) to resolve studio terms; definitions never grant permission. Run `python3 tools/ontology.py query --track <track> [--subject <term>]`.
 4. Read every `mandatory_sources` document, including conditions not matching the search.
    Load the referenced skill instructions when their trigger matches. A `mentions`
    edge is a discovery link, not automatic activation or permission.

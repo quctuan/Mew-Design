@@ -72,3 +72,39 @@ class OntologyTests(unittest.TestCase):
         bad=json.loads(o.CATALOG.read_text())
         bad['roles'][0]['permission']='admin'
         with self.assertRaises(AssertionError):o.validate_catalog_schema(bad)
+
+    def test_glossary_alias_expands_button_search(self):
+        result=o.query(self.graph,'figma','  NÚT BẤM  ')
+        self.assertEqual([t['id'] for t in result['glossary_terms']],['term:button'])
+        self.assertTrue(result['matches'])
+        self.assertIn('policy:figma-workflow',{n['id'] for n in result['glossary_resources']})
+    def test_glossary_reference_and_type_edges(self):
+        self.assertIn(['term:skill','defines','type:Skill'],self.graph['edges'])
+        self.assertIn(['term:read-only','related_to','role:figma-auditor'],self.graph['edges'])
+    def test_glossary_does_not_expand_permissions_or_track(self):
+        before=o.query(self.graph,'web','')
+        after=o.query(self.graph,'web','chỉ đọc')
+        self.assertEqual(after['mandatory_sources'],before['mandatory_sources'])
+        self.assertEqual(after['roles'],before['roles'])
+        self.assertEqual(after['default_ui_skills'],before['default_ui_skills'])
+    def test_unknown_glossary_term(self):
+        self.assertEqual(o.query(self.graph,'figma','unknown glossary subject')['glossary_terms'],[])
+    def test_glossary_rejects_ambiguous_alias(self):
+        import json
+        data=json.loads((o.ROOT/'ontology/glossary.json').read_text())
+        data['terms'][1]['aliases'].append(data['terms'][0]['label'])
+        with self.assertRaises(AssertionError):o.glossary.validate_terms(data,o.ROOT)
+    def test_glossary_rejects_missing_source(self):
+        import json
+        data=json.loads((o.ROOT/'ontology/glossary.json').read_text())
+        data['terms'][0]['sources']=['missing-file.md']
+        with self.assertRaises(AssertionError):o.glossary.validate_terms(data,o.ROOT)
+    def test_glossary_rejects_unknown_reference(self):
+        import json
+        from unittest.mock import patch
+        data=json.loads((o.ROOT/'ontology/glossary.json').read_text())
+        data['terms'][0]['related_nodes']=['policy:missing']
+        with patch.object(o.glossary.json,'loads',return_value=data):
+            with self.assertRaises(AssertionError):o.glossary.extend_graph(o.ROOT,list(self.graph['nodes']),[])
+    def test_glossary_render_is_current(self):
+        self.assertEqual((o.ROOT/'GLOSSARY.md').read_text(),o.glossary.render(self.graph))
