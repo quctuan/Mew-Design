@@ -60,43 +60,47 @@ flowchart TD
 
 ---
 
-## 🧰 4. Phân tầng Kích hoạt 26 Core Skills
+<!-- BEGIN:ONTOLOGY_SKILLS -->
+## 🧰 4. Phân tầng Kích hoạt 27 Core Skills
+
+*(Khối này được sinh tự động từ `ontology/catalog.json` qua `python3 tools/ontology.py build` — không sửa tay.)*
 
 ### Lớp 1: Mặc định luôn bật cho mọi UI (Always-On — 9 skills)
 *(Áp dụng tự động qua rule `ui-craft-standards.md`, tự mở sub-doc khi cần chi tiết)*
-- [`baseline-ui`](.agents/skills/baseline-ui/SKILL.md): Bộ luật cứng `MUST/SHOULD/NEVER` chống AI slop trên web/React/Tailwind.
-- [`better-ui`](.agents/skills/better-ui/SKILL.md): Thông số chuẩn xác cho surface, concentric radius, optical alignment, shadows, image outlines và icon states.
-- [`better-motion`](.agents/skills/better-motion/SKILL.md): Quy tắc chọn motion theo tần suất, physics (`bounce: 0`, press `0.96`), công thức enter/exit/icon swap/layoutId/drag và performance.
-
-- [`better-accessibility`](.agents/skills/better-accessibility/SKILL.md): Keyboard, focus, semantics, screen reader và khả năng tiếp cận.
-- [`better-colors`](.agents/skills/better-colors/SKILL.md): Semantic tokens, bảng màu, theme và tương phản.
-- [`better-interface`](.agents/skills/better-interface/SKILL.md): Rà soát cuối mặc định trên toàn giao diện, ghi rõ bằng chứng và giới hạn.
-- [`better-layout`](.agents/skills/better-layout/SKILL.md): Grouping, alignment, spacing hierarchy và responsive.
-- [`better-typography`](.agents/skills/better-typography/SKILL.md): Thang chữ, wrapping, line-height và khả năng đọc.
-- [`better-writing`](.agents/skills/better-writing/SKILL.md): Nhãn, thông báo lỗi, empty state và hướng dẫn hành động.
+- [`baseline-ui`](.agents/skills/baseline-ui/SKILL.md): Quickly deslop web/React/Tailwind UI code by enforcing hard MUST/SHOULD/NEVER constraints on spacing, hierarchy, typography, animation, and layout. Use when web UI code needs a…
+- [`better-accessibility`](.agents/skills/better-accessibility/SKILL.md): Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2.
+- [`better-colors`](.agents/skills/better-colors/SKILL.md): Builds and checks color systems by generating palettes, naming semantic tokens, converting between formats and measuring contrast.
+- [`better-interface`](.agents/skills/better-interface/SKILL.md): Reviews a screen, flow or whole interface across accessibility, layout, writing, typography, color, UI polish and motion, and returns one ranked report.
+- [`better-layout`](.agents/skills/better-layout/SKILL.md): Sets grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrored.
+- [`better-motion`](.agents/skills/better-motion/SKILL.md): Decides what should animate and builds it, with exact values for duration, easing, scale and distance and recipes for enters, exits, icon swaps, shared layout animation and drag.
+- [`better-typography`](.agents/skills/better-typography/SKILL.md): Sets and reviews how text renders, from the type scale and spacing to font features, wrapping, truncation and punctuation.
+- [`better-ui`](.agents/skills/better-ui/SKILL.md): Polishes surfaces and icons with exact values for border radius, optical alignment, shadows and icon states.
+- [`better-writing`](.agents/skills/better-writing/SKILL.md): Writes and reviews interface copy, from labels and errors to empty states and confirmations, so it matches the product's voice and tells people what to do next.
 
 Đọc cả 9 file `SKILL.md` trước tác vụ UI; các tài liệu chuyên sâu chỉ nạp khi cần. Áp dụng theo nền tảng và phạm vi role; đánh dấu không áp dụng khi cần.
 
 ### Lớp 2: Tự động gọi theo ngữ cảnh công việc (Context-Triggered — 9 skills)
-- [`fixing-accessibility`](.agents/skills/fixing-accessibility/SKILL.md): Tự gọi khi làm form, dialog, menu, interactive control để đảm bảo ARIA, keyboard, focus trap, WCAG contrast.
-- [`figma-mcp-api`](.agents/skills/figma-mcp-api/SKILL.md): Tự gọi trước mọi truy vấn/ghi Figma Plugin API qua `use_figma`.
-- [`figma-design-system-ui`](.agents/skills/figma-design-system-ui/SKILL.md): Tự gọi khi dựng Production UI trên Figma từ thư viện Design System đã publish.
-- [`token_scanner`](.agents/skills/token_scanner/SKILL.md): Tự gọi để đo tỷ lệ token-hoá (% compliance) và chuẩn hóa Design Tokens/Styles trong Figma.
-- [`create-design-md`](.agents/skills/create-design-md/SKILL.md): Tự gọi khi cần trích xuất và chuẩn hóa `DESIGN.md` từ repo hoặc URL công khai kèm kiểm định schema.
-- [`stageshow`](.agents/skills/stageshow/SKILL.md): Tự gọi khi dựng ảnh minh họa sản phẩm giả lập (faux UI) hoặc walkthrough có con trỏ hoạt họa cho marketing/docs.
-- [`remotion-best-practices`](.agents/skills/remotion-best-practices/SKILL.md): Tự gọi khi dựng video MP4 / motion deck lập trình bằng React (Remotion).
-- [`hyperframes`](.agents/skills/hyperframes/SKILL.md): Tự gọi khi dựng, animate và render video xác định (deterministic) từ HTML bằng HyperFrames (launch films, explainers, vertical clips, captions, overlays).
-- [`jira_logwork_automation`](.agents/skills/jira_logwork_automation/SKILL.md): Tự gọi cho quy trình Google Sheet → tạo sub-task Jira → điền link ngược → log work 8h/ngày qua `ego-browser`.
+- [`create-design-md`](.agents/skills/create-design-md/SKILL.md): Create or update a DESIGN.md from an existing product repository or public website. Use when asked to document an interface's design language, reconstruct its visual system, ext…
+- [`figma-design-system-ui`](.agents/skills/figma-design-system-ui/SKILL.md): Build production UI in Figma through Figma MCP from the destination file's published design system. Carries the library access checks, publish rules, variable-mode traps, token-…
+- [`figma-mcp-api`](.agents/skills/figma-mcp-api/SKILL.md): Use the directly connected Figma MCP to inspect libraries, reuse components, bind variables, and safely edit Figma files with use_figma. Load before Figma Plugin API queries or…
+- [`fixing-accessibility`](.agents/skills/fixing-accessibility/SKILL.md): Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, form…
+- [`hyperframes`](.agents/skills/hyperframes/SKILL.md): Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips,…
+- [`jira_logwork_automation`](.agents/skills/jira_logwork_automation/SKILL.md): Quy trình tự động hóa end-to-end từ Google Sheet: Nhận link Google Sheet các đầu việc (giống bảng Excel Logwork), tự động trích xuất các task theo PIC (UI/UX Tuấn), tạo Jira Sub…
+- [`remotion-best-practices`](.agents/skills/remotion-best-practices/SKILL.md): Router for all Remotion skills
+- [`stageshow`](.agents/skills/stageshow/SKILL.md): Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. Browser and app windows, dashboards, phones, notifications, term…
+- [`token_scanner`](.agents/skills/token_scanner/SKILL.md): Kỹ năng kiểm toán (Audit), đo lường tỷ lệ token-hoá (% compliance) và chuẩn hóa Design Tokens / Styles trong Figma. Quét màu (fills/strokes), corner radius, spacing/padding, typ…
 
-### Lớp 3: Chỉ chạy khi người dùng gọi đích danh (User-Invoked QA/Review/Explore — 8 skills)
-- [`find-break-ui`](.agents/skills/find-break-ui/SKILL.md): Dựng trang scratch cô lập 1 component và stress-test toàn bộ kịch bản khắc nghiệt (chuỗi siêu dài, 0 item, khung hẹp...) để tìm chỗ vỡ layout.
-- [`state-machine`](.agents/skills/state-machine/SKILL.md): Dựng trang workbench tạm với switcher chuyển mọi trạng thái của 1 component (`loading`, `empty`, `error`, phân quyền...) bằng mock data giống thật.
-- [`design-critique`](.agents/skills/design-critique/SKILL.md): Chạy vòng chấm điểm độc lập với `design-critic` trên ảnh render/screenshot, lưu lịch sử vào `CRITIQUE.md`.
-- [`interface-review`](.agents/skills/interface-review/SKILL.md): Review thay đổi UI (git diff / PR) qua cả 7 domain khi được gọi.
-- [`variant`](.agents/skills/variant/SKILL.md): Tạo và so sánh nhiều phương án UI ngay trên trang thật khi được gọi.
-- [`explain-interface`](.agents/skills/explain-interface/SKILL.md): Giải phẫu kỹ thuật giao diện tham chiếu từ URL/screenshot khi được gọi.
-- [`ui-ux-pro-max`](.agents/skills/ui-ux-pro-max/SKILL.md): Tra cứu nhanh art direction, bảng màu, cặp font và style theo ngành ở giai đoạn Explore/Concept.
-- [`design-os-code2flow`](.agents/skills/design-os-code2flow/SKILL.md): Chuyển codebase Next.js thành sơ đồ user-flow kèm screenshot thật (100% local).
+### Lớp 3: Chỉ chạy khi người dùng gọi đích danh (User-Invoked QA/Review/Explore — 9 skills)
+- [`design-critique`](.agents/skills/design-critique/SKILL.md): Run a scored critique loop on rendered screens with one persistent, blind design-critic agent, calibrated to the team's own anchors and rulebook, and turn what it finds into las…
+- [`design-os-code2flow`](.agents/skills/design-os-code2flow/SKILL.md): Use when working with DESIGN:OS Code2Flow — Local-first AST codebase-to-user-flow mapper and 11-heuristic UX gap auditor across 7 frontend and mobile frameworks.
+- [`explain-interface`](.agents/skills/explain-interface/SKILL.md): Explains how a website, a visual effect or an animation was built, from a live URL or a screenshot.
+- [`find-break-ui`](.agents/skills/find-break-ui/SKILL.md): Renders a component you choose under every scenario that can reach it on a temporary page and stress tests it.
+- [`interface-review`](.agents/skills/interface-review/SKILL.md): Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, color, UI and motion.
+- [`pick-design-tools`](.agents/skills/pick-design-tools/SKILL.md): Use when a user asks which AI design tool, design MCP server or agent skill to use for a UI, design-system, design-to-code, 3D or motion task. Picks from the Awesome AI Design d…
+- [`state-machine`](.agents/skills/state-machine/SKILL.md): Renders every state of a component you choose on a throwaway page, with mock data and a switcher, so you can work on each state.
+- [`ui-ux-pro-max`](.agents/skills/ui-ux-pro-max/SKILL.md): UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design…
+- [`variant`](.agents/skills/variant/SKILL.md): Builds multiple variants of a component you're working on and helps you iterate and pick one.
+<!-- END:ONTOLOGY_SKILLS -->
 
 ---
 
@@ -133,9 +137,9 @@ vẫn là nguồn chính thức; phần giải thích, điều kiện và ngoạ
 | Thành phần | Vai trò |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) và [.agents/AGENTS.md](.agents/AGENTS.md) | Điểm vào và hướng dẫn phân loại công việc |
-| [catalog.json](ontology/catalog.json) | ID của policy và phạm vi track áp dụng |
-| [graph.json](ontology/graph.json) | Bản đồ sinh từ nguồn: đối tượng, quan hệ, đường dẫn và hash |
-| [ontology.py](tools/ontology.py) | Công cụ dựng, kiểm tra và truy vấn bản đồ |
+| [catalog.json](ontology/catalog.json) & [catalog.schema.json](ontology/schema/catalog.schema.json) | Single Source of Truth (được kiểm định JSON Schema) cho toàn bộ policy, skill tiers, roles và workflows |
+| [graph.json](ontology/graph.json), [llms.txt](llms.txt), [llms-full.txt](llms-full.txt) | Bản đồ Context Map và bản tóm tắt thân thiện cho mọi AI Agent (sinh tự động, không sửa tay) |
+| [ontology.py](tools/ontology.py) | Công cụ dựng, đồng bộ `README.md`/`llms*.txt`, kiểm tra drift và truy vấn bản đồ |
 | [Tài liệu ontology](ontology/README.md) | Mô hình dữ liệu, cách sử dụng và giới hạn |
 | [Phạm vi chuyển đổi](ontology/MIGRATION.md) | Những gì đã chuyển đổi và dữ liệu cần bổ sung |
 

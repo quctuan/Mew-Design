@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build/check a source-linked Studio Context Map; retrieve by explicit task scope.
+"""Build/check the Mew-Design Studio Context Map and generated agent files
+(ontology/graph.json, llms.txt, llms-full.txt, and README.md skills index).
 No model calls; no design approval or UI compliance is inferred.
 """
 import argparse
@@ -9,14 +10,64 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / 'ontology/catalog.json'
+SCHEMA = ROOT / 'ontology/schema/catalog.schema.json'
 GRAPH = ROOT / 'ontology/graph.json'
+LLMS_TXT = ROOT / 'llms.txt'
+LLMS_FULL_TXT = ROOT / 'llms-full.txt'
+README = ROOT / 'README.md'
 TRACKS = ('web', 'figma', 'demo', 'documentation')
+README_START = '<!-- BEGIN:ONTOLOGY_SKILLS -->'
+README_END = '<!-- END:ONTOLOGY_SKILLS -->'
 
 def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
+def extract_frontmatter_description(text):
+    m = re.match(r'^---\n(.*?)\n---', text, re.S)
+    if not m:
+        return ''
+    body = m.group(1)
+    dm = re.search(r'^description:\s*(.+)$', body, re.M)
+    if not dm:
+        return ''
+    val = dm.group(1).strip()
+    if val in ('>', '|', '>-', '|-'):
+        lines = []
+        after = body[dm.end():].splitlines()
+        for line in after:
+            if not line.strip():
+                continue
+            if line.startswith('  ') or line.startswith('\t'):
+                lines.append(line.strip())
+            else:
+                break
+        val = ' '.join(lines)
+    return val.strip('"').strip("'").strip()
+
+def validate_catalog_schema(catalog):
+    schema = json.loads(SCHEMA.read_text())
+    req = set(schema['required'])
+    assert req.issubset(catalog.keys()), f'Catalog missing required keys: {req - set(catalog.keys())}'
+    allowed = set(schema['properties'].keys())
+    assert set(catalog.keys()).issubset(allowed), f'Catalog has unexpected keys: {set(catalog.keys()) - allowed}'
+    assert catalog['version'] == 2, 'Catalog version must be 2'
+    valid_tracks = set(TRACKS)
+    for d in catalog['documents']:
+        assert set(d.keys()) == {'id', 'path', 'tracks', 'authority', 'enforcement'}, f"Invalid document entry: {d.get('id')}"
+        assert set(d['tracks']).issubset(valid_tracks) and d['tracks'], f"Invalid tracks on {d['id']}"
+    for r in catalog['roles']:
+        assert set(r.keys()) == {'id', 'path', 'tracks', 'permission'}, f"Invalid role entry: {r.get('id')}"
+        assert r['permission'] in ('read_only', 'write_scoped'), f"Invalid permission on {r['id']}"
+        assert set(r['tracks']).issubset(valid_tracks) and r['tracks'], f"Invalid tracks on {r['id']}"
+    for w in catalog['workflows']:
+        assert set(w.keys()) == {'id', 'path', 'tracks'}, f"Invalid workflow entry: {w.get('id')}"
+        assert set(w['tracks']).issubset(valid_tracks) and w['tracks'], f"Invalid tracks on {w['id']}"
+    assert set(catalog['skill_tiers'].keys()) == {'always_on', 'context_triggered', 'user_invoked'}, 'Invalid skill_tiers keys'
+
 def build():
-    catalog = json.loads((ROOT / 'ontology/catalog.json').read_text())
+    catalog = json.loads(CATALOG.read_text())
+    validate_catalog_schema(catalog)
     nodes, edges = [], []
     def add(id, kind, **kw):
         nodes.append(dict(id=id, type=kind, **kw))
@@ -51,9 +102,13 @@ def build():
         for path in paths:
             name = path.parent.name if kind=='Skill' else path.stem
             nid = kind.lower()+':'+name
+            text = path.read_text()
             extra = {}
             if kind == 'Skill':
                 extra['tier'] = tier_by_skill.get(name, 'unclassified')
+                desc = extract_frontmatter_description(text)
+                if desc:
+                    extra['description'] = desc
             elif kind == 'Role' and nid in roles_by_id:
                 extra['tracks'] = roles_by_id[nid]['tracks']
                 extra['permission'] = roles_by_id[nid]['permission']
@@ -63,7 +118,7 @@ def build():
                 extra['tracks'] = workflows_by_id[nid]['tracks']
                 for track in extra['tracks']:
                     edges.append([nid, 'applies_to', 'track:'+track])
-            add(nid, kind, path=str(path.relative_to(ROOT)), sha256=digest(path.read_text()), **extra)
+            add(nid, kind, path=str(path.relative_to(ROOT)), sha256=digest(text), **extra)
 
     known = {n['id']:n for n in nodes}
     # Only explicit backticked names become mentions, never inferred permissions.
@@ -82,6 +137,104 @@ def build():
         'nodes': nodes,
         'edges': sorted(edges),
     }
+
+def render_llms_txt(graph):
+    nodes = {n['id']: n for n in graph['nodes']}
+    rules = [n for n in graph['nodes'] if n['type'] == 'RuleDocument']
+    roles = [n for n in graph['nodes'] if n['type'] == 'Role']
+    workflows = [n for n in graph['nodes'] if n['type'] == 'Workflow']
+    tiers = graph['skill_tiers']
+    total_skills = sum(len(v) for v in tiers.values())
+    lines = [
+        '# Mew-Design Studio',
+        '',
+        '> Generated from `ontology/catalog.json` by `python3 tools/ontology.py build`. Do not edit by hand.',
+        '',
+        f'Studio operating system with {len(rules)} core rules, {len(roles)} roles, {len(workflows)} workflows, and {total_skills} skills across 4 tracks (`web`, `figma`, `demo`, `documentation`).',
+        '',
+        '## Entry Points',
+        '- `AGENTS.md` / `.agents/AGENTS.md` — task routing and mandatory ontology query protocol',
+        '- `ontology/catalog.json` — single source of truth (validated by `ontology/schema/catalog.schema.json`)',
+        '- `ontology/graph.json` — generated Studio Context Map',
+        '- `python3 tools/ontology.py query --track <track> [--subject <term>]` — retrieve context map for a task',
+        '',
+        '## Core Rules',
+    ]
+    for r in rules:
+        lines.append(f"- `{r['id']}` ({r['path']}): tracks={', '.join(r['tracks'])}")
+    lines += ['', '## Roles']
+    for r in roles:
+        lines.append(f"- `{r['id']}` ({r['path']}): permission={r['permission']}, tracks={', '.join(r['tracks'])}")
+    lines += ['', '## Workflows']
+    for w in workflows:
+        lines.append(f"- `{w['id']}` ({w['path']}): tracks={', '.join(w['tracks'])}")
+    lines += ['', f'## Skills ({total_skills})']
+    for tier, label in [
+        ('always_on', 'Always-On Default (every UI task)'),
+        ('context_triggered', 'Context-Triggered'),
+        ('user_invoked', 'User-Invoked Only'),
+    ]:
+        names = tiers[tier]
+        lines.append(f"- **{label} ({len(names)}):** {', '.join(f'`{s}`' for s in names)}")
+    return '\n'.join(lines) + '\n'
+
+def render_llms_full_txt(graph):
+    nodes = {n['id']: n for n in graph['nodes']}
+    lines = [render_llms_txt(graph).rstrip(), '', '## Skill Details']
+    for tier, label in [
+        ('always_on', 'Always-On Default'),
+        ('context_triggered', 'Context-Triggered'),
+        ('user_invoked', 'User-Invoked Only'),
+    ]:
+        lines += ['', f'### {label}']
+        for name in graph['skill_tiers'][tier]:
+            node = nodes['skill:' + name]
+            desc = node.get('description', 'See SKILL.md')
+            lines.append(f"- `{name}` (`{node['path']}`): {desc}")
+    return '\n'.join(lines) + '\n'
+
+def render_readme_skills_block(graph):
+    nodes = {n['id']: n for n in graph['nodes']}
+    tiers = graph['skill_tiers']
+    total = sum(len(v) for v in tiers.values())
+    def short_desc(name):
+        desc = nodes['skill:' + name].get('description', '')
+        if len(desc) > 180:
+            desc = desc[:177].rstrip() + '…'
+        return desc
+    lines = [
+        README_START,
+        f'## 🧰 4. Phân tầng Kích hoạt {total} Core Skills',
+        '',
+        '*(Khối này được sinh tự động từ `ontology/catalog.json` qua `python3 tools/ontology.py build` — không sửa tay.)*',
+        '',
+        f'### Lớp 1: Mặc định luôn bật cho mọi UI (Always-On — {len(tiers["always_on"])} skills)',
+        '*(Áp dụng tự động qua rule `ui-craft-standards.md`, tự mở sub-doc khi cần chi tiết)*',
+    ]
+    for s in tiers['always_on']:
+        lines.append(f"- [`{s}`]({nodes['skill:'+s]['path']}): {short_desc(s)}")
+    lines += [
+        '',
+        'Đọc cả 9 file `SKILL.md` trước tác vụ UI; các tài liệu chuyên sâu chỉ nạp khi cần. Áp dụng theo nền tảng và phạm vi role; đánh dấu không áp dụng khi cần.',
+        '',
+        f'### Lớp 2: Tự động gọi theo ngữ cảnh công việc (Context-Triggered — {len(tiers["context_triggered"])} skills)',
+    ]
+    for s in tiers['context_triggered']:
+        lines.append(f"- [`{s}`]({nodes['skill:'+s]['path']}): {short_desc(s)}")
+    lines += [
+        '',
+        f'### Lớp 3: Chỉ chạy khi người dùng gọi đích danh (User-Invoked QA/Review/Explore — {len(tiers["user_invoked"])} skills)',
+    ]
+    for s in tiers['user_invoked']:
+        lines.append(f"- [`{s}`]({nodes['skill:'+s]['path']}): {short_desc(s)}")
+    lines.append(README_END)
+    return '\n'.join(lines)
+
+def sync_readme(readme_text, graph):
+    block = render_readme_skills_block(graph)
+    pattern = re.compile(re.escape(README_START) + r'.*?' + re.escape(README_END), re.S)
+    assert pattern.search(readme_text), f'README.md missing {README_START} / {README_END} markers'
+    return pattern.sub(lambda _: block, readme_text, count=1)
 
 def validate(graph):
     ids=[n['id'] for n in graph['nodes']]
@@ -153,12 +306,19 @@ def main():
     if args.command=='build':
         graph=build();validate(graph)
         GRAPH.write_text(json.dumps(graph,ensure_ascii=False,indent=2)+'\n')
-        print(f"Built {len(graph['nodes'])} nodes and {len(graph['edges'])} edges")
+        LLMS_TXT.write_text(render_llms_txt(graph))
+        LLMS_FULL_TXT.write_text(render_llms_full_txt(graph))
+        README.write_text(sync_readme(README.read_text(), graph))
+        print(f"Built {len(graph['nodes'])} nodes, {len(graph['edges'])} edges; updated graph.json, llms.txt, llms-full.txt, README.md")
     else:
         graph=json.loads(GRAPH.read_text());validate(graph)
-        assert graph==build(), 'Graph is stale; run build'
+        built=build()
+        assert graph==built, 'ontology/graph.json is stale; run build'
+        assert LLMS_TXT.exists() and LLMS_TXT.read_text()==render_llms_txt(built), 'llms.txt is stale; run build'
+        assert LLMS_FULL_TXT.exists() and LLMS_FULL_TXT.read_text()==render_llms_full_txt(built), 'llms-full.txt is stale; run build'
+        assert sync_readme(README.read_text(), built)==README.read_text(), 'README.md skills section is stale; run build'
         if args.command=='check':
-            print('OK: all six rule documents, skills, roles and workflows covered; sources, IDs and edges valid; graph current')
+            print('OK: catalog schema, 6 rules, all skills/roles/workflows, graph.json, llms.txt, llms-full.txt and README.md are current')
         else:
             p.error('--track is required') if not args.track else None
             print(json.dumps(query(graph,args.track,args.subject),ensure_ascii=False,indent=2))

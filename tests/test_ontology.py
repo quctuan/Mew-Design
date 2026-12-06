@@ -58,3 +58,17 @@ class OntologyTests(unittest.TestCase):
         skills={n['id'].split(':',1)[1] for n in self.graph['nodes'] if n['type']=='Skill'}
         tiered={s for names in self.graph['skill_tiers'].values() for s in names}
         self.assertEqual(skills,tiered)
+        self.assertIn('pick-design-tools',self.graph['skill_tiers']['user_invoked'])
+    def test_generated_llms_and_readme_sync(self):
+        llms=o.render_llms_txt(self.graph)
+        llms_full=o.render_llms_full_txt(self.graph)
+        self.assertIn('pick-design-tools',llms)
+        self.assertIn('## Skill Details',llms_full)
+        synced=o.sync_readme(o.README.read_text(),self.graph)
+        self.assertIn(o.README_START,synced)
+        self.assertIn('pick-design-tools',synced)
+    def test_catalog_schema_rejects_invalid_permission(self):
+        import json
+        bad=json.loads(o.CATALOG.read_text())
+        bad['roles'][0]['permission']='admin'
+        with self.assertRaises(AssertionError):o.validate_catalog_schema(bad)

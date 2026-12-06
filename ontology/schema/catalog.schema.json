@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/quctuan/Mew-Design/ontology/schema/catalog.schema.json",
+  "title": "Mew-Design Studio Context Map Catalog",
+  "type": "object",
+  "required": [
+    "version",
+    "documents",
+    "default_ui_skills",
+    "skill_tiers",
+    "roles",
+    "workflows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 2
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "tracks", "authority", "enforcement"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^policy:[a-z0-9-]+$" },
+          "path": { "type": "string", "pattern": "^\\.agents/rules/[a-z0-9-]+\\.md$" },
+          "tracks": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["web", "figma", "demo", "documentation"] }
+          },
+          "authority": { "type": "string" },
+          "enforcement": { "type": "string" }
+        }
+      }
+    },
+    "default_ui_skills": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]+$" }
+    },
+    "skill_tiers": {
+      "type": "object",
+      "required": ["always_on", "context_triggered", "user_invoked"],
+      "additionalProperties": false,
+      "properties": {
+        "always_on": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]+$" }
+        },
+        "context_triggered": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]+$" }
+        },
+        "user_invoked": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]+$" }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "tracks", "permission"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^role:[a-z0-9-]+$" },
+          "path": { "type": "string", "pattern": "^\\.agents/roles/[a-z0-9-]+\\.md$" },
+          "tracks": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["web", "figma", "demo", "documentation"] }
+          },
+          "permission": { "enum": ["read_only", "write_scoped"] }
+        }
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "tracks"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^workflow:[a-z0-9-]+$" },
+          "path": { "type": "string", "pattern": "^\\.agents/workflows/[a-z0-9-]+\\.md$" },
+          "tracks": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["web", "figma", "demo", "documentation"] }
+          }
+        }
+      }
+    }
+  }
+}

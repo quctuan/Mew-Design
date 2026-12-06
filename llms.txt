@@ -1,0 +1,34 @@
+# Mew-Design Studio
+
+> Generated from `ontology/catalog.json` by `python3 tools/ontology.py build`. Do not edit by hand.
+
+Studio operating system with 6 core rules, 3 roles, 3 workflows, and 27 skills across 4 tracks (`web`, `figma`, `demo`, `documentation`).
+
+## Entry Points
+- `AGENTS.md` / `.agents/AGENTS.md` — task routing and mandatory ontology query protocol
+- `ontology/catalog.json` — single source of truth (validated by `ontology/schema/catalog.schema.json`)
+- `ontology/graph.json` — generated Studio Context Map
+- `python3 tools/ontology.py query --track <track> [--subject <term>]` — retrieve context map for a task
+
+## Core Rules
+- `policy:ui-craft-standards` (.agents/rules/ui-craft-standards.md): tracks=web, figma, demo
+- `policy:design-tracks` (.agents/rules/design-tracks.md): tracks=web, figma, demo
+- `policy:explore-vs-final` (.agents/rules/explore-vs-final.md): tracks=web, figma, demo
+- `policy:figma-workflow` (.agents/rules/figma-workflow.md): tracks=figma
+- `policy:designer-in-the-loop` (.agents/rules/designer-in-the-loop.md): tracks=web, figma, demo, documentation
+- `policy:writing-style` (.agents/rules/writing-style.md): tracks=web, figma, demo, documentation
+
+## Roles
+- `role:design-critic` (.agents/roles/design-critic.md): permission=read_only, tracks=web, figma, demo
+- `role:figma-auditor` (.agents/roles/figma-auditor.md): permission=read_only, tracks=figma
+- `role:ui-builder` (.agents/roles/ui-builder.md): permission=write_scoped, tracks=figma
+
+## Workflows
+- `workflow:design-system-extract-and-audit` (.agents/workflows/design-system-extract-and-audit.md): tracks=web, figma, documentation
+- `workflow:figma-production-ship` (.agents/workflows/figma-production-ship.md): tracks=figma
+- `workflow:web-ui-ship` (.agents/workflows/web-ui-ship.md): tracks=web
+
+## Skills (27)
+- **Always-On Default (every UI task) (9):** `baseline-ui`, `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`
+- **Context-Triggered (9):** `create-design-md`, `figma-design-system-ui`, `figma-mcp-api`, `fixing-accessibility`, `hyperframes`, `jira_logwork_automation`, `remotion-best-practices`, `stageshow`, `token_scanner`
+- **User-Invoked Only (9):** `design-critique`, `design-os-code2flow`, `explain-interface`, `find-break-ui`, `interface-review`, `pick-design-tools`, `state-machine`, `ui-ux-pro-max`, `variant`

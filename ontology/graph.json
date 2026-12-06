@@ -40,6 +40,7 @@
       "explain-interface",
       "find-break-ui",
       "interface-review",
+      "pick-design-tools",
       "state-machine",
       "ui-ux-pro-max",
       "variant"
@@ -196,7 +197,7 @@
       ],
       "authority": "existing_repository_rule",
       "enforcement": "agent_instruction_and_manual_review",
-      "sha256": "d88c57d38e9410afc038a2e1150320129fe015103e06b73d03c067908c74793b"
+      "sha256": "ebb879df90cfff02087d1ad0ed456d67891fe533a0dea56c54bc756671655dac"
     },
     {
       "id": "policy:design-tracks:section:1",
@@ -212,7 +213,7 @@
       "id": "policy:design-tracks:section:2",
       "type": "RuleSection",
       "title": "Skill Activation Tiers",
-      "text": "### Skill Activation Tiers\n1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Load all nine SKILL.md entry points automatically before any UI creation, revision or review. Read deeper references on demand. Apply platform-specific checks only where relevant; record not-applicable checks with a reason. `better-interface` is the default final pass, not permission to run user-invoked QA.\n2. **Context-Triggered (load automatically when the task matches):**\n   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.\n   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.\n   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.\n   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.\n   - `remotion-best-practices` — for programmatic React video / MP4 motion decks and launch demos.\n   - `hyperframes` — for HTML-rendered deterministic videos (launch films, explainers, vertical clips, title cards, captions and overlays via HyperFrames).\n   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.\n3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot), `ui-ux-pro-max` (art direction, palette, font pairing exploration), `design-os-code2flow` (Next.js user-flow screenshot canvas).",
+      "text": "### Skill Activation Tiers\n1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Load all nine SKILL.md entry points automatically before any UI creation, revision or review. Read deeper references on demand. Apply platform-specific checks only where relevant; record not-applicable checks with a reason. `better-interface` is the default final pass, not permission to run user-invoked QA.\n2. **Context-Triggered (load automatically when the task matches):**\n   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.\n   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.\n   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.\n   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.\n   - `remotion-best-practices` — for programmatic React video / MP4 motion decks and launch demos.\n   - `hyperframes` — for HTML-rendered deterministic videos (launch films, explainers, vertical clips, title cards, captions and overlays via HyperFrames).\n   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.\n3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot), `ui-ux-pro-max` (art direction, palette, font pairing exploration), `design-os-code2flow` (Next.js user-flow screenshot canvas), `pick-design-tools` (recommend AI design tools, MCP servers & skills from Awesome AI Design).",
       "source": ".agents/rules/design-tracks.md",
       "line": 10,
       "status": "recorded",
@@ -425,182 +426,216 @@
       "type": "Skill",
       "path": ".agents/skills/baseline-ui/SKILL.md",
       "sha256": "dfe650e8f934f32e947bc1df8f52543837f44ab20141f2f9c1b38363e6a03a56",
-      "tier": "always_on"
+      "tier": "always_on",
+      "description": "Quickly deslop web/React/Tailwind UI code by enforcing hard MUST/SHOULD/NEVER constraints on spacing, hierarchy, typography, animation, and layout. Use when web UI code needs a fast cleanup or polish pass; complements ui-craft-stageshow. Not for Figma canvas builds (figma-design-system-ui) or authored marketing demos (stageshow)."
     },
     {
       "id": "skill:better-accessibility",
       "type": "Skill",
       "path": ".agents/skills/better-accessibility/SKILL.md",
       "sha256": "7f943812c4f3e89372fc2b094f73148dc1eb424676e8532dd57730b89016e32a",
-      "tier": "always_on"
+      "tier": "always_on",
+      "description": "Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom against WCAG 2.2."
     },
     {
       "id": "skill:better-colors",
       "type": "Skill",
       "path": ".agents/skills/better-colors/SKILL.md",
       "sha256": "9337ae0216848e5fde233e6aa101c98286d8e70b967c5bd96bde08a29436b17e",
-      "tier": "always_on"
+      "tier": "always_on",
+      "description": "Builds and checks color systems by generating palettes, naming semantic tokens, converting between formats and measuring contrast."
     },
     {
       "id": "skill:better-interface",
       "type": "Skill",
       "path": ".agents/skills/better-interface/SKILL.md",
       "sha256": "e93f1b6e60337ccca0b7caaea9da7cc60ba9dd86b08f958e03b0d1defa23100c",
-      "tier": "always_on"
+      "tier": "always_on",
+      "description": "Reviews a screen, flow or whole interface across accessibility, layout, writing, typography, color, UI polish and motion, and returns one ranked report."
     },
     {
       "id": "skill:better-layout",
       "type": "Skill",
       "path": ".agents/skills/better-layout/SKILL.md",
       "sha256": "59599cf3087df9c28a1ada41532274704d16b23a1486288609b8943516d5be31",
-      "tier": "always_on"
+      "tier": "always_on",
+      "description": "Sets grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrored."
     },
     {
       "id": "skill:better-motion",
       "type": "Skill",
       "path": ".agents/skills/better-motion/SKILL.md",
       "sha256": "cb2da9e1ad468e2c3c80ec8070c0c3d1ecddd585834418cf0b45cc49e8dc82c3",
-      "tier": "always_on"
+      "tier": "always_on",
+      "description": "Decides what should animate and builds it, with exact values for duration, easing, scale and distance and recipes for enters, exits, icon swaps, shared layout animation and drag."
     },
     {
       "id": "skill:better-typography",
       "type": "Skill",
       "path": ".agents/skills/better-typography/SKILL.md",
       "sha256": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4",
-      "tier": "always_on"
+      "tier": "always_on",
+      "description": "Sets and reviews how text renders, from the type scale and spacing to font features, wrapping, truncation and punctuation."
     },
     {
       "id": "skill:better-ui",
       "type": "Skill",
       "path": ".agents/skills/better-ui/SKILL.md",
       "sha256": "6e1d613ee9f8fd03cbfb9eb321252855779e88cff2c941e18f84b31f35faaff1",
-      "tier": "always_on"
+      "tier": "always_on",
+      "description": "Polishes surfaces and icons with exact values for border radius, optical alignment, shadows and icon states."
     },
     {
       "id": "skill:better-writing",
       "type": "Skill",
       "path": ".agents/skills/better-writing/SKILL.md",
       "sha256": "4e7f745ae1f6def19da579cbaa69f19d26ce7c5200d21e7bd14eb4e88fae51ce",
-      "tier": "always_on"
+      "tier": "always_on",
+      "description": "Writes and reviews interface copy, from labels and errors to empty states and confirmations, so it matches the product's voice and tells people what to do next."
     },
     {
       "id": "skill:create-design-md",
       "type": "Skill",
       "path": ".agents/skills/create-design-md/SKILL.md",
       "sha256": "adba4fa94a9ca0291811ac26405e8fe15c1a6375743a80971c6f895bb837eeed",
-      "tier": "context_triggered"
+      "tier": "context_triggered",
+      "description": "Create or update a DESIGN.md from an existing product repository or public website. Use when asked to document an interface's design language, reconstruct its visual system, extract design tokens and guidance from current evidence, or give coding agents persistent UI context. Do not modify product source or promote accidental implementation patterns into design decisions."
     },
     {
       "id": "skill:design-critique",
       "type": "Skill",
       "path": ".agents/skills/design-critique/SKILL.md",
       "sha256": "c820045952c369e8fae6387ad0969f3c88153bc0adbb5bdcaec24c92b2b49dc1",
-      "tier": "user_invoked"
+      "tier": "user_invoked",
+      "description": "Run a scored critique loop on rendered screens with one persistent, blind design-critic agent, calibrated to the team's own anchors and rulebook, and turn what it finds into lasting project rules. Covers setup, the brief, rounds, declining asks, the stop rule and official score, cost, CRITIQUE.md, and learning after the job. Use after rendering web explorations (web-explore), after rebuilding a chosen direction in Figma (ship-to-figma), or whenever the designer wants a second opinion on a set of PNGs. Not a substitute for the designer's own review."
     },
     {
       "id": "skill:design-os-code2flow",
       "type": "Skill",
       "path": ".agents/skills/design-os-code2flow/SKILL.md",
       "sha256": "edd4523ec3d537e7831c65c6f61dc4d019c0736eb818da7e6d915bb13c0b73e2",
-      "tier": "user_invoked"
+      "tier": "user_invoked",
+      "description": "Use when working with DESIGN:OS Code2Flow — Local-first AST codebase-to-user-flow mapper and 11-heuristic UX gap auditor across 7 frontend and mobile frameworks."
     },
     {
       "id": "skill:explain-interface",
       "type": "Skill",
       "path": ".agents/skills/explain-interface/SKILL.md",
       "sha256": "6795aff9a133b94c6398a95b5c8958a2eaccade5db18f58e752bc02460a356e0",
-      "tier": "user_invoked"
+      "tier": "user_invoked",
+      "description": "Explains how a website, a visual effect or an animation was built, from a live URL or a screenshot."
     },
     {
       "id": "skill:figma-design-system-ui",
       "type": "Skill",
       "path": ".agents/skills/figma-design-system-ui/SKILL.md",
       "sha256": "7a4f3e319dfe9e521f4454d9df4eb96a14db391c5279a7b21a171d77ecf7dbcc",
-      "tier": "context_triggered"
+      "tier": "context_triggered",
+      "description": "Build production UI in Figma through Figma MCP from the destination file's published design system. Carries the library access checks, publish rules, variable-mode traps, token-binding rules, contrast procedure, numeric alignment checks, and build hygiene. Load before the first use_figma of an approved visual design. Not for grayscale wireframes, options still being compared, or edits to the shared library itself."
     },
     {
       "id": "skill:figma-mcp-api",
       "type": "Skill",
       "path": ".agents/skills/figma-mcp-api/SKILL.md",
       "sha256": "2093d5c009ac6456f40ed3e0e48ea4569d9823d82b1938579ddf698440896b3e",
-      "tier": "context_triggered"
+      "tier": "context_triggered",
+      "description": "Use the directly connected Figma MCP to inspect libraries, reuse components, bind variables, and safely edit Figma files with use_figma. Load before Figma Plugin API queries or writes."
     },
     {
       "id": "skill:find-break-ui",
       "type": "Skill",
       "path": ".agents/skills/find-break-ui/SKILL.md",
       "sha256": "b5f697ad2e57daa42c531fe64c0c6e754f3fedd60f997b743209c8c90202e5cc",
-      "tier": "user_invoked"
+      "tier": "user_invoked",
+      "description": "Renders a component you choose under every scenario that can reach it on a temporary page and stress tests it."
     },
     {
       "id": "skill:fixing-accessibility",
       "type": "Skill",
       "path": ".agents/skills/fixing-accessibility/SKILL.md",
       "sha256": "549261e8a53b53a1a20c0ddbf736821e5fc0876ad82eee76e0efab8e9ee9dadf",
-      "tier": "context_triggered"
+      "tier": "context_triggered",
+      "description": "Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance."
     },
     {
       "id": "skill:hyperframes",
       "type": "Skill",
       "path": ".agents/skills/hyperframes/SKILL.md",
       "sha256": "bb68ab14f214cf53a3c863863b7aca90d662417094a1180a33b6976cdf3c4506",
-      "tier": "context_triggered"
+      "tier": "context_triggered",
+      "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs."
     },
     {
       "id": "skill:interface-review",
       "type": "Skill",
       "path": ".agents/skills/interface-review/SKILL.md",
       "sha256": "57dbc1dae8b3386a4dbd8ff8b359af255af4b9d3abea905a8959544a10b8efea",
-      "tier": "user_invoked"
+      "tier": "user_invoked",
+      "description": "Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, color, UI and motion."
     },
     {
       "id": "skill:jira_logwork_automation",
       "type": "Skill",
       "path": ".agents/skills/jira_logwork_automation/SKILL.md",
       "sha256": "40564418c1b1cfebb32255457b718042fea309021a86605e4d98f630df54df46",
-      "tier": "context_triggered"
+      "tier": "context_triggered",
+      "description": "Quy trình tự động hóa end-to-end từ Google Sheet: Nhận link Google Sheet các đầu việc (giống bảng Excel Logwork), tự động trích xuất các task theo PIC (UI/UX Tuấn), tạo Jira Sub-Tasks trực tiếp bên trong Story mẹ (Cột B), gán Work Stage = UI/UX, cập nhật ngược link Jira vào cột X ('Issue đã tạo') trên Google Sheet, và phân bổ Log Work tự động cả tháng (đủ 8h/ngày, 3 đợt, loại trừ Thứ 7 và CN) thông qua ego-browser."
+    },
+    {
+      "id": "skill:pick-design-tools",
+      "type": "Skill",
+      "path": ".agents/skills/pick-design-tools/SKILL.md",
+      "sha256": "58bf36984903f0426f45eb6826da30de714c2f664f67d30ba6775d8baaa5a15e",
+      "tier": "user_invoked",
+      "description": "Use when a user asks which AI design tool, design MCP server or agent skill to use for a UI, design-system, design-to-code, 3D or motion task. Picks from the Awesome AI Design data file with the user's price, licence and runtime constraints."
     },
     {
       "id": "skill:remotion-best-practices",
       "type": "Skill",
       "path": ".agents/skills/remotion-best-practices/SKILL.md",
       "sha256": "00420de90ae05912b49f9582c8254c2b2db0202495dd5633c0f8e49858a4dcc6",
-      "tier": "context_triggered"
+      "tier": "context_triggered",
+      "description": "Router for all Remotion skills"
     },
     {
       "id": "skill:stageshow",
       "type": "Skill",
       "path": ".agents/skills/stageshow/SKILL.md",
       "sha256": "a9b790ab20631961dcc71ae5955710d5bda10d62469f43767a6a38c650e5e9d7",
-      "tier": "context_triggered"
+      "tier": "context_triggered",
+      "description": "Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. Browser and app windows, dashboards, phones, notifications, terminals, bento grids and cursor walkthroughs, framed, masked and cropped the way a marketing page, feature card or docs hero needs them. Use whenever someone wants a fake or mocked UI, a product demo or walkthrough animation, a hero or feature-card illustration of an app, a product shot in the style of a polished marketing site, or an animated cursor doing things in an interface, even if they never say \"faux UI\". React and plain CSS."
     },
     {
       "id": "skill:state-machine",
       "type": "Skill",
       "path": ".agents/skills/state-machine/SKILL.md",
       "sha256": "658ff671aaa710424520a99734adf44fc8b97baaf69e604b38776e7e96a7ae7e",
-      "tier": "user_invoked"
+      "tier": "user_invoked",
+      "description": "Renders every state of a component you choose on a throwaway page, with mock data and a switcher, so you can work on each state."
     },
     {
       "id": "skill:token_scanner",
       "type": "Skill",
       "path": ".agents/skills/token_scanner/SKILL.md",
       "sha256": "fde56d06778fdbcbcbb00d83ba8d6354660ced532688b29f47a6b48c61ac9828",
-      "tier": "context_triggered"
+      "tier": "context_triggered",
+      "description": "Kỹ năng kiểm toán (Audit), đo lường tỷ lệ token-hoá (% compliance) và chuẩn hóa Design Tokens / Styles trong Figma. Quét màu (fills/strokes), corner radius, spacing/padding, typography và gán token hàng loạt."
     },
     {
       "id": "skill:ui-ux-pro-max",
       "type": "Skill",
       "path": ".agents/skills/ui-ux-pro-max/SKILL.md",
       "sha256": "1bf284529a15d6ba4c4f36ae64a205b1330d2f01089148bef00351887f2b9f5c",
-      "tier": "user_invoked"
+      "tier": "user_invoked",
+      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks."
     },
     {
       "id": "skill:variant",
       "type": "Skill",
       "path": ".agents/skills/variant/SKILL.md",
       "sha256": "4cfaf9113efa0ce3b41d6ece1c077067fbf1d4baf9bbd1f4ef902e69eff3abea",
-      "tier": "user_invoked"
+      "tier": "user_invoked",
+      "description": "Builds multiple variants of a component you're working on and helps you iterate and pick one."
     },
     {
       "id": "role:design-critic",
@@ -804,6 +839,11 @@
       "policy:design-tracks",
       "mentions",
       "skill:jira_logwork_automation"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:pick-design-tools"
     ],
     [
       "policy:design-tracks",
