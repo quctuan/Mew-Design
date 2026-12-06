@@ -11,11 +11,11 @@ Markdown giữ hướng dẫn cho người đọc; catalog và graph JSON cung c
 | Track | web, figma, demo, documentation |
 | RuleDocument | Một trong sáu nguồn policy; có track, hash và đường dẫn |
 | RuleSection | Đoạn theo heading, giữ nguyên điều kiện, bullet và nguồn/dòng |
-| Skill | Skill hiện có, đường dẫn và hash |
-| Role | Trách nhiệm/quyền trong tài liệu role |
-| Workflow | Pipeline đã có trong repository |
+| Skill | Skill hiện có, phân tầng kích hoạt (`always_on` / `context_triggered` / `user_invoked`), đường dẫn và hash |
+| Role | Trách nhiệm, phạm vi track và quyền (`write_scoped` / `read_only`) trong tài liệu role |
+| Workflow | Pipeline đã có trong repository và phạm vi track áp dụng |
 
-Quan hệ có hướng: `RuleDocument applies_to Track`, `RuleSection part_of RuleDocument`,
+Quan hệ có hướng: `RuleDocument/Role/Workflow applies_to Track`, `RuleSection part_of RuleDocument`,
 `RuleDocument/Role/Workflow mentions resource`. `mentions` chỉ ghi tên có backtick
 và đích tồn tại, không diễn giải thành `requires`, không phải danh sách đầy đủ mọi
 liên kết văn bản. Các đoạn được đánh `recorded`, không tự nâng thành `approved`.
@@ -44,8 +44,7 @@ Nếu cần variant/slot mà repo chưa ghi, lấy từ dự án hoặc hỏi de
 
 ## Kiểm tra và giới hạn
 
-`check` xác nhận ID duy nhất, quan hệ hợp lệ, phủ sáu file rule, hash nguồn và graph
-khớp build hiện tại. Query cũng chạy check trước, không dùng graph cũ âm thầm.
+`check` xác nhận ID duy nhất, quan hệ hợp lệ, phủ đầy đủ 6 file rule, 100% skills (đã phân tầng), roles (có quyền & track) và workflows (có track), hash nguồn và graph khớp build hiện tại. Query trả về toàn bộ Studio Context Map cho track (`mandatory_sources`, `default_ui_skills`, `workflows`, `roles`, `skill_tiers`, `matches`, `related_resources`) và luôn chạy check trước, không dùng graph cũ âm thầm.
 `--subject` là tìm chuỗi, không phải tìm kiếm ngữ nghĩa hay RAG có model. Kết quả
 rỗng không cho phép bỏ qua policy. Track quyết định phạm vi tài liệu; điều kiện
 bên trong tài liệu vẫn cần được đọc, không tự resolve xung đột hay ngoại lệ.

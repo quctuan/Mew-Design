@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "documents": [
     {
       "id": "policy:ui-craft-standards",
@@ -78,5 +78,91 @@
     "better-typography",
     "better-ui",
     "better-writing"
+  ],
+  "skill_tiers": {
+    "always_on": [
+      "baseline-ui",
+      "better-accessibility",
+      "better-colors",
+      "better-interface",
+      "better-layout",
+      "better-motion",
+      "better-typography",
+      "better-ui",
+      "better-writing"
+    ],
+    "context_triggered": [
+      "create-design-md",
+      "figma-design-system-ui",
+      "figma-mcp-api",
+      "fixing-accessibility",
+      "jira_logwork_automation",
+      "remotion-best-practices",
+      "stageshow",
+      "token_scanner"
+    ],
+    "user_invoked": [
+      "design-critique",
+      "design-os-code2flow",
+      "explain-interface",
+      "find-break-ui",
+      "interface-review",
+      "state-machine",
+      "ui-ux-pro-max",
+      "variant"
+    ]
+  },
+  "roles": [
+    {
+      "id": "role:ui-builder",
+      "path": ".agents/roles/ui-builder.md",
+      "tracks": [
+        "figma"
+      ],
+      "permission": "write_scoped"
+    },
+    {
+      "id": "role:figma-auditor",
+      "path": ".agents/roles/figma-auditor.md",
+      "tracks": [
+        "figma"
+      ],
+      "permission": "read_only"
+    },
+    {
+      "id": "role:design-critic",
+      "path": ".agents/roles/design-critic.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo"
+      ],
+      "permission": "read_only"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "workflow:web-ui-ship",
+      "path": ".agents/workflows/web-ui-ship.md",
+      "tracks": [
+        "web"
+      ]
+    },
+    {
+      "id": "workflow:figma-production-ship",
+      "path": ".agents/workflows/figma-production-ship.md",
+      "tracks": [
+        "figma"
+      ]
+    },
+    {
+      "id": "workflow:design-system-extract-and-audit",
+      "path": ".agents/workflows/design-system-extract-and-audit.md",
+      "tracks": [
+        "web",
+        "figma",
+        "documentation"
+      ]
+    }
   ]
 }

@@ -46,21 +46,21 @@ flowchart TD
     B -->|Nội bộ / Fast-Track VNPT| C[Phân tích URD & Specs]
     C --> D[jira_logwork_automation: Tạo Sub-task & Log work]
 
-    B -->|Web / React UI| E["Code UI (Mặc định: baseline-ui + better-ui + better-motion + fixing-accessibility)"]
-    E --> F["User-invoked QA: find-break-ui / state-machine"]
+    B -->|Web / React UI| E["Code UI (Mặc định: 9 skills ui-craft-standards + fixing-accessibility)"]
+    E --> F["QA: axe-core / find-break-ui / state-machine / interface-review"]
     F --> G[design-critique: Chấm điểm Screenshot]
 
     B -->|Figma Design System| H[figma-mcp-api + figma-design-system-ui]
     H --> I[Figma Auditor + token_scanner: Kiểm toán Token]
 
-    B -->|Marketing Demo| J[stageshow: Faux UI & Walkthrough]
+    B -->|Marketing Demo / Video| J[stageshow / remotion-best-practices]
 
     G & I & J --> K[Dev Hand-off & Nghiệm thu Sản phẩm]
 ```
 
 ---
 
-## 🧰 4. Phân tầng Kích hoạt 22 Core Skills
+## 🧰 4. Phân tầng Kích hoạt 25 Core Skills
 
 ### Lớp 1: Mặc định luôn bật cho mọi UI (Always-On — 9 skills)
 *(Áp dụng tự động qua rule `ui-craft-standards.md`, tự mở sub-doc khi cần chi tiết)*
@@ -77,30 +77,32 @@ flowchart TD
 
 Đọc cả 9 file `SKILL.md` trước tác vụ UI; các tài liệu chuyên sâu chỉ nạp khi cần. Áp dụng theo nền tảng và phạm vi role; đánh dấu không áp dụng khi cần.
 
-### Lớp 2: Tự động gọi theo ngữ cảnh công việc (Context-Triggered — 7 skills)
+### Lớp 2: Tự động gọi theo ngữ cảnh công việc (Context-Triggered — 8 skills)
 - [`fixing-accessibility`](.agents/skills/fixing-accessibility/SKILL.md): Tự gọi khi làm form, dialog, menu, interactive control để đảm bảo ARIA, keyboard, focus trap, WCAG contrast.
 - [`figma-mcp-api`](.agents/skills/figma-mcp-api/SKILL.md): Tự gọi trước mọi truy vấn/ghi Figma Plugin API qua `use_figma`.
 - [`figma-design-system-ui`](.agents/skills/figma-design-system-ui/SKILL.md): Tự gọi khi dựng Production UI trên Figma từ thư viện Design System đã publish.
 - [`token_scanner`](.agents/skills/token_scanner/SKILL.md): Tự gọi để đo tỷ lệ token-hoá (% compliance) và chuẩn hóa Design Tokens/Styles trong Figma.
 - [`create-design-md`](.agents/skills/create-design-md/SKILL.md): Tự gọi khi cần trích xuất và chuẩn hóa `DESIGN.md` từ repo hoặc URL công khai kèm kiểm định schema.
 - [`stageshow`](.agents/skills/stageshow/SKILL.md): Tự gọi khi dựng ảnh minh họa sản phẩm giả lập (faux UI) hoặc walkthrough có con trỏ hoạt họa cho marketing/docs.
+- [`remotion-best-practices`](.agents/skills/remotion-best-practices/SKILL.md): Tự gọi khi dựng video MP4 / motion deck lập trình bằng React (Remotion).
 - [`jira_logwork_automation`](.agents/skills/jira_logwork_automation/SKILL.md): Tự gọi cho quy trình Google Sheet → tạo sub-task Jira → điền link ngược → log work 8h/ngày qua `ego-browser`.
 
-### Lớp 3: Chỉ chạy khi người dùng gọi đích danh (User-Invoked QA/Review/Explore — 6 skills)
+### Lớp 3: Chỉ chạy khi người dùng gọi đích danh (User-Invoked QA/Review/Explore — 8 skills)
 - [`find-break-ui`](.agents/skills/find-break-ui/SKILL.md): Dựng trang scratch cô lập 1 component và stress-test toàn bộ kịch bản khắc nghiệt (chuỗi siêu dài, 0 item, khung hẹp...) để tìm chỗ vỡ layout.
 - [`state-machine`](.agents/skills/state-machine/SKILL.md): Dựng trang workbench tạm với switcher chuyển mọi trạng thái của 1 component (`loading`, `empty`, `error`, phân quyền...) bằng mock data giống thật.
 - [`design-critique`](.agents/skills/design-critique/SKILL.md): Chạy vòng chấm điểm độc lập với `design-critic` trên ảnh render/screenshot, lưu lịch sử vào `CRITIQUE.md`.
+- [`interface-review`](.agents/skills/interface-review/SKILL.md): Review thay đổi UI (git diff / PR) qua cả 7 domain khi được gọi.
+- [`variant`](.agents/skills/variant/SKILL.md): Tạo và so sánh nhiều phương án UI ngay trên trang thật khi được gọi.
+- [`explain-interface`](.agents/skills/explain-interface/SKILL.md): Giải phẫu kỹ thuật giao diện tham chiếu từ URL/screenshot khi được gọi.
+- [`ui-ux-pro-max`](.agents/skills/ui-ux-pro-max/SKILL.md): Tra cứu nhanh art direction, bảng màu, cặp font và style theo ngành ở giai đoạn Explore/Concept.
+- [`design-os-code2flow`](.agents/skills/design-os-code2flow/SKILL.md): Chuyển codebase Next.js thành sơ đồ user-flow kèm screenshot thật (100% local).
 
 ---
-
-- [`interface-review`](.agents/skills/interface-review/SKILL.md): Review thay đổi UI khi được gọi.
-- [`variant`](.agents/skills/variant/SKILL.md): Tạo các phương án UI khi được gọi.
-- [`explain-interface`](.agents/skills/explain-interface/SKILL.md): Phân tích giao diện tham chiếu khi được gọi.
 
 ## 📜 5. Quy tắc Vận hành Studio (6 Core Rules — Luôn bật)
 
 Hệ thống tuân thủ 6 quy tắc cốt lõi tại `.agents/rules/`:
-1. [ui-craft-standards.md](.agents/rules/ui-craft-standards.md): Tiêu chuẩn UI mặc định luôn bật hợp nhất từ `baseline-ui`, `better-ui` và `better-motion`.
+1. [ui-craft-standards.md](.agents/rules/ui-craft-standards.md): Tiêu chuẩn UI mặc định luôn bật hợp nhất từ 9 skills (`baseline-ui` + trọn bộ 8 `better-*`).
 2. [design-tracks.md](.agents/rules/design-tracks.md): Phân tầng kích hoạt skill và 5 bước lập kế hoạch dựng UI (Component reuse, new components, states, hierarchy, edge cases).
 3. [explore-vs-final.md](.agents/rules/explore-vs-final.md): Tách bạch ranh giới giữa bản nháp tìm kiếm ý tưởng và bản bàn giao kỹ thuật.
 4. [figma-workflow.md](.agents/rules/figma-workflow.md): Ghim File Key, lưu restore point trước mỗi lần ghi, kiểm tra canvas sau mỗi hành động ghi.
@@ -110,7 +112,7 @@ Hệ thống tuân thủ 6 quy tắc cốt lõi tại `.agents/rules/`:
 ### Các Điều Cấm Bất Di Bất Dịch:
 - **CẤM Tự ý vẽ đè lên component thư viện chung:** Thư viện thiết kế dùng chung luôn là Read-only trừ khi có chỉ định rõ ràng.
 - **CẤM Bỏ qua bước kiểm toán Token:** Tất cả UI sản phẩm trước khi bàn giao dev phải được chạy qua `token_scanner` hoặc `figma-auditor`.
-- **Phân tách Production UI vs Demo:** Chỉ dùng `stageshow` cho ảnh minh họa/walkthrough marketing; với sản phẩm thật luôn áp dụng mặc định `ui-craft-standards` (`baseline-ui` + `better-ui` + `better-motion`) và `fixing-accessibility`.
+- **Phân tách Production UI vs Demo:** Chỉ dùng `stageshow` / `remotion-best-practices` cho ảnh minh họa/walkthrough/video marketing; với sản phẩm thật luôn áp dụng mặc định bộ 9 skills `ui-craft-standards` và `fixing-accessibility`.
 
 
 ---

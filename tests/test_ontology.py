@@ -47,3 +47,14 @@ class OntologyTests(unittest.TestCase):
     def test_missing_default_skill_rejected(self):
         self.graph['default_ui_skills'][0]='nonexistent-skill'
         with self.assertRaises(AssertionError):o.validate(self.graph)
+    def test_context_map_routes_workflows_and_roles(self):
+        web=o.query(self.graph,'web','')
+        figma=o.query(self.graph,'figma','')
+        self.assertIn('workflow:web-ui-ship',{w['id'] for w in web['workflows']})
+        self.assertIn('workflow:figma-production-ship',{w['id'] for w in figma['workflows']})
+        self.assertEqual({r['id'] for r in figma['roles']},{'role:ui-builder','role:figma-auditor','role:design-critic'})
+        self.assertEqual({r['id'] for r in web['roles']},{'role:design-critic'})
+    def test_all_skills_classified_in_tiers(self):
+        skills={n['id'].split(':',1)[1] for n in self.graph['nodes'] if n['type']=='Skill'}
+        tiered={s for names in self.graph['skill_tiers'].values() for s in names}
+        self.assertEqual(skills,tiered)

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "default_ui_skills": [
     "baseline-ui",
     "better-accessibility",
@@ -11,6 +11,39 @@
     "better-ui",
     "better-writing"
   ],
+  "skill_tiers": {
+    "always_on": [
+      "baseline-ui",
+      "better-accessibility",
+      "better-colors",
+      "better-interface",
+      "better-layout",
+      "better-motion",
+      "better-typography",
+      "better-ui",
+      "better-writing"
+    ],
+    "context_triggered": [
+      "create-design-md",
+      "figma-design-system-ui",
+      "figma-mcp-api",
+      "fixing-accessibility",
+      "jira_logwork_automation",
+      "remotion-best-practices",
+      "stageshow",
+      "token_scanner"
+    ],
+    "user_invoked": [
+      "design-critique",
+      "design-os-code2flow",
+      "explain-interface",
+      "find-break-ui",
+      "interface-review",
+      "state-machine",
+      "ui-ux-pro-max",
+      "variant"
+    ]
+  },
   "nodes": [
     {
       "id": "track:web",
@@ -390,187 +423,237 @@
       "id": "skill:baseline-ui",
       "type": "Skill",
       "path": ".agents/skills/baseline-ui/SKILL.md",
-      "sha256": "dfe650e8f934f32e947bc1df8f52543837f44ab20141f2f9c1b38363e6a03a56"
+      "sha256": "dfe650e8f934f32e947bc1df8f52543837f44ab20141f2f9c1b38363e6a03a56",
+      "tier": "always_on"
     },
     {
       "id": "skill:better-accessibility",
       "type": "Skill",
       "path": ".agents/skills/better-accessibility/SKILL.md",
-      "sha256": "7f943812c4f3e89372fc2b094f73148dc1eb424676e8532dd57730b89016e32a"
+      "sha256": "7f943812c4f3e89372fc2b094f73148dc1eb424676e8532dd57730b89016e32a",
+      "tier": "always_on"
     },
     {
       "id": "skill:better-colors",
       "type": "Skill",
       "path": ".agents/skills/better-colors/SKILL.md",
-      "sha256": "9337ae0216848e5fde233e6aa101c98286d8e70b967c5bd96bde08a29436b17e"
+      "sha256": "9337ae0216848e5fde233e6aa101c98286d8e70b967c5bd96bde08a29436b17e",
+      "tier": "always_on"
     },
     {
       "id": "skill:better-interface",
       "type": "Skill",
       "path": ".agents/skills/better-interface/SKILL.md",
-      "sha256": "e93f1b6e60337ccca0b7caaea9da7cc60ba9dd86b08f958e03b0d1defa23100c"
+      "sha256": "e93f1b6e60337ccca0b7caaea9da7cc60ba9dd86b08f958e03b0d1defa23100c",
+      "tier": "always_on"
     },
     {
       "id": "skill:better-layout",
       "type": "Skill",
       "path": ".agents/skills/better-layout/SKILL.md",
-      "sha256": "59599cf3087df9c28a1ada41532274704d16b23a1486288609b8943516d5be31"
+      "sha256": "59599cf3087df9c28a1ada41532274704d16b23a1486288609b8943516d5be31",
+      "tier": "always_on"
     },
     {
       "id": "skill:better-motion",
       "type": "Skill",
       "path": ".agents/skills/better-motion/SKILL.md",
-      "sha256": "cb2da9e1ad468e2c3c80ec8070c0c3d1ecddd585834418cf0b45cc49e8dc82c3"
+      "sha256": "cb2da9e1ad468e2c3c80ec8070c0c3d1ecddd585834418cf0b45cc49e8dc82c3",
+      "tier": "always_on"
     },
     {
       "id": "skill:better-typography",
       "type": "Skill",
       "path": ".agents/skills/better-typography/SKILL.md",
-      "sha256": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4"
+      "sha256": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4",
+      "tier": "always_on"
     },
     {
       "id": "skill:better-ui",
       "type": "Skill",
       "path": ".agents/skills/better-ui/SKILL.md",
-      "sha256": "6e1d613ee9f8fd03cbfb9eb321252855779e88cff2c941e18f84b31f35faaff1"
+      "sha256": "6e1d613ee9f8fd03cbfb9eb321252855779e88cff2c941e18f84b31f35faaff1",
+      "tier": "always_on"
     },
     {
       "id": "skill:better-writing",
       "type": "Skill",
       "path": ".agents/skills/better-writing/SKILL.md",
-      "sha256": "4e7f745ae1f6def19da579cbaa69f19d26ce7c5200d21e7bd14eb4e88fae51ce"
+      "sha256": "4e7f745ae1f6def19da579cbaa69f19d26ce7c5200d21e7bd14eb4e88fae51ce",
+      "tier": "always_on"
     },
     {
       "id": "skill:create-design-md",
       "type": "Skill",
       "path": ".agents/skills/create-design-md/SKILL.md",
-      "sha256": "adba4fa94a9ca0291811ac26405e8fe15c1a6375743a80971c6f895bb837eeed"
+      "sha256": "adba4fa94a9ca0291811ac26405e8fe15c1a6375743a80971c6f895bb837eeed",
+      "tier": "context_triggered"
     },
     {
       "id": "skill:design-critique",
       "type": "Skill",
       "path": ".agents/skills/design-critique/SKILL.md",
-      "sha256": "c820045952c369e8fae6387ad0969f3c88153bc0adbb5bdcaec24c92b2b49dc1"
+      "sha256": "c820045952c369e8fae6387ad0969f3c88153bc0adbb5bdcaec24c92b2b49dc1",
+      "tier": "user_invoked"
     },
     {
       "id": "skill:design-os-code2flow",
       "type": "Skill",
       "path": ".agents/skills/design-os-code2flow/SKILL.md",
-      "sha256": "edd4523ec3d537e7831c65c6f61dc4d019c0736eb818da7e6d915bb13c0b73e2"
+      "sha256": "edd4523ec3d537e7831c65c6f61dc4d019c0736eb818da7e6d915bb13c0b73e2",
+      "tier": "user_invoked"
     },
     {
       "id": "skill:explain-interface",
       "type": "Skill",
       "path": ".agents/skills/explain-interface/SKILL.md",
-      "sha256": "6795aff9a133b94c6398a95b5c8958a2eaccade5db18f58e752bc02460a356e0"
+      "sha256": "6795aff9a133b94c6398a95b5c8958a2eaccade5db18f58e752bc02460a356e0",
+      "tier": "user_invoked"
     },
     {
       "id": "skill:figma-design-system-ui",
       "type": "Skill",
       "path": ".agents/skills/figma-design-system-ui/SKILL.md",
-      "sha256": "e994e6c59cd0d8990197dfda6e37b6390185d143a2f3e72ebceaba9e1d4037eb"
+      "sha256": "7a4f3e319dfe9e521f4454d9df4eb96a14db391c5279a7b21a171d77ecf7dbcc",
+      "tier": "context_triggered"
     },
     {
       "id": "skill:figma-mcp-api",
       "type": "Skill",
       "path": ".agents/skills/figma-mcp-api/SKILL.md",
-      "sha256": "2093d5c009ac6456f40ed3e0e48ea4569d9823d82b1938579ddf698440896b3e"
+      "sha256": "2093d5c009ac6456f40ed3e0e48ea4569d9823d82b1938579ddf698440896b3e",
+      "tier": "context_triggered"
     },
     {
       "id": "skill:find-break-ui",
       "type": "Skill",
       "path": ".agents/skills/find-break-ui/SKILL.md",
-      "sha256": "b5f697ad2e57daa42c531fe64c0c6e754f3fedd60f997b743209c8c90202e5cc"
+      "sha256": "b5f697ad2e57daa42c531fe64c0c6e754f3fedd60f997b743209c8c90202e5cc",
+      "tier": "user_invoked"
     },
     {
       "id": "skill:fixing-accessibility",
       "type": "Skill",
       "path": ".agents/skills/fixing-accessibility/SKILL.md",
-      "sha256": "549261e8a53b53a1a20c0ddbf736821e5fc0876ad82eee76e0efab8e9ee9dadf"
+      "sha256": "549261e8a53b53a1a20c0ddbf736821e5fc0876ad82eee76e0efab8e9ee9dadf",
+      "tier": "context_triggered"
     },
     {
       "id": "skill:interface-review",
       "type": "Skill",
       "path": ".agents/skills/interface-review/SKILL.md",
-      "sha256": "57dbc1dae8b3386a4dbd8ff8b359af255af4b9d3abea905a8959544a10b8efea"
+      "sha256": "57dbc1dae8b3386a4dbd8ff8b359af255af4b9d3abea905a8959544a10b8efea",
+      "tier": "user_invoked"
     },
     {
       "id": "skill:jira_logwork_automation",
       "type": "Skill",
       "path": ".agents/skills/jira_logwork_automation/SKILL.md",
-      "sha256": "40564418c1b1cfebb32255457b718042fea309021a86605e4d98f630df54df46"
+      "sha256": "40564418c1b1cfebb32255457b718042fea309021a86605e4d98f630df54df46",
+      "tier": "context_triggered"
     },
     {
       "id": "skill:remotion-best-practices",
       "type": "Skill",
       "path": ".agents/skills/remotion-best-practices/SKILL.md",
-      "sha256": "00420de90ae05912b49f9582c8254c2b2db0202495dd5633c0f8e49858a4dcc6"
+      "sha256": "00420de90ae05912b49f9582c8254c2b2db0202495dd5633c0f8e49858a4dcc6",
+      "tier": "context_triggered"
     },
     {
       "id": "skill:stageshow",
       "type": "Skill",
       "path": ".agents/skills/stageshow/SKILL.md",
-      "sha256": "a9b790ab20631961dcc71ae5955710d5bda10d62469f43767a6a38c650e5e9d7"
+      "sha256": "a9b790ab20631961dcc71ae5955710d5bda10d62469f43767a6a38c650e5e9d7",
+      "tier": "context_triggered"
     },
     {
       "id": "skill:state-machine",
       "type": "Skill",
       "path": ".agents/skills/state-machine/SKILL.md",
-      "sha256": "658ff671aaa710424520a99734adf44fc8b97baaf69e604b38776e7e96a7ae7e"
+      "sha256": "658ff671aaa710424520a99734adf44fc8b97baaf69e604b38776e7e96a7ae7e",
+      "tier": "user_invoked"
     },
     {
       "id": "skill:token_scanner",
       "type": "Skill",
       "path": ".agents/skills/token_scanner/SKILL.md",
-      "sha256": "fde56d06778fdbcbcbb00d83ba8d6354660ced532688b29f47a6b48c61ac9828"
+      "sha256": "fde56d06778fdbcbcbb00d83ba8d6354660ced532688b29f47a6b48c61ac9828",
+      "tier": "context_triggered"
     },
     {
       "id": "skill:ui-ux-pro-max",
       "type": "Skill",
       "path": ".agents/skills/ui-ux-pro-max/SKILL.md",
-      "sha256": "1bf284529a15d6ba4c4f36ae64a205b1330d2f01089148bef00351887f2b9f5c"
+      "sha256": "1bf284529a15d6ba4c4f36ae64a205b1330d2f01089148bef00351887f2b9f5c",
+      "tier": "user_invoked"
     },
     {
       "id": "skill:variant",
       "type": "Skill",
       "path": ".agents/skills/variant/SKILL.md",
-      "sha256": "4cfaf9113efa0ce3b41d6ece1c077067fbf1d4baf9bbd1f4ef902e69eff3abea"
+      "sha256": "4cfaf9113efa0ce3b41d6ece1c077067fbf1d4baf9bbd1f4ef902e69eff3abea",
+      "tier": "user_invoked"
     },
     {
       "id": "role:design-critic",
       "type": "Role",
       "path": ".agents/roles/design-critic.md",
-      "sha256": "536020dbad3bb9eb71f5654fb6ec9bcbbe568b0fa0b9bcb96703f5a2d9d7d5ff"
+      "sha256": "536020dbad3bb9eb71f5654fb6ec9bcbbe568b0fa0b9bcb96703f5a2d9d7d5ff",
+      "tracks": [
+        "web",
+        "figma",
+        "demo"
+      ],
+      "permission": "read_only"
     },
     {
       "id": "role:figma-auditor",
       "type": "Role",
       "path": ".agents/roles/figma-auditor.md",
-      "sha256": "f8127e4bd0987e8015d36b83ddd59f9b9e6fc6eec876ab72ea49db60a7a8a89e"
+      "sha256": "f8127e4bd0987e8015d36b83ddd59f9b9e6fc6eec876ab72ea49db60a7a8a89e",
+      "tracks": [
+        "figma"
+      ],
+      "permission": "read_only"
     },
     {
       "id": "role:ui-builder",
       "type": "Role",
       "path": ".agents/roles/ui-builder.md",
-      "sha256": "c088f7a53d8dea38b053d14d5146afa49edf034395545dd6c400ce53286569f1"
+      "sha256": "b9b5a9d8832ea0c5b08207291e4ad6b8dc7ec95aa1eb505ca9c15107b01717d9",
+      "tracks": [
+        "figma"
+      ],
+      "permission": "write_scoped"
     },
     {
       "id": "workflow:design-system-extract-and-audit",
       "type": "Workflow",
       "path": ".agents/workflows/design-system-extract-and-audit.md",
-      "sha256": "9f0425d61dc7c500fa7439204376f0fea95c5052295b4dbfe2ab09192bf2cbbf"
+      "sha256": "386a0d6f32660d140c85538b05b6b71d7371548ab2907a01aea207469490b154",
+      "tracks": [
+        "web",
+        "figma",
+        "documentation"
+      ]
     },
     {
       "id": "workflow:figma-production-ship",
       "type": "Workflow",
       "path": ".agents/workflows/figma-production-ship.md",
-      "sha256": "2fd612b1eb2fd165f1f3507445c227fe6e1fc63ef09480c203930380bb3dbb0a"
+      "sha256": "25d3371195ddfafbb0b0881275bc6d844cbddc53fec39289991b57defaa2287a",
+      "tracks": [
+        "figma"
+      ]
     },
     {
       "id": "workflow:web-ui-ship",
       "type": "Workflow",
       "path": ".agents/workflows/web-ui-ship.md",
-      "sha256": "f208f4d14d315f96bb0e3451f4cda41ad4b5478257ed8c8f679881d77d2a2d0e"
+      "sha256": "ebf6f601dcb608a31c122f944d0f66ec025fc65d8bdea8e1bae26188c6fef3a9",
+      "tracks": [
+        "web"
+      ]
     }
   ],
   "edges": [
@@ -1011,6 +1094,21 @@
     ],
     [
       "role:design-critic",
+      "applies_to",
+      "track:demo"
+    ],
+    [
+      "role:design-critic",
+      "applies_to",
+      "track:figma"
+    ],
+    [
+      "role:design-critic",
+      "applies_to",
+      "track:web"
+    ],
+    [
+      "role:design-critic",
       "mentions",
       "policy:ui-craft-standards"
     ],
@@ -1063,6 +1161,11 @@
       "role:design-critic",
       "mentions",
       "skill:fixing-accessibility"
+    ],
+    [
+      "role:figma-auditor",
+      "applies_to",
+      "track:figma"
     ],
     [
       "role:figma-auditor",
@@ -1128,6 +1231,11 @@
       "role:figma-auditor",
       "mentions",
       "skill:token_scanner"
+    ],
+    [
+      "role:ui-builder",
+      "applies_to",
+      "track:figma"
     ],
     [
       "role:ui-builder",
@@ -1206,6 +1314,21 @@
     ],
     [
       "workflow:design-system-extract-and-audit",
+      "applies_to",
+      "track:documentation"
+    ],
+    [
+      "workflow:design-system-extract-and-audit",
+      "applies_to",
+      "track:figma"
+    ],
+    [
+      "workflow:design-system-extract-and-audit",
+      "applies_to",
+      "track:web"
+    ],
+    [
+      "workflow:design-system-extract-and-audit",
       "mentions",
       "policy:ui-craft-standards"
     ],
@@ -1223,6 +1346,11 @@
       "workflow:design-system-extract-and-audit",
       "mentions",
       "skill:token_scanner"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "applies_to",
+      "track:figma"
     ],
     [
       "workflow:figma-production-ship",
@@ -1278,6 +1406,11 @@
       "workflow:figma-production-ship",
       "mentions",
       "skill:token_scanner"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "applies_to",
+      "track:web"
     ],
     [
       "workflow:web-ui-ship",

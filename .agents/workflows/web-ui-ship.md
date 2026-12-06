@@ -35,7 +35,7 @@ description: Pipeline End-to-End cho Web/React UI — Plan → Build (Always-On 
 - Chụp ảnh screenshot thực tế (Desktop + Mobile, Light + Dark nếu có).
 
 ## Stage 4 — Blind Visual Critique (`design-critic` subagent)
-1. Khởi chạy subagent đóng vai [design-critic.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/design-critic.md) (theo quy trình `design-critique`).
+1. Khởi chạy subagent đóng vai [design-critic.md](../roles/design-critic.md) (theo quy trình `design-critique`).
 2. **Brief gửi Critic (bắt buộc blind):** Chỉ gửi đường dẫn ảnh screenshot, mục tiêu màn hình 1 câu, và các điểm cố ý giữ (deliberate refusals). **Không** gửi lý lẽ hay điểm tự chấm của người code.
 3. Critic trả về: Bảng điểm 1–4 + **Top 5 Asks cụ thể** (kèm Evidence Gate) + Verdict (`Ready for designer review` hoặc `Another round`).
 

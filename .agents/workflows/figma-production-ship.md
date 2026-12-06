@@ -1,8 +1,8 @@
 ---
-
-UI stages automatically apply all nine default skills from [ui-craft-standards](../rules/ui-craft-standards.md). Role permissions, approval gates and user-invoked QA triggers remain in force.
 description: Pipeline End-to-End cho Figma Production UI — Discovery & Plan → Build (ui-builder) → Audit (figma-auditor + token_scanner) → Blind Critique (design-critic) → Hand-off
 ---
+
+> UI stages automatically apply all nine default skills from [ui-craft-standards](../rules/ui-craft-standards.md). Role permissions, approval gates and user-invoked QA triggers remain in force.
 
 # PIPELINE 2: FIGMA PRODUCTION SHIP (PLAN → BUILD → AUDIT → CRITIQUE)
 
@@ -21,7 +21,7 @@ description: Pipeline End-to-End cho Figma Production UI — Discovery & Plan �
 4. **HARD GATE:** Dừng lại chờ Designer duyệt Build Plan trước khi thực hiện bất kỳ thao tác ghi nào lên Figma.
 
 ## Stage 2 — Canvas Build (`ui-builder` subagent)
-1. Giao Build Plan đã duyệt cho subagent [ui-builder.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/ui-builder.md).
+1. Giao Build Plan đã duyệt cho subagent [ui-builder.md](../roles/ui-builder.md).
 2. `ui-builder` bắt buộc:
    - Lưu restore point / snapshot trước khi ghi (`figma-workflow` §3).
    - Dựng toàn bộ màn hình trong **1 Section mới có nhãn rõ ràng** ở vùng trống (hoặc sửa tại chỗ nếu là task fix màn đã review).
@@ -30,14 +30,14 @@ description: Pipeline End-to-End cho Figma Production UI — Discovery & Plan �
 3. Trả về: Section ID, bảng Node ID, tỷ lệ binding sơ bộ và screenshot kết quả.
 
 ## Stage 3 — Read-Only Token & Hygiene Audit (`figma-auditor` subagent)
-1. Giao Section ID vừa dựng cho subagent [figma-auditor.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/figma-auditor.md) (chỉ đọc, không gọi `use_figma` write).
+1. Giao Section ID vừa dựng cho subagent [figma-auditor.md](../roles/figma-auditor.md) (chỉ đọc, không gọi `use_figma` write).
 2. Kết hợp `token_scanner` + `ui-craft-standards` + `fixing-accessibility`:
    - Đo % token compliance (fills, strokes, radius, spacing, typography).
    - Bắt các lỗi hardcode màu/radius, sai contrast WCAG, lệch touch target, sai component variant.
 3. Xuất bảng phát hiện theo độ ưu tiên (`Node ID | Expected | Observed | Severity | Source`).
 
 ## Stage 4 — Blind Visual Critique (`design-critic` subagent)
-1. Xuất PNG các frame trong Section mới và gửi cho [design-critic.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/design-critic.md) (theo `design-critique`).
+1. Xuất PNG các frame trong Section mới và gửi cho [design-critic.md](../roles/design-critic.md) (theo `design-critique`).
 2. Critic chấm điểm độc lập thang 1–4 và trả về **Top 5 Asks** + Verdict.
 
 ## Stage 5 — Remediation & Designer Sign-off (Main Agent / `ui-builder`)

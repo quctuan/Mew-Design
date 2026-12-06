@@ -1,8 +1,8 @@
 ---
-
-UI stages automatically apply all nine default skills from [ui-craft-standards](../rules/ui-craft-standards.md). Role permissions, approval gates and user-invoked QA triggers remain in force.
 description: Pipeline Chuẩn hóa & Kiểm toán Design System — Extract DESIGN.md (create-design-md) → Audit Drift (figma-auditor / design-critic) → Targeted Polish
 ---
+
+> UI stages automatically apply all nine default skills from [ui-craft-standards](../rules/ui-craft-standards.md). Role permissions, approval gates and user-invoked QA triggers remain in force.
 
 # PIPELINE 3: DESIGN SYSTEM EXTRACT & AUDIT
 
@@ -22,8 +22,8 @@ description: Pipeline Chuẩn hóa & Kiểm toán Design System — Extract DESI
 
 ## Stage 2 — Drift Audit (Read-Only)
 Chọn nhánh phù hợp với đối tượng cần kiểm toán:
-- **Nếu kiểm toán Figma:** Chạy [figma-auditor.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/figma-auditor.md) + `token_scanner` đối chiếu với `DESIGN.md` / Library.
-- **Nếu kiểm toán Web UI:** Chụp screenshot các màn hình chính, gửi [design-critic.md](file:///Users/tuanvq/Documents/Mew-Design/.agents/roles/design-critic.md) chấm theo `DESIGN.md` + `ui-craft-standards` + `fixing-accessibility`.
+- **Nếu kiểm toán Figma:** Chạy [figma-auditor.md](../roles/figma-auditor.md) + `token_scanner` đối chiếu với `DESIGN.md` / Library.
+- **Nếu kiểm toán Web UI:** Chụp screenshot các màn hình chính, gửi [design-critic.md](../roles/design-critic.md) chấm theo `DESIGN.md` + `ui-craft-standards` + `fixing-accessibility`.
 - Xuất tối đa **3–5 nhóm lỗi drift có tác động cao nhất** kèm bằng chứng cụ thể (Evidence Gate).
 
 ## Stage 3 — Designer Approval & Targeted Fix (Main Agent)
