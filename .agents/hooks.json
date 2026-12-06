@@ -1,0 +1,12 @@
+{
+  "mew-design-ontology": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/session-start-ontology.py",
+        "timeout": 10
+      }
+    ]
+  }
+}
