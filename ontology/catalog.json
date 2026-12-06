@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "id": "policy:ui-craft-standards",
+      "path": ".agents/rules/ui-craft-standards.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:design-tracks",
+      "path": ".agents/rules/design-tracks.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:explore-vs-final",
+      "path": ".agents/rules/explore-vs-final.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:figma-workflow",
+      "path": ".agents/rules/figma-workflow.md",
+      "tracks": [
+        "figma"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:designer-in-the-loop",
+      "path": ".agents/rules/designer-in-the-loop.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo",
+        "documentation"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:writing-style",
+      "path": ".agents/rules/writing-style.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo",
+        "documentation"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review"
+    }
+  ]
+}

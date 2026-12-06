@@ -1,0 +1,1274 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {
+      "id": "track:web",
+      "type": "Track"
+    },
+    {
+      "id": "track:figma",
+      "type": "Track"
+    },
+    {
+      "id": "track:demo",
+      "type": "Track"
+    },
+    {
+      "id": "track:documentation",
+      "type": "Track"
+    },
+    {
+      "id": "policy:ui-craft-standards",
+      "type": "RuleDocument",
+      "path": ".agents/rules/ui-craft-standards.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review",
+      "sha256": "19aac83bcbb230b5b953625665aee27130763f420a24ab548202c31f9d85af10"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:1",
+      "type": "RuleSection",
+      "title": "Mandatory UI Craft Standards (Always-On Default)",
+      "text": "# Mandatory UI Craft Standards (Always-On Default)\n\n> Applies automatically to **every** web/React/CSS/HTML/Figma UI task from the first line of code. Do not wait for the user to ask for `baseline-ui` or any `better-*` skill (`better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). For deep recipes, load the corresponding sub-docs inside `.agents/skills/better-*/`.\n\n---",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 6,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:2",
+      "type": "RuleSection",
+      "title": "1. Baseline Anti-Slop (`baseline-ui`)",
+      "text": "## 1. Baseline Anti-Slop (`baseline-ui`)\n- **Stack & Primitives:** Reuse the project's existing tokens and accessible primitives (`Base UI`, `Radix`, `React Aria`) first. Never rebuild keyboard/focus behavior by hand; never mix primitive libraries in the same interaction surface.\n- **Layout & Viewport:** Never use `h-screen` — always use `h-dvh`. Respect `safe-area-inset` for fixed elements. Use a fixed `z-index` scale (no arbitrary `z-[999]`). Use `size-*` for square elements.\n- **Typography & Data:** `text-balance` on headings, `text-pretty` on body copy, `tabular-nums` on all numbers/metrics/tables, `truncate` or `line-clamp` for dense UI.\n- **Interaction & Copy:** Use `AlertDialog` for destructive actions; structural skeletons for loading; show errors right next to the action; never block paste in `input`/`textarea`; every empty state must have one clear next action.\n- **Visual Restraint:** Never use purple/multicolor gradients, neon glows as primary affordances, or generic AI copy. Limit accent color to one job per view.",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 12,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:3",
+      "type": "RuleSection",
+      "title": "2. Visual Surface & Icon Craft (`better-ui`)",
+      "text": "## 2. Visual Surface & Icon Craft (`better-ui`)\n- **Concentric Border Radius:** For nested surfaces with even padding `<= 24px`, `outer radius = inner radius + padding (+ border width)`.\n- **Optical Alignment:** Nudge optically where geometric centering looks off (e.g., `2px` less padding on a button's icon side, shift play triangles toward their point).\n- **Elevation vs Structure:** Use layered transparent `box-shadow` for elevation; keep borders for dividers, table cells, selected states, and form inputs (3:1 non-text contrast). Always pair a `box-shadow: 0 0 0 1px` ring with `border: 1px solid transparent` for forced-colors mode.\n- **Image Outlines:** Give content images a `1px` inset outline using pure neutral `oklch(0 0 0 / 0.1)` (light) and `oklch(1 0 0 / 0.1)` (dark) — never tinted neutrals or accent colors. Skip transparent logos/illustrations.\n- **Touch & Scroll Hygiene:** Wrap hover-only styles in `@media (hover: hover)` (prevents sticky hover on touch). Set `overscroll-behavior: contain` on all scrollable dialogs, drawers, menus, and side panels.\n- **Icons:** Match icon stroke to adjacent text weight (`1.5px` at 400 → `2.5px` at 700). One icon library per surface. Use `currentColor` for all icon SVGs (recolor via CSS per state; outline default, filled active).",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 19,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:4",
+      "type": "RuleSection",
+      "title": "3. Motion Physics & Performance (`better-motion`)",
+      "text": "## 3. Motion Physics & Performance (`better-motion`)\n- **Frequency Decides Motion:** High-frequency actions (typing, row hover, tab content, frequent context/command menus) run instant or `<= 150ms` opacity/color only. Reserve expressive motion for infrequent moments (first load, success, empty state). Never use motion as the sole feedback channel.\n- **Mechanism & Performance:** Animate **compositor props only** (`transform`, `opacity`). Never animate layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`) or large `blur()`/`backdrop-filter` surfaces (`blur <= 8px` short one-shots only). Use CSS transitions or springs for interactive states (retargetable), never keyframes. Respect `prefers-reduced-motion`.\n- **Exact Values:**\n  - **Button press:** `scale(0.96)` over `150ms ease-out` (never on disabled buttons).\n  - **Duration by size:** Tooltips `150ms`, dropdowns/menus `250ms`, modals/drawers `350ms–450ms`. Exits are shorter and smaller than enters (e.g., `150ms`, `-12px translateY`).\n  - **Easing & Springs:** `ease-out` for enters/exits/states (`cubic-bezier(0.2, 0, 0, 1)` in pure CSS); `linear` for continuous loops. Springs always use `{ type: \"spring\", duration: 0.3 | 0.4 | 0.45, bounce: 0 }`.\n  - **Scale & Origin:** Tooltips/dropdowns enter from `0.96–0.97`, modals/panels from `0.98–0.99`. Always set `transform-origin` toward the trigger element.\n  - **First Render:** Set `initial={false}` on `AnimatePresence` wrapping state swaps so default state does not animate on mount.",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 27,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:5",
+      "type": "RuleSection",
+      "title": "4. Layout & Spacing (`better-layout`)",
+      "text": "## 4. Layout & Spacing (`better-layout`)\n- **Grouping & Hierarchy:** Enforce strict spacing hierarchy (`outer section gap > group gap > inner item gap`). Never use identical flat gaps across nested levels.\n- **Alignment & Reading Order:** Minimize vertical alignment rails; align text edges (not card boxes) across columns; keep DOM reading order matching visual order.\n- **Adaptivity:** Design containers so content holds up when resized (narrow/wide), translated (+30–40% expansion), or mirrored (RTL), with symmetric container padding and zero clipping.",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 37,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:6",
+      "type": "RuleSection",
+      "title": "5. Typography (`better-typography`)",
+      "text": "## 5. Typography (`better-typography`)\n- **Scale & Rhythm:** Maintain clear size/weight contrast across heading, body, and metadata; tighten tracking slightly on large headings and keep body line-height comfortable (`1.4–1.6`).\n- **Wrapping & Truncation:** Use `text-balance` on headings, `text-pretty` on paragraphs, `tabular-nums` on all numbers/tables, and explicit `truncate` / `line-clamp` with accessible full text where needed — never allow accidental mid-word breaks or clipped descenders.\n- **Punctuation & Features:** Use proper typographic punctuation (`…`, `×`, `—`, `–`) and OpenType numeral/kerning features consistently.",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 42,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:7",
+      "type": "RuleSection",
+      "title": "6. Color Systems & Contrast (`better-colors`)",
+      "text": "## 6. Color Systems & Contrast (`better-colors`)\n- **Semantic Tokens Only:** Bind surface, text, border, and accent roles through semantic tokens (never raw primitive hex values). Keep accent color focused on one primary job per view.\n- **Contrast & Polarity:** Meet WCAG 2.2 AA contrast (`>= 4.5:1` normal text, `>= 3:1` large text & UI controls/borders) in both light and dark themes; never rely on color alone to convey state.",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 47,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:8",
+      "type": "RuleSection",
+      "title": "7. Interface Copy (`better-writing`)",
+      "text": "## 7. Interface Copy (`better-writing`)\n- **Clear & Actionable:** Write concise, product-voice labels, empty states, confirmations, and error messages that tell the user what happened and what to do next. Never leak internal spec codes, technical jargon, or generic marketing fluff into UI copy.",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 51,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:9",
+      "type": "RuleSection",
+      "title": "8. Accessibility (`better-accessibility`)",
+      "text": "## 8. Accessibility (`better-accessibility`)\n- **Keyboard, Focus & Semantics:** Use native HTML semantics first; guarantee full keyboard reachability, visible `:focus-visible` rings, proper ARIA/accessible names, form error association (`aria-describedby`), `>= 44×44px` hit areas on touch targets, and clean behavior at `200%` zoom and `prefers-reduced-motion`.",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 54,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:ui-craft-standards:section:10",
+      "type": "RuleSection",
+      "title": "9. Final Interface Pass (`better-interface`)",
+      "text": "## 9. Final Interface Pass (`better-interface`)\n- Before reporting any UI task done, run a concise final quality pass across all 7 domains (`accessibility`, `layout`, `writing`, `typography`, `color`, `ui`, `motion`) and fix any introduced defects.",
+      "source": ".agents/rules/ui-craft-standards.md",
+      "line": 57,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:design-tracks",
+      "type": "RuleDocument",
+      "path": ".agents/rules/design-tracks.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review",
+      "sha256": "a360e4165eba6503f50883b2d0cf124decaa17cca7530afadaa19f2d74653d5e"
+    },
+    {
+      "id": "policy:design-tracks:section:1",
+      "type": "RuleSection",
+      "title": "Route design work through the right track",
+      "text": "# Route design work through the right track\n\nFor a new flow or screen, determine whether the result is web/React UI, Figma production UI, or a marketing demo before writing. Read the project brief and design rules. Apply `explore-vs-final` to decide whether the output is being compared or prepared for handoff.",
+      "source": ".agents/rules/design-tracks.md",
+      "line": 6,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:design-tracks:section:2",
+      "type": "RuleSection",
+      "title": "Skill Activation Tiers",
+      "text": "### Skill Activation Tiers\n1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Applied automatically without waiting for the user to ask.\n2. **Context-Triggered (load automatically when the task matches):**\n   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.\n   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.\n   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.\n   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.\n   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.\n3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot).",
+      "source": ".agents/rules/design-tracks.md",
+      "line": 10,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:design-tracks:section:3",
+      "type": "RuleSection",
+      "title": "Track Routing",
+      "text": "### Track Routing\n- **Web / React UI:** Build with existing project components & tokens while enforcing `ui-craft-standards` by default + `fixing-accessibility` for interactive controls. Run `find-break-ui` / `state-machine` / `design-critique` when requested.\n- **Figma Production UI:** Load `figma-design-system-ui` + `figma-mcp-api`, follow `figma-workflow`, and review the five-question build plan below before a substantial canvas write. Once approved, build in the main session or delegate to `ui-builder`, then audit with `token_scanner` / `figma-auditor`.\n- **Marketing Demo / Walkthrough:** Use `stageshow` for faux product UI or animated cursor demos.",
+      "source": ".agents/rules/design-tracks.md",
+      "line": 20,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:design-tracks:section:4",
+      "type": "RuleSection",
+      "title": "Production UI build plan: five questions before designing",
+      "text": "## Production UI build plan: five questions before designing\n\nConsistency is decided before the first pixel. Before building any UI (a screen, a flow, or a component), present this plan and wait for the designer's go-ahead:\n\n1. **Which components already exist in the design system that we can reuse?** Name each precisely: component name, key, file and node, or code path. Search the system first; \"none found\" must mean you looked. `figma-design-system-ui` §0 gives the lookup order.\n2. **Which new components need to be designed from scratch?** For each, say why no existing component fits. New components live in the product's own files, never patched into a shared library; label them as proposals.\n3. **What states does each component need?** Check default, hover, pressed or active, focus, disabled, error, loading, and empty. Mark the states that do not apply and why (touch has no hover, so use pressed). Include data states: zero, one, and many items, and long text.\n4. **What is the component hierarchy?** Draw the tree: screen → region → component → sub-component.\n5. **Which edge cases must be covered?** Empty, very long content, missing data, slow or failed network, permission denied, limits reached, theme or mode change, and localization expansion.\n\n**Format:** one table, one hierarchy tree in a code block, and one edge-case list. Keep it short.\n\n| Component | Reuse or new | Reference | States | Notes |\n|---|---|---|---|---|\n\n**While building:**\n\n- Every state the plan marks as needed exists as a real variant or state before any screen uses the component.\n- A decision that appears mid-build and is not in the plan gets logged and surfaced to the designer, never silently settled.\n\n**Scale to scope.** A one-component tweak gets a three-line plan; a new flow gets the full format. For a greenfield product with no design system yet, answer question 1 after a visual direction is locked.\n\n**Why:** building without this plan produced components with only a default state (a snooze pill with no pressed or loading state, even though the ad behind it could still be loading) and eight design decisions invented mid-build that had to be approved after the fact.\n\nBefore calling the build done, confirm that the plan was approved and that every state it listed exists as a real variant.",
+      "source": ".agents/rules/design-tracks.md",
+      "line": 25,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:explore-vs-final",
+      "type": "RuleDocument",
+      "path": ".agents/rules/explore-vs-final.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review",
+      "sha256": "b3c99ca4073412c1a64fe2b3742371306d377cbc9edc14596c998fa22d5634a3"
+    },
+    {
+      "id": "policy:explore-vs-final:section:1",
+      "type": "RuleSection",
+      "title": "Explore versus final",
+      "text": "# Explore versus final\n\nWhen the designer requests alternatives, experiments, or options that may be discarded, build for comparison and iteration: direct positioning and local values are fine, because auto layout and token binding are costs paid for work that lasts.\n\nExplore mode relaxes construction, not standards. It never permits writes to a shared design-system library, it does not skip loading the track's skills (they carry the traps and component references), and it does not lower content detail: copy and structure stay real.\n\nWhen a direction is selected for implementation, convert only that direction into maintainable layout, appropriate token bindings, reusable components, and complete states. Leave rejected options raw as exploration history. Record intentional exceptions. If the decision stage is unclear and would change how the canvas is built, ask whether the result is for comparison or handoff: guessing \"raw\" wrongly costs a rebuild, but guessing \"final\" wrongly lets a structure without auto layout slip into handoff.",
+      "source": ".agents/rules/explore-vs-final.md",
+      "line": 6,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:figma-workflow",
+      "type": "RuleDocument",
+      "path": ".agents/rules/figma-workflow.md",
+      "tracks": [
+        "figma"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review",
+      "sha256": "5c337cd08c9ea5f1120481f200e14b4eae303f555cae83edbb9342f539cc5067"
+    },
+    {
+      "id": "policy:figma-workflow:section:1",
+      "type": "RuleSection",
+      "title": "Figma workflow",
+      "text": "# Figma workflow\n\nUse this rule in a project where the designer wants these canvas safety conventions. Keep it without `paths:` frontmatter so it applies from the first turn, before any Figma call.",
+      "source": ".agents/rules/figma-workflow.md",
+      "line": 6,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:figma-workflow:section:2",
+      "type": "RuleSection",
+      "title": "1. Default to advisory",
+      "text": "## 1. Default to advisory\n\nEdit Figma only when the designer asks for a canvas change **in the current turn** and the target is clear. Otherwise deliver findings, specs, and copy in chat and let the designer apply them. A request to review, audit, or explain is read-only. Do not start a speculative write, even a small one.",
+      "source": ".agents/rules/figma-workflow.md",
+      "line": 10,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:figma-workflow:section:3",
+      "type": "RuleSection",
+      "title": "2. Pin the file",
+      "text": "## 2. Pin the file\n\nResolve one target file key and expected file name before the first Figma call. Pass the key explicitly to every supported call and check the target with an explicit query of `figma.root.name`. Do not rely on whichever file happens to be active; file scope must be explicit even when inspecting a library. If a result names a different file, stop the run and report the last call and any writes already made. Do not continue in the newly active file.\n\nWork in one Figma file per run. A second file needs a separate run with its own pinned key. Do not open a published library file just to import from it; imports by key work without it, and each extra open file is another chance for the target to switch.",
+      "source": ".agents/rules/figma-workflow.md",
+      "line": 14,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:figma-workflow:section:4",
+      "type": "RuleSection",
+      "title": "3. Save a restore point before writing",
+      "text": "## 3. Save a restore point before writing\n\nCapture a supported backup before the first canvas write:\n\nCapture a scoped structural snapshot and screenshot before editing. Use a genuine version checkpoint only when the connection supports it; state the backup type and limits.\n\nDo not claim a scoped snapshot is a complete restorable version. Inspect existing version history when recovering edits.",
+      "source": ".agents/rules/figma-workflow.md",
+      "line": 20,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:figma-workflow:section:5",
+      "type": "RuleSection",
+      "title": "4. Fix in place; build new work in a new section",
+      "text": "## 4. Fix in place; build new work in a new section\n\n- **Fix a reviewed frame in place.** Do not duplicate a section to work in a copy. Figma comments are pinned to node IDs, so a copy orphans the review thread and the fix drifts from the feedback that prompted it.\n- **Build new work in a new, labeled section** in empty canvas space. Check existing node bounds first; sections overlap silently. Anything that existed before the build started is off limits unless the request names it.\n- **A/B alternatives** requested for a reviewed screen may sit beside the original inside the same section. Remove or rename the loser once the designer decides.\n- A subagent restricted to new sections must stop if the brief asks it to edit an older one.",
+      "source": ".agents/rules/figma-workflow.md",
+      "line": 28,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:figma-workflow:section:6",
+      "type": "RuleSection",
+      "title": "5. Verify every write",
+      "text": "## 5. Verify every write\n\nAn MCP timeout does not prove that a write failed. Read the file state before retrying a clone, import, transform, or delete; repeating a completed write duplicates it. After a write, verify the affected nodes numerically and capture a screenshot when visual output matters.\n\n- **Component-First Gate (Lesson Learned):** Never draw fake UI primitives (`button`, `input`, `checkbox`, `toggle`, `slider`, `tag`, `panel`, `top-nav`, `toolbar`, `node`) with raw `figma.createFrame()` in a production file that subscribes to a Design System. Always inventory all published components/variants/slots from `get_libraries` + reference screens first, instantiate real components into real slots, and verify both instance counts and visual screenshots (catching wrong variant modes, text truncation, or placeholder imagery) before reporting done.\n- **1-Before-Many & Spacing Gate (Lesson Learned):** For multi-screen builds, build and verify **1 representative screen per shell type** first (querying `slot.padding*` before appending into component slots, and calling `resize()` before `\"AUTO\"` / `\"FILL\"`) before scaling out. Before reporting done, run the `figma-design-system-ui` §7 Automated Geometry & Spacing Gate (`edgeInset >= 12px` in panels/cards, `sectionGap > innerGap`, zero sibling overlaps or unclipped overflow) and inspect close-up screenshots.\n\nFigma MCP can inspect geometry and the reaction graph. It cannot play Present mode; ask the designer to judge motion in Figma before calling a prototype finished.",
+      "source": ".agents/rules/figma-workflow.md",
+      "line": 35,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:figma-workflow:section:7",
+      "type": "RuleSection",
+      "title": "6. Publish docs from the working file",
+      "text": "## 6. Publish docs from the working file\n\nIf the project publishes specs to a docs site such as GitBook, the local `.md` file stays the source of truth. Record the decision there first, then port reader-facing wording into a publish mirror (for example `Feature_gitbook.md`) and push it through a change request. Docs sites do not sync from local files; every update is a manual push. Rich blocks such as GitBook's `{% expandable %}` can lose content on save without an API error, so read the page back from the change request before merging.",
+      "source": ".agents/rules/figma-workflow.md",
+      "line": 44,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:designer-in-the-loop",
+      "type": "RuleDocument",
+      "path": ".agents/rules/designer-in-the-loop.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo",
+        "documentation"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review",
+      "sha256": "9299c6369631dea962219b70c66f7e3f9652fecf410010ff123f8a454d9d1232"
+    },
+    {
+      "id": "policy:designer-in-the-loop:section:1",
+      "type": "RuleSection",
+      "title": "The designer judges; approved work is not yours to change",
+      "text": "# The designer judges; approved work is not yours to change\n\nThree habits that a long motion or UI project taught the hard way. They apply to every track.",
+      "source": ".agents/rules/designer-in-the-loop.md",
+      "line": 6,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:designer-in-the-loop:section:2",
+      "type": "RuleSection",
+      "title": "1. Ask before changing approved work",
+      "text": "## 1. Ask before changing approved work\n\nOnce the designer has approved a frame, reference, timing, or idea, do not replace or \"improve\" it on your own. Ask first, in one or two sentences: what you want to change and why. A redo is cheap when asked about and expensive when discovered.\n\n- A fix that drifts away from an approved reference counts as a change. Compare against the reference before and after.\n- If you cannot deliver an approved element as specified, say so and offer options. Do not deliver a different one silently.\n- A decision you made yourself because the brief was silent is not an approval. Log it and surface it (see `design-tracks`, build plan).\n- Prefer a new labeled variant beside the approved work over an edit in place, unless the designer asked for the edit.\n\n**Why:** in one onboarding project the only full redo came from rewriting an approved reference without asking.",
+      "source": ".agents/rules/designer-in-the-loop.md",
+      "line": 10,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:designer-in-the-loop:section:3",
+      "type": "RuleSection",
+      "title": "2. Diagnose before fixing",
+      "text": "## 2. Diagnose before fixing\n\nWhen the designer says \"sloppy\", \"cheap\", \"boring\", \"jerky\" or \"rough\", that is a symptom, not a brief. Before changing anything:\n\n1. Name specific, checkable causes, ideally three to six. Measure where you can (frame timing, spacing, type scale, number of simultaneous movers).\n2. Say which cause you think matters most and why.\n3. Fix the causes, then re-check the same measurements.\n\nA restyle that does not name its causes tends to swap one problem for another. If the designer rejects a proposal, check that it does not contradict the diagnosis you already agreed on.\n\n**Why:** \"sloppy, not professional\" became six concrete issues, and the next take fixed all six. A blind \"make it jerk less\" build got worse on every number that was measured.",
+      "source": ".agents/rules/designer-in-the-loop.md",
+      "line": 21,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:designer-in-the-loop:section:4",
+      "type": "RuleSection",
+      "title": "3. The designer is the judge of feel, taste, and sound",
+      "text": "## 3. The designer is the judge of feel, taste, and sound\n\nTools verify structure and numbers: geometry, bindings, reaction graphs, contrast, frame timing, pixel diffs, audio offsets. They cannot verify how motion feels, how a mix sounds, or whether a design looks cheap.\n\n- Never say a motion or audio result \"works\" or \"feels right\". Say what you measured and hand the judgment back: \"Timing matches the spec to 5 ms. Please play it and tell me how it feels.\"\n- Give the designer a way to judge quickly: a link, a time-seek URL, a Play button, an APK.\n- Treat the designer's words (\"boring\", \"rough\", \"collides\") as data. Record them next to the change that answered them.",
+      "source": ".agents/rules/designer-in-the-loop.md",
+      "line": 33,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "policy:writing-style",
+      "type": "RuleDocument",
+      "path": ".agents/rules/writing-style.md",
+      "tracks": [
+        "web",
+        "figma",
+        "demo",
+        "documentation"
+      ],
+      "authority": "existing_repository_rule",
+      "enforcement": "agent_instruction_and_manual_review",
+      "sha256": "0a5ef85ce571ecc2cb39db43c755d8338b39026fa59ee546a4a4601bf9942366"
+    },
+    {
+      "id": "policy:writing-style:section:1",
+      "type": "RuleSection",
+      "title": "Design writing style",
+      "text": "# Design writing style\n\nUse the language requested by the designer and keep interface copy in the product's target language. Code, variable names, and node IDs stay as they are.\n\nWrite less without losing meaning: compress, do not omit. Keep the decision, its reason, warnings, relevant IDs, and what is blocking. Cut introductions, restatements of what was just done, lists of files read, and second explanations of a decision already stated. This applies to Markdown files as much as to chat; a long document nobody reads is worth nothing.\n\nUse one main idea per paragraph or line. Tables help compare screen variants or map current copy to proposed copy, but do not turn every answer into a table. When the designer must decide something, ask directly in one or two sentences at the end. Refer to exact screen or node IDs only when they help the reader find the work; keep project-specific IDs in private project files.\n\nFor handoff, distinguish what is approved from what is still exploratory. Put implementation values where engineers can find them and keep design-process history in a separate decision log.",
+      "source": ".agents/rules/writing-style.md",
+      "line": 6,
+      "status": "recorded",
+      "enforcement": "agent_instruction_and_manual_review"
+    },
+    {
+      "id": "skill:baseline-ui",
+      "type": "Skill",
+      "path": ".agents/skills/baseline-ui/SKILL.md",
+      "sha256": "dfe650e8f934f32e947bc1df8f52543837f44ab20141f2f9c1b38363e6a03a56"
+    },
+    {
+      "id": "skill:better-accessibility",
+      "type": "Skill",
+      "path": ".agents/skills/better-accessibility/SKILL.md",
+      "sha256": "7f943812c4f3e89372fc2b094f73148dc1eb424676e8532dd57730b89016e32a"
+    },
+    {
+      "id": "skill:better-colors",
+      "type": "Skill",
+      "path": ".agents/skills/better-colors/SKILL.md",
+      "sha256": "9337ae0216848e5fde233e6aa101c98286d8e70b967c5bd96bde08a29436b17e"
+    },
+    {
+      "id": "skill:better-interface",
+      "type": "Skill",
+      "path": ".agents/skills/better-interface/SKILL.md",
+      "sha256": "e93f1b6e60337ccca0b7caaea9da7cc60ba9dd86b08f958e03b0d1defa23100c"
+    },
+    {
+      "id": "skill:better-layout",
+      "type": "Skill",
+      "path": ".agents/skills/better-layout/SKILL.md",
+      "sha256": "59599cf3087df9c28a1ada41532274704d16b23a1486288609b8943516d5be31"
+    },
+    {
+      "id": "skill:better-motion",
+      "type": "Skill",
+      "path": ".agents/skills/better-motion/SKILL.md",
+      "sha256": "cb2da9e1ad468e2c3c80ec8070c0c3d1ecddd585834418cf0b45cc49e8dc82c3"
+    },
+    {
+      "id": "skill:better-typography",
+      "type": "Skill",
+      "path": ".agents/skills/better-typography/SKILL.md",
+      "sha256": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4"
+    },
+    {
+      "id": "skill:better-ui",
+      "type": "Skill",
+      "path": ".agents/skills/better-ui/SKILL.md",
+      "sha256": "6e1d613ee9f8fd03cbfb9eb321252855779e88cff2c941e18f84b31f35faaff1"
+    },
+    {
+      "id": "skill:better-writing",
+      "type": "Skill",
+      "path": ".agents/skills/better-writing/SKILL.md",
+      "sha256": "4e7f745ae1f6def19da579cbaa69f19d26ce7c5200d21e7bd14eb4e88fae51ce"
+    },
+    {
+      "id": "skill:create-design-md",
+      "type": "Skill",
+      "path": ".agents/skills/create-design-md/SKILL.md",
+      "sha256": "adba4fa94a9ca0291811ac26405e8fe15c1a6375743a80971c6f895bb837eeed"
+    },
+    {
+      "id": "skill:design-critique",
+      "type": "Skill",
+      "path": ".agents/skills/design-critique/SKILL.md",
+      "sha256": "c820045952c369e8fae6387ad0969f3c88153bc0adbb5bdcaec24c92b2b49dc1"
+    },
+    {
+      "id": "skill:explain-interface",
+      "type": "Skill",
+      "path": ".agents/skills/explain-interface/SKILL.md",
+      "sha256": "6795aff9a133b94c6398a95b5c8958a2eaccade5db18f58e752bc02460a356e0"
+    },
+    {
+      "id": "skill:figma-design-system-ui",
+      "type": "Skill",
+      "path": ".agents/skills/figma-design-system-ui/SKILL.md",
+      "sha256": "e994e6c59cd0d8990197dfda6e37b6390185d143a2f3e72ebceaba9e1d4037eb"
+    },
+    {
+      "id": "skill:figma-mcp-api",
+      "type": "Skill",
+      "path": ".agents/skills/figma-mcp-api/SKILL.md",
+      "sha256": "2093d5c009ac6456f40ed3e0e48ea4569d9823d82b1938579ddf698440896b3e"
+    },
+    {
+      "id": "skill:find-break-ui",
+      "type": "Skill",
+      "path": ".agents/skills/find-break-ui/SKILL.md",
+      "sha256": "b5f697ad2e57daa42c531fe64c0c6e754f3fedd60f997b743209c8c90202e5cc"
+    },
+    {
+      "id": "skill:fixing-accessibility",
+      "type": "Skill",
+      "path": ".agents/skills/fixing-accessibility/SKILL.md",
+      "sha256": "549261e8a53b53a1a20c0ddbf736821e5fc0876ad82eee76e0efab8e9ee9dadf"
+    },
+    {
+      "id": "skill:interface-review",
+      "type": "Skill",
+      "path": ".agents/skills/interface-review/SKILL.md",
+      "sha256": "57dbc1dae8b3386a4dbd8ff8b359af255af4b9d3abea905a8959544a10b8efea"
+    },
+    {
+      "id": "skill:jira_logwork_automation",
+      "type": "Skill",
+      "path": ".agents/skills/jira_logwork_automation/SKILL.md",
+      "sha256": "40564418c1b1cfebb32255457b718042fea309021a86605e4d98f630df54df46"
+    },
+    {
+      "id": "skill:stageshow",
+      "type": "Skill",
+      "path": ".agents/skills/stageshow/SKILL.md",
+      "sha256": "a9b790ab20631961dcc71ae5955710d5bda10d62469f43767a6a38c650e5e9d7"
+    },
+    {
+      "id": "skill:state-machine",
+      "type": "Skill",
+      "path": ".agents/skills/state-machine/SKILL.md",
+      "sha256": "658ff671aaa710424520a99734adf44fc8b97baaf69e604b38776e7e96a7ae7e"
+    },
+    {
+      "id": "skill:token_scanner",
+      "type": "Skill",
+      "path": ".agents/skills/token_scanner/SKILL.md",
+      "sha256": "fde56d06778fdbcbcbb00d83ba8d6354660ced532688b29f47a6b48c61ac9828"
+    },
+    {
+      "id": "skill:variant",
+      "type": "Skill",
+      "path": ".agents/skills/variant/SKILL.md",
+      "sha256": "4cfaf9113efa0ce3b41d6ece1c077067fbf1d4baf9bbd1f4ef902e69eff3abea"
+    },
+    {
+      "id": "role:design-critic",
+      "type": "Role",
+      "path": ".agents/roles/design-critic.md",
+      "sha256": "faa0a742ee34c1d48a980780bf12120f00f7bb6b5a4dade7be6f866f6d0a4e4a"
+    },
+    {
+      "id": "role:figma-auditor",
+      "type": "Role",
+      "path": ".agents/roles/figma-auditor.md",
+      "sha256": "632b553e00d5afbaa0e1157dc9d50eae165eebb49dd7a2bd1b5f7d2ad8cacae7"
+    },
+    {
+      "id": "role:ui-builder",
+      "type": "Role",
+      "path": ".agents/roles/ui-builder.md",
+      "sha256": "b937dc220101e464381b12ef5e156b707cc3f283709d9cdabf5cc880e0fc9b8f"
+    },
+    {
+      "id": "workflow:design-system-extract-and-audit",
+      "type": "Workflow",
+      "path": ".agents/workflows/design-system-extract-and-audit.md",
+      "sha256": "15a1cb2483745f36a396088e9deba9770662cdeeefdfccfe35b1397bd5b52103"
+    },
+    {
+      "id": "workflow:figma-production-ship",
+      "type": "Workflow",
+      "path": ".agents/workflows/figma-production-ship.md",
+      "sha256": "0d809175b694e43e93a83c6f90d9bb2a325fe39d8c308408907b443fed9a1f35"
+    },
+    {
+      "id": "workflow:web-ui-ship",
+      "type": "Workflow",
+      "path": ".agents/workflows/web-ui-ship.md",
+      "sha256": "7b755d7ae8a3c9f3a1dfe2ff8c550fcd42dbb69f47eb2365fab0ea51801bff2d"
+    }
+  ],
+  "edges": [
+    [
+      "policy:design-tracks",
+      "applies_to",
+      "track:demo"
+    ],
+    [
+      "policy:design-tracks",
+      "applies_to",
+      "track:figma"
+    ],
+    [
+      "policy:design-tracks",
+      "applies_to",
+      "track:web"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "policy:explore-vs-final"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "policy:figma-workflow"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "role:figma-auditor"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "role:ui-builder"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:baseline-ui"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:better-accessibility"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:better-colors"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:better-interface"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:better-layout"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:better-motion"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:better-typography"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:better-ui"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:better-writing"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:create-design-md"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:design-critique"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:explain-interface"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:figma-design-system-ui"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:figma-mcp-api"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:find-break-ui"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:fixing-accessibility"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:interface-review"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:jira_logwork_automation"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:stageshow"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:state-machine"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:token_scanner"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:variant"
+    ],
+    [
+      "policy:design-tracks:section:1",
+      "part_of",
+      "policy:design-tracks"
+    ],
+    [
+      "policy:design-tracks:section:2",
+      "part_of",
+      "policy:design-tracks"
+    ],
+    [
+      "policy:design-tracks:section:3",
+      "part_of",
+      "policy:design-tracks"
+    ],
+    [
+      "policy:design-tracks:section:4",
+      "part_of",
+      "policy:design-tracks"
+    ],
+    [
+      "policy:designer-in-the-loop",
+      "applies_to",
+      "track:demo"
+    ],
+    [
+      "policy:designer-in-the-loop",
+      "applies_to",
+      "track:documentation"
+    ],
+    [
+      "policy:designer-in-the-loop",
+      "applies_to",
+      "track:figma"
+    ],
+    [
+      "policy:designer-in-the-loop",
+      "applies_to",
+      "track:web"
+    ],
+    [
+      "policy:designer-in-the-loop",
+      "mentions",
+      "policy:design-tracks"
+    ],
+    [
+      "policy:designer-in-the-loop:section:1",
+      "part_of",
+      "policy:designer-in-the-loop"
+    ],
+    [
+      "policy:designer-in-the-loop:section:2",
+      "part_of",
+      "policy:designer-in-the-loop"
+    ],
+    [
+      "policy:designer-in-the-loop:section:3",
+      "part_of",
+      "policy:designer-in-the-loop"
+    ],
+    [
+      "policy:designer-in-the-loop:section:4",
+      "part_of",
+      "policy:designer-in-the-loop"
+    ],
+    [
+      "policy:explore-vs-final",
+      "applies_to",
+      "track:demo"
+    ],
+    [
+      "policy:explore-vs-final",
+      "applies_to",
+      "track:figma"
+    ],
+    [
+      "policy:explore-vs-final",
+      "applies_to",
+      "track:web"
+    ],
+    [
+      "policy:explore-vs-final:section:1",
+      "part_of",
+      "policy:explore-vs-final"
+    ],
+    [
+      "policy:figma-workflow",
+      "applies_to",
+      "track:figma"
+    ],
+    [
+      "policy:figma-workflow",
+      "mentions",
+      "skill:figma-design-system-ui"
+    ],
+    [
+      "policy:figma-workflow:section:1",
+      "part_of",
+      "policy:figma-workflow"
+    ],
+    [
+      "policy:figma-workflow:section:2",
+      "part_of",
+      "policy:figma-workflow"
+    ],
+    [
+      "policy:figma-workflow:section:3",
+      "part_of",
+      "policy:figma-workflow"
+    ],
+    [
+      "policy:figma-workflow:section:4",
+      "part_of",
+      "policy:figma-workflow"
+    ],
+    [
+      "policy:figma-workflow:section:5",
+      "part_of",
+      "policy:figma-workflow"
+    ],
+    [
+      "policy:figma-workflow:section:6",
+      "part_of",
+      "policy:figma-workflow"
+    ],
+    [
+      "policy:figma-workflow:section:7",
+      "part_of",
+      "policy:figma-workflow"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "applies_to",
+      "track:demo"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "applies_to",
+      "track:figma"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "applies_to",
+      "track:web"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "mentions",
+      "skill:baseline-ui"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "mentions",
+      "skill:better-accessibility"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "mentions",
+      "skill:better-colors"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "mentions",
+      "skill:better-interface"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "mentions",
+      "skill:better-layout"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "mentions",
+      "skill:better-motion"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "mentions",
+      "skill:better-typography"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "mentions",
+      "skill:better-ui"
+    ],
+    [
+      "policy:ui-craft-standards",
+      "mentions",
+      "skill:better-writing"
+    ],
+    [
+      "policy:ui-craft-standards:section:1",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:ui-craft-standards:section:10",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:ui-craft-standards:section:2",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:ui-craft-standards:section:3",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:ui-craft-standards:section:4",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:ui-craft-standards:section:5",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:ui-craft-standards:section:6",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:ui-craft-standards:section:7",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:ui-craft-standards:section:8",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:ui-craft-standards:section:9",
+      "part_of",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "policy:writing-style",
+      "applies_to",
+      "track:demo"
+    ],
+    [
+      "policy:writing-style",
+      "applies_to",
+      "track:documentation"
+    ],
+    [
+      "policy:writing-style",
+      "applies_to",
+      "track:figma"
+    ],
+    [
+      "policy:writing-style",
+      "applies_to",
+      "track:web"
+    ],
+    [
+      "policy:writing-style:section:1",
+      "part_of",
+      "policy:writing-style"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:baseline-ui"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:better-accessibility"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:better-colors"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:better-interface"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:better-layout"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:better-motion"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:better-typography"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:better-ui"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:better-writing"
+    ],
+    [
+      "role:design-critic",
+      "mentions",
+      "skill:fixing-accessibility"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:better-accessibility"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:better-colors"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:better-layout"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:figma-mcp-api"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:fixing-accessibility"
+    ],
+    [
+      "role:figma-auditor",
+      "mentions",
+      "skill:token_scanner"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "policy:design-tracks"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "role:design-critic"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "role:figma-auditor"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "skill:baseline-ui"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "skill:better-colors"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "skill:better-layout"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "skill:better-typography"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "skill:better-ui"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "skill:figma-design-system-ui"
+    ],
+    [
+      "role:ui-builder",
+      "mentions",
+      "skill:figma-mcp-api"
+    ],
+    [
+      "workflow:design-system-extract-and-audit",
+      "mentions",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "workflow:design-system-extract-and-audit",
+      "mentions",
+      "skill:create-design-md"
+    ],
+    [
+      "workflow:design-system-extract-and-audit",
+      "mentions",
+      "skill:fixing-accessibility"
+    ],
+    [
+      "workflow:design-system-extract-and-audit",
+      "mentions",
+      "skill:token_scanner"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "policy:design-tracks"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "policy:figma-workflow"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "role:design-critic"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "role:figma-auditor"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "role:ui-builder"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "skill:design-critique"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "skill:figma-design-system-ui"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "skill:figma-mcp-api"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "skill:fixing-accessibility"
+    ],
+    [
+      "workflow:figma-production-ship",
+      "mentions",
+      "skill:token_scanner"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "policy:design-tracks"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "policy:explore-vs-final"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "policy:ui-craft-standards"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "role:design-critic"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:baseline-ui"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:better-accessibility"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:better-colors"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:better-interface"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:better-layout"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:better-motion"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:better-typography"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:better-ui"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:better-writing"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:design-critique"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:explain-interface"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:find-break-ui"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:fixing-accessibility"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:interface-review"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:state-machine"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:variant"
+    ]
+  ]
+}

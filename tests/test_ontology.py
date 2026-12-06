@@ -1,0 +1,39 @@
+import copy
+import importlib.util
+import unittest
+from pathlib import Path
+
+spec=importlib.util.spec_from_file_location('ontology',Path(__file__).parents[1]/'tools/ontology.py')
+o=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(o)
+
+class OntologyTests(unittest.TestCase):
+    def setUp(self):
+        self.graph=o.build()
+    def test_scope_routes_figma_not_web(self):
+        figma=o.query(self.graph,'figma','Button')
+        web=o.query(self.graph,'web','Button')
+        path='.agents/rules/figma-workflow.md'
+        self.assertIn(path,figma['mandatory_sources'])
+        self.assertNotIn(path,web['mandatory_sources'])
+        self.assertTrue(figma['matches'])
+    def test_no_match_keeps_safety_sources(self):
+        result=o.query(self.graph,'figma','nonexistent subject')
+        self.assertEqual(result['matches'],[])
+        self.assertIn('.agents/rules/designer-in-the-loop.md',result['mandatory_sources'])
+    def test_dangling_edge_rejected(self):
+        self.graph['edges'].append(['missing','mentions','track:figma'])
+        with self.assertRaises(AssertionError):o.validate(self.graph)
+    def test_stale_source_rejected(self):
+        next(n for n in self.graph['nodes'] if 'sha256' in n)['sha256']='wrong'
+        with self.assertRaises(AssertionError):o.validate(self.graph)
+    def test_duplicate_id_rejected(self):
+        self.graph['nodes'].append(copy.deepcopy(self.graph['nodes'][0]))
+        with self.assertRaises(AssertionError):o.validate(self.graph)
+    def test_all_sections_preserve_source(self):
+        for n in self.graph['nodes']:
+            if n['type']=='RuleSection':
+                lines=(o.ROOT/n['source']).read_text().splitlines()
+                self.assertEqual(lines[n['line']-1],n['text'].splitlines()[0])
+                self.assertEqual(n['status'],'recorded')
+        self.assertEqual(o.validate(self.graph),6)
