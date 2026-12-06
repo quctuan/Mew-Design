@@ -162,7 +162,7 @@
       ],
       "authority": "existing_repository_rule",
       "enforcement": "agent_instruction_and_manual_review",
-      "sha256": "a6f04910b5a2931f5488cb479bf161ab8557dd23eea7b906db2f49c41f383578"
+      "sha256": "78f02de16254779d6bdcbe2d139ebfb2ac0b40fa5f49a3188de68f6109eddfd4"
     },
     {
       "id": "policy:design-tracks:section:1",
@@ -178,7 +178,7 @@
       "id": "policy:design-tracks:section:2",
       "type": "RuleSection",
       "title": "Skill Activation Tiers",
-      "text": "### Skill Activation Tiers\n1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Load all nine SKILL.md entry points automatically before any UI creation, revision or review. Read deeper references on demand. Apply platform-specific checks only where relevant; record not-applicable checks with a reason. `better-interface` is the default final pass, not permission to run user-invoked QA.\n2. **Context-Triggered (load automatically when the task matches):**\n   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.\n   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.\n   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.\n   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.\n   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.\n3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot).",
+      "text": "### Skill Activation Tiers\n1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Load all nine SKILL.md entry points automatically before any UI creation, revision or review. Read deeper references on demand. Apply platform-specific checks only where relevant; record not-applicable checks with a reason. `better-interface` is the default final pass, not permission to run user-invoked QA.\n2. **Context-Triggered (load automatically when the task matches):**\n   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.\n   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.\n   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.\n   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.\n   - `remotion-best-practices` — for programmatic React video / MP4 motion decks and launch demos.\n   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.\n3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot), `ui-ux-pro-max` (art direction, palette, font pairing exploration), `design-os-code2flow` (Next.js user-flow screenshot canvas).",
       "source": ".agents/rules/design-tracks.md",
       "line": 10,
       "status": "recorded",
@@ -190,7 +190,7 @@
       "title": "Track Routing",
       "text": "### Track Routing\n- **Web / React UI:** Build with existing project components & tokens while enforcing `ui-craft-standards` by default + `fixing-accessibility` for interactive controls. Run `find-break-ui` / `state-machine` / `design-critique` when requested.\n- **Figma Production UI:** Load `figma-design-system-ui` + `figma-mcp-api`, follow `figma-workflow`, and review the five-question build plan below before a substantial canvas write. Once approved, build in the main session or delegate to `ui-builder`, then audit with `token_scanner` / `figma-auditor`.\n- **Marketing Demo / Walkthrough:** Use `stageshow` for faux product UI or animated cursor demos.",
       "source": ".agents/rules/design-tracks.md",
-      "line": 20,
+      "line": 21,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
@@ -200,7 +200,7 @@
       "title": "Production UI build plan: five questions before designing",
       "text": "## Production UI build plan: five questions before designing\n\nConsistency is decided before the first pixel. Before building any UI (a screen, a flow, or a component), present this plan and wait for the designer's go-ahead:\n\n1. **Which components already exist in the design system that we can reuse?** Name each precisely: component name, key, file and node, or code path. Search the system first; \"none found\" must mean you looked. `figma-design-system-ui` §0 gives the lookup order.\n2. **Which new components need to be designed from scratch?** For each, say why no existing component fits. New components live in the product's own files, never patched into a shared library; label them as proposals.\n3. **What states does each component need?** Check default, hover, pressed or active, focus, disabled, error, loading, and empty. Mark the states that do not apply and why (touch has no hover, so use pressed). Include data states: zero, one, and many items, and long text.\n4. **What is the component hierarchy?** Draw the tree: screen → region → component → sub-component.\n5. **Which edge cases must be covered?** Empty, very long content, missing data, slow or failed network, permission denied, limits reached, theme or mode change, and localization expansion.\n\n**Format:** one table, one hierarchy tree in a code block, and one edge-case list. Keep it short.\n\n| Component | Reuse or new | Reference | States | Notes |\n|---|---|---|---|---|\n\n**While building:**\n\n- Every state the plan marks as needed exists as a real variant or state before any screen uses the component.\n- A decision that appears mid-build and is not in the plan gets logged and surfaced to the designer, never silently settled.\n\n**Scale to scope.** A one-component tweak gets a three-line plan; a new flow gets the full format. For a greenfield product with no design system yet, answer question 1 after a visual direction is locked.\n\n**Why:** building without this plan produced components with only a default state (a snooze pill with no pressed or loading state, even though the ad behind it could still be loading) and eight design decisions invented mid-build that had to be approved after the fact.\n\nBefore calling the build done, confirm that the plan was approved and that every state it listed exists as a real variant.",
       "source": ".agents/rules/design-tracks.md",
-      "line": 25,
+      "line": 26,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
@@ -453,6 +453,12 @@
       "sha256": "c820045952c369e8fae6387ad0969f3c88153bc0adbb5bdcaec24c92b2b49dc1"
     },
     {
+      "id": "skill:design-os-code2flow",
+      "type": "Skill",
+      "path": ".agents/skills/design-os-code2flow/SKILL.md",
+      "sha256": "edd4523ec3d537e7831c65c6f61dc4d019c0736eb818da7e6d915bb13c0b73e2"
+    },
+    {
       "id": "skill:explain-interface",
       "type": "Skill",
       "path": ".agents/skills/explain-interface/SKILL.md",
@@ -495,6 +501,12 @@
       "sha256": "40564418c1b1cfebb32255457b718042fea309021a86605e4d98f630df54df46"
     },
     {
+      "id": "skill:remotion-best-practices",
+      "type": "Skill",
+      "path": ".agents/skills/remotion-best-practices/SKILL.md",
+      "sha256": "00420de90ae05912b49f9582c8254c2b2db0202495dd5633c0f8e49858a4dcc6"
+    },
+    {
       "id": "skill:stageshow",
       "type": "Skill",
       "path": ".agents/skills/stageshow/SKILL.md",
@@ -511,6 +523,12 @@
       "type": "Skill",
       "path": ".agents/skills/token_scanner/SKILL.md",
       "sha256": "fde56d06778fdbcbcbb00d83ba8d6354660ced532688b29f47a6b48c61ac9828"
+    },
+    {
+      "id": "skill:ui-ux-pro-max",
+      "type": "Skill",
+      "path": ".agents/skills/ui-ux-pro-max/SKILL.md",
+      "sha256": "1bf284529a15d6ba4c4f36ae64a205b1330d2f01089148bef00351887f2b9f5c"
     },
     {
       "id": "skill:variant",
@@ -552,7 +570,7 @@
       "id": "workflow:web-ui-ship",
       "type": "Workflow",
       "path": ".agents/workflows/web-ui-ship.md",
-      "sha256": "5ddbab07e3672ecc121a20b21365757c161836759556acce251dd8427db230c5"
+      "sha256": "f208f4d14d315f96bb0e3451f4cda41ad4b5478257ed8c8f679881d77d2a2d0e"
     }
   ],
   "edges": [
@@ -654,6 +672,11 @@
     [
       "policy:design-tracks",
       "mentions",
+      "skill:design-os-code2flow"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
       "skill:explain-interface"
     ],
     [
@@ -689,6 +712,11 @@
     [
       "policy:design-tracks",
       "mentions",
+      "skill:remotion-best-practices"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
       "skill:stageshow"
     ],
     [
@@ -700,6 +728,11 @@
       "policy:design-tracks",
       "mentions",
       "skill:token_scanner"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:ui-ux-pro-max"
     ],
     [
       "policy:design-tracks",
@@ -1315,6 +1348,11 @@
       "workflow:web-ui-ship",
       "mentions",
       "skill:design-critique"
+    ],
+    [
+      "workflow:web-ui-ship",
+      "mentions",
+      "skill:design-os-code2flow"
     ],
     [
       "workflow:web-ui-ship",

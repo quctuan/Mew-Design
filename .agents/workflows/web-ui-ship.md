@@ -11,7 +11,7 @@ description: Pipeline End-to-End cho Web/React UI — Plan → Build (Always-On 
 ---
 
 ## Stage 1 — Scope & Build Plan (Main Agent)
-1. Đọc codebase đích: xác định component primitives, design tokens, theme (light/dark) và layout sẵn có.
+1. Đọc codebase đích: xác định component primitives, design tokens, theme (light/dark) và layout sẵn có (nếu dự án có `Storybook MCP` hoặc `shadcn/ui MCP`, tra cứu và tái sử dụng component thật trước khi tự viết mới).
 2. Áp dụng `explore-vs-final` và `design-tracks`:
    - **Tweak nhỏ (1 component):** Tóm tắt 3 dòng (reuse gì, sửa gì, states cần giữ) rồi làm luôn.
    - **Màn hình / flow mới:** Lập **5-question Build Plan** (bảng component reuse/new, states, cây hierarchy, edge cases).
@@ -30,6 +30,8 @@ description: Pipeline End-to-End cho Web/React UI — Plan → Build (Always-On 
 - **`find-break-ui`:** Khi component nhận text động, list động hoặc khung hẹp — dựng scratch route nhồi kịch bản cực đoan để bắt lỗi tràn/vỡ layout.
 - **`state-machine`:** Khi component có nhiều trạng thái (`loading`, `empty`, `error`, phân quyền) — dựng workbench tạm có switcher để kiểm tra từng state.
 - **`interface-review`:** Quét nhanh git diff / PR hiện tại để bắt lỗi UI regression qua cả 7 domain trước khi merge.
+- **`design-os-code2flow`:** Khi cần xuất sơ đồ user-flow kèm screenshot thật từ codebase Next.js để rà soát luồng tổng thể trước khi hand-off.
+- **Automated Accessibility Check (`axe-core`):** Chạy `axe-core` (qua CLI/Playwright hoặc browser check) trước vòng chấm điểm của `design-critic` để có kết quả đo cứng về WCAG/ARIA cho `fixing-accessibility` xử lý triệt để.
 - Chụp ảnh screenshot thực tế (Desktop + Mobile, Light + Dark nếu có).
 
 ## Stage 4 — Blind Visual Critique (`design-critic` subagent)
