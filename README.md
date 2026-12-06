@@ -53,14 +53,14 @@ flowchart TD
     B -->|Figma Design System| H[figma-mcp-api + figma-design-system-ui]
     H --> I[Figma Auditor + token_scanner: Kiểm toán Token]
 
-    B -->|Marketing Demo / Video| J[stageshow / remotion-best-practices]
+    B -->|Marketing Demo / Video| J[stageshow / remotion-best-practices / hyperframes]
 
     G & I & J --> K[Dev Hand-off & Nghiệm thu Sản phẩm]
 ```
 
 ---
 
-## 🧰 4. Phân tầng Kích hoạt 25 Core Skills
+## 🧰 4. Phân tầng Kích hoạt 26 Core Skills
 
 ### Lớp 1: Mặc định luôn bật cho mọi UI (Always-On — 9 skills)
 *(Áp dụng tự động qua rule `ui-craft-standards.md`, tự mở sub-doc khi cần chi tiết)*
@@ -77,7 +77,7 @@ flowchart TD
 
 Đọc cả 9 file `SKILL.md` trước tác vụ UI; các tài liệu chuyên sâu chỉ nạp khi cần. Áp dụng theo nền tảng và phạm vi role; đánh dấu không áp dụng khi cần.
 
-### Lớp 2: Tự động gọi theo ngữ cảnh công việc (Context-Triggered — 8 skills)
+### Lớp 2: Tự động gọi theo ngữ cảnh công việc (Context-Triggered — 9 skills)
 - [`fixing-accessibility`](.agents/skills/fixing-accessibility/SKILL.md): Tự gọi khi làm form, dialog, menu, interactive control để đảm bảo ARIA, keyboard, focus trap, WCAG contrast.
 - [`figma-mcp-api`](.agents/skills/figma-mcp-api/SKILL.md): Tự gọi trước mọi truy vấn/ghi Figma Plugin API qua `use_figma`.
 - [`figma-design-system-ui`](.agents/skills/figma-design-system-ui/SKILL.md): Tự gọi khi dựng Production UI trên Figma từ thư viện Design System đã publish.
@@ -85,6 +85,7 @@ flowchart TD
 - [`create-design-md`](.agents/skills/create-design-md/SKILL.md): Tự gọi khi cần trích xuất và chuẩn hóa `DESIGN.md` từ repo hoặc URL công khai kèm kiểm định schema.
 - [`stageshow`](.agents/skills/stageshow/SKILL.md): Tự gọi khi dựng ảnh minh họa sản phẩm giả lập (faux UI) hoặc walkthrough có con trỏ hoạt họa cho marketing/docs.
 - [`remotion-best-practices`](.agents/skills/remotion-best-practices/SKILL.md): Tự gọi khi dựng video MP4 / motion deck lập trình bằng React (Remotion).
+- [`hyperframes`](.agents/skills/hyperframes/SKILL.md): Tự gọi khi dựng, animate và render video xác định (deterministic) từ HTML bằng HyperFrames (launch films, explainers, vertical clips, captions, overlays).
 - [`jira_logwork_automation`](.agents/skills/jira_logwork_automation/SKILL.md): Tự gọi cho quy trình Google Sheet → tạo sub-task Jira → điền link ngược → log work 8h/ngày qua `ego-browser`.
 
 ### Lớp 3: Chỉ chạy khi người dùng gọi đích danh (User-Invoked QA/Review/Explore — 8 skills)

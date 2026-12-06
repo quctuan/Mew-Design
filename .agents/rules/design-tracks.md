@@ -15,6 +15,7 @@ For a new flow or screen, determine whether the result is web/React UI, Figma pr
    - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.
    - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.
    - `remotion-best-practices` — for programmatic React video / MP4 motion decks and launch demos.
+   - `hyperframes` — for HTML-rendered deterministic videos (launch films, explainers, vertical clips, title cards, captions and overlays via HyperFrames).
    - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.
 3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot), `ui-ux-pro-max` (art direction, palette, font pairing exploration), `design-os-code2flow` (Next.js user-flow screenshot canvas).
 

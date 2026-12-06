@@ -28,6 +28,7 @@
       "figma-design-system-ui",
       "figma-mcp-api",
       "fixing-accessibility",
+      "hyperframes",
       "jira_logwork_automation",
       "remotion-best-practices",
       "stageshow",
@@ -195,7 +196,7 @@
       ],
       "authority": "existing_repository_rule",
       "enforcement": "agent_instruction_and_manual_review",
-      "sha256": "78f02de16254779d6bdcbe2d139ebfb2ac0b40fa5f49a3188de68f6109eddfd4"
+      "sha256": "d88c57d38e9410afc038a2e1150320129fe015103e06b73d03c067908c74793b"
     },
     {
       "id": "policy:design-tracks:section:1",
@@ -211,7 +212,7 @@
       "id": "policy:design-tracks:section:2",
       "type": "RuleSection",
       "title": "Skill Activation Tiers",
-      "text": "### Skill Activation Tiers\n1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Load all nine SKILL.md entry points automatically before any UI creation, revision or review. Read deeper references on demand. Apply platform-specific checks only where relevant; record not-applicable checks with a reason. `better-interface` is the default final pass, not permission to run user-invoked QA.\n2. **Context-Triggered (load automatically when the task matches):**\n   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.\n   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.\n   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.\n   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.\n   - `remotion-best-practices` — for programmatic React video / MP4 motion decks and launch demos.\n   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.\n3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot), `ui-ux-pro-max` (art direction, palette, font pairing exploration), `design-os-code2flow` (Next.js user-flow screenshot canvas).",
+      "text": "### Skill Activation Tiers\n1. **Always-On Default (mandatory on every UI task — 9 skills):** `ui-craft-standards` (`baseline-ui` + trọn bộ 8 `better-*`: `better-ui`, `better-motion`, `better-layout`, `better-typography`, `better-colors`, `better-writing`, `better-accessibility`, `better-interface`). Load all nine SKILL.md entry points automatically before any UI creation, revision or review. Read deeper references on demand. Apply platform-specific checks only where relevant; record not-applicable checks with a reason. `better-interface` is the default final pass, not permission to run user-invoked QA.\n2. **Context-Triggered (load automatically when the task matches):**\n   - `fixing-accessibility` — whenever building or editing interactive controls, forms, dialogs, menus, or reviewing contrast/keyboard focus.\n   - `figma-design-system-ui` + `figma-mcp-api` + `token_scanner` — whenever building or auditing Production UI on Figma canvas.\n   - `create-design-md` — when extracting or documenting a product's design language into `DESIGN.md`.\n   - `stageshow` — for authored marketing product illustrations or animated cursor walkthroughs.\n   - `remotion-best-practices` — for programmatic React video / MP4 motion decks and launch demos.\n   - `hyperframes` — for HTML-rendered deterministic videos (launch films, explainers, vertical clips, title cards, captions and overlays via HyperFrames).\n   - `jira_logwork_automation` — for VNPT Google Sheet → Jira sub-task & logwork automation.\n3. **User-Invoked Only (run when explicitly requested):** `find-break-ui` (component stress-test), `state-machine` (component state workbench), `design-critique` (blind scored review on screenshots/PNGs), `interface-review` (branch/PR/diff UI regression scan), `variant` (multi-variant component exploration on real page), `explain-interface` (reverse-engineer reference URL/screenshot), `ui-ux-pro-max` (art direction, palette, font pairing exploration), `design-os-code2flow` (Next.js user-flow screenshot canvas).",
       "source": ".agents/rules/design-tracks.md",
       "line": 10,
       "status": "recorded",
@@ -223,7 +224,7 @@
       "title": "Track Routing",
       "text": "### Track Routing\n- **Web / React UI:** Build with existing project components & tokens while enforcing `ui-craft-standards` by default + `fixing-accessibility` for interactive controls. Run `find-break-ui` / `state-machine` / `design-critique` when requested.\n- **Figma Production UI:** Load `figma-design-system-ui` + `figma-mcp-api`, follow `figma-workflow`, and review the five-question build plan below before a substantial canvas write. Once approved, build in the main session or delegate to `ui-builder`, then audit with `token_scanner` / `figma-auditor`.\n- **Marketing Demo / Walkthrough:** Use `stageshow` for faux product UI or animated cursor demos.",
       "source": ".agents/rules/design-tracks.md",
-      "line": 21,
+      "line": 22,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
@@ -233,7 +234,7 @@
       "title": "Production UI build plan: five questions before designing",
       "text": "## Production UI build plan: five questions before designing\n\nConsistency is decided before the first pixel. Before building any UI (a screen, a flow, or a component), present this plan and wait for the designer's go-ahead:\n\n1. **Which components already exist in the design system that we can reuse?** Name each precisely: component name, key, file and node, or code path. Search the system first; \"none found\" must mean you looked. `figma-design-system-ui` §0 gives the lookup order.\n2. **Which new components need to be designed from scratch?** For each, say why no existing component fits. New components live in the product's own files, never patched into a shared library; label them as proposals.\n3. **What states does each component need?** Check default, hover, pressed or active, focus, disabled, error, loading, and empty. Mark the states that do not apply and why (touch has no hover, so use pressed). Include data states: zero, one, and many items, and long text.\n4. **What is the component hierarchy?** Draw the tree: screen → region → component → sub-component.\n5. **Which edge cases must be covered?** Empty, very long content, missing data, slow or failed network, permission denied, limits reached, theme or mode change, and localization expansion.\n\n**Format:** one table, one hierarchy tree in a code block, and one edge-case list. Keep it short.\n\n| Component | Reuse or new | Reference | States | Notes |\n|---|---|---|---|---|\n\n**While building:**\n\n- Every state the plan marks as needed exists as a real variant or state before any screen uses the component.\n- A decision that appears mid-build and is not in the plan gets logged and surfaced to the designer, never silently settled.\n\n**Scale to scope.** A one-component tweak gets a three-line plan; a new flow gets the full format. For a greenfield product with no design system yet, answer question 1 after a visual direction is locked.\n\n**Why:** building without this plan produced components with only a default state (a snooze pill with no pressed or loading state, even though the ad behind it could still be loading) and eight design decisions invented mid-build that had to be approved after the fact.\n\nBefore calling the build done, confirm that the plan was approved and that every state it listed exists as a real variant.",
       "source": ".agents/rules/design-tracks.md",
-      "line": 26,
+      "line": 27,
       "status": "recorded",
       "enforcement": "agent_instruction_and_manual_review"
     },
@@ -539,6 +540,13 @@
       "tier": "context_triggered"
     },
     {
+      "id": "skill:hyperframes",
+      "type": "Skill",
+      "path": ".agents/skills/hyperframes/SKILL.md",
+      "sha256": "bb68ab14f214cf53a3c863863b7aca90d662417094a1180a33b6976cdf3c4506",
+      "tier": "context_triggered"
+    },
+    {
       "id": "skill:interface-review",
       "type": "Skill",
       "path": ".agents/skills/interface-review/SKILL.md",
@@ -781,6 +789,11 @@
       "policy:design-tracks",
       "mentions",
       "skill:fixing-accessibility"
+    ],
+    [
+      "policy:design-tracks",
+      "mentions",
+      "skill:hyperframes"
     ],
     [
       "policy:design-tracks",
