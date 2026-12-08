@@ -693,7 +693,7 @@
       "id": "workflow:version-loop",
       "type": "Workflow",
       "path": ".agents/workflows/version-loop.md",
-      "sha256": "4262d28cafc2d70b82f32a45e7be96c586793142406e87aac4e0b25c62e25ed0",
+      "sha256": "cb60e7a8c8dc4c4bcd387cf0f1d4c704ab0961c7098ed7b41440534413060ffe",
       "tracks": [
         "web",
         "documentation"

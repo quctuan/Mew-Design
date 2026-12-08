@@ -15,7 +15,7 @@ description: Quy trình điều phối triển khai theo version/sprint — Chia
 |---|---|---|
 | **Orchestrator** (Thread chính) | `Gemini 4 Neon` (Medium/High) | Đọc spec, chia Wave/Ticket, khóa phạm vi file, tổng hợp kết quả, chạy chẩn đoán 3 tầng khi kẹt. Không tự viết hết code của các ticket lớn. |
 | **Builder** (Thực thi) | `magpie · Codex / codex/gpt-6.2-sol` (`effort: medium`) | Nhận đúng **1 ticket** trên `isolation: "worktree"` (khi chạy song song). Code + viết/chạy test trong phạm vi file được giao. |
-| **Escalation Builder** *(chỉ dùng khi xin phép User)* | `Antigravity / claude-opus-5-5` | Chỉ kích hoạt sau khi đã loại trừ lỗi Brief & Quy trình (Tầng 1 & 2) mà Builder mặc định vẫn không giải được sau ngưỡng Circuit Breaker. |
+| **Escalation Builder** *(chỉ dùng khi xin phép User)* | `magpie · Codex / codex/gpt-6.2-sol` (`effort: high`) | Chỉ kích hoạt sau khi đã loại trừ lỗi Brief & Quy trình (Tầng 1 & 2) mà Builder mặc định vẫn không giải được sau ngưỡng Circuit Breaker. |
 | **Reviewer** (Kiểm duyệt độc lập) | `Antigravity / gemini-4-neon` (`thought_level: high`) | Mỗi lượt review là một `delegate_task` mới hoàn toàn (blind review, không gửi tiếp bằng `t3_thread_send`). Chỉ đọc & báo cáo lỗi có bằng chứng. |
 
 *(Nếu provider/model mặc định chưa sẵn sàng trong `orchestrator_capabilities`, báo rõ cho User trước khi đổi; không tự ý đổi model khi chưa được duyệt.)*
@@ -74,7 +74,7 @@ description: Quy trình điều phối triển khai theo version/sprint — Chia
 
 3. **Tầng 3 — Nhân sự / Nâng cấp Model (Biện pháp cuối):**
    - Chỉ khi Tầng 1 và Tầng 2 đã kiểm tra đạt chuẩn mà model thực thi vẫn không xử lý được độ phức tạp kỹ thuật (ví dụ: AST transform, worker concurrency, thuật toán layout khó).
-   → *Hành động:* **Dừng lại và xin phép User** trước khi chuyển ticket đó sang `Escalation Builder` (`claude-opus-5-5`). Nêu rõ: ticket nào kẹt, 2 vòng đã fail vì gì, và lý do cần nâng cấp model.
+   → *Hành động:* **Dừng lại và xin phép User** trước khi chuyển ticket đó sang `Escalation Builder` (`codex/gpt-6.2-sol`, `effort: high`). Nêu rõ: ticket nào kẹt, 2 vòng đã fail vì gì, và lý do cần nâng cấp model.
 
 ---
 
@@ -93,7 +93,7 @@ description: Quy trình điều phối triển khai theo version/sprint — Chia
 
 ```text
 Áp dụng workflow version-loop triển khai [tên version / sprint, ví dụ: Sprint 2 theo docs/projects/proto_dsgn/SPRINT-2-SPEC.md].
-- Thực thi: magpie · Codex (gpt-6.2-sol, medium) — escalate lên claude-opus-5-5 nếu fail sau chẩn đoán 2 vòng (xin phép trước).
+- Thực thi: magpie · Codex (gpt-6.2-sol, medium) — escalate lên gpt-6.2-sol (high) nếu fail sau chẩn đoán 2 vòng (xin phép trước).
 - Review: Antigravity (gemini-4-neon, high).
 - Ràng buộc cứng: [liệt kê giới hạn file/test nếu có].
 ```
