@@ -165,6 +165,14 @@
         "figma",
         "documentation"
       ]
+    },
+    {
+      "id": "workflow:version-loop",
+      "path": ".agents/workflows/version-loop.md",
+      "tracks": [
+        "web",
+        "documentation"
+      ]
     }
   ]
 }

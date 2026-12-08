@@ -46,6 +46,7 @@ Choose an existing workflow only for the corresponding requested work:
 - [Web UI](workflows/web-ui-ship.md)
 - [Figma production](workflows/figma-production-ship.md)
 - [Design-system extraction/audit](workflows/design-system-extract-and-audit.md)
+- [Version loop (multi-agent sprint/release)](workflows/version-loop.md)
 
 Shared libraries are read-only without explicit authorization. UI before developer
 handoff still requires the token audit defined in the original operating charter.

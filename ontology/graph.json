@@ -690,6 +690,16 @@
       ]
     },
     {
+      "id": "workflow:version-loop",
+      "type": "Workflow",
+      "path": ".agents/workflows/version-loop.md",
+      "sha256": "4262d28cafc2d70b82f32a45e7be96c586793142406e87aac4e0b25c62e25ed0",
+      "tracks": [
+        "web",
+        "documentation"
+      ]
+    },
+    {
       "id": "workflow:web-ui-ship",
       "type": "Workflow",
       "path": ".agents/workflows/web-ui-ship.md",
@@ -2497,6 +2507,21 @@
       "workflow:figma-production-ship",
       "mentions",
       "skill:token_scanner"
+    ],
+    [
+      "workflow:version-loop",
+      "applies_to",
+      "track:documentation"
+    ],
+    [
+      "workflow:version-loop",
+      "applies_to",
+      "track:web"
+    ],
+    [
+      "workflow:version-loop",
+      "mentions",
+      "policy:ui-craft-standards"
     ],
     [
       "workflow:web-ui-ship",

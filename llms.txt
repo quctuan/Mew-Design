@@ -2,7 +2,7 @@
 
 > Generated from `ontology/catalog.json` by `python3 tools/ontology.py build`. Do not edit by hand.
 
-Studio operating system with 6 core rules, 3 roles, 3 workflows, and 27 skills across 4 tracks (`web`, `figma`, `demo`, `documentation`).
+Studio operating system with 6 core rules, 3 roles, 4 workflows, and 27 skills across 4 tracks (`web`, `figma`, `demo`, `documentation`).
 
 ## Entry Points
 - `AGENTS.md` / `.agents/AGENTS.md` — task routing and mandatory ontology query protocol
@@ -26,6 +26,7 @@ Studio operating system with 6 core rules, 3 roles, 3 workflows, and 27 skills a
 ## Workflows
 - `workflow:design-system-extract-and-audit` (.agents/workflows/design-system-extract-and-audit.md): tracks=web, figma, documentation
 - `workflow:figma-production-ship` (.agents/workflows/figma-production-ship.md): tracks=figma
+- `workflow:version-loop` (.agents/workflows/version-loop.md): tracks=web, documentation
 - `workflow:web-ui-ship` (.agents/workflows/web-ui-ship.md): tracks=web
 
 ## Skills (27)
